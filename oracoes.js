@@ -655,37 +655,258 @@ window.MISTERIOS = {
 
 /*
   IMAGENS DOS MISTÉRIOS
-  Uma imagem por Mistério, na pasta "imagens". Use null enquanto não houver imagem:
-  nesse Mistério o botão da imagem não aparece.
+  Até 10 pinturas por Mistério, na pasta "imagens" (lista de {arquivo, titulo, autor}).
+  Ao abrir o Mistério aparece uma delas ao acaso; deslize o dedo para ver as outras.
+  Use null enquanto não houver imagem: nesse Mistério o botão da imagem não aparece.
 */
 window.IMAGENS = {
   "gozosos": [
-    { "arquivo": "imagens/gozosos-1.jpg", "autor": "Luca Giordano (1672)" },
-    { "arquivo": "imagens/gozosos-2.jpg", "autor": "Carl Heinrich Bloch (1866)" },
-    { "arquivo": "imagens/gozosos-3.jpg", "autor": "Philippe de Champaigne (1643)" },
-    { "arquivo": "imagens/gozosos-4.jpg", "autor": "Andey Shishkin (2012)" },
-    { "arquivo": "imagens/gozosos-5.jpg", "autor": "Philippe de Champaigne (1663)" }
+    [
+      {"arquivo": "imagens/gozosos-1.jpg", "titulo": "", "autor": "Luca Giordano (1672)"},
+      {"arquivo": "imagens/gozosos-1-01.jpg", "titulo": "Annunciazione di Recanati", "autor": "Lorenzo Lotto (1534)"},
+      {"arquivo": "imagens/gozosos-1-02.jpg", "titulo": "Annunciazione", "autor": "Fra Angelico (1426)"},
+      {"arquivo": "imagens/gozosos-1-03.jpg", "titulo": "Annunciatie", "autor": "Jan van Eyck (1436)"},
+      {"arquivo": "imagens/gozosos-1-04.jpg", "titulo": "Annunciazione", "autor": "Caravaggio (1609)"},
+      {"arquivo": "imagens/gozosos-1-05.jpg", "titulo": "La Anunciación", "autor": "El Greco (1576)"},
+      {"arquivo": "imagens/gozosos-1-06.jpg", "titulo": "La Anunciación", "autor": "Bartolomé Esteban Murillo (1660)"},
+      {"arquivo": "imagens/gozosos-1-07.jpg", "titulo": "Annunciazione con sant'Emidio", "autor": "Carlo Crivelli (1486)"},
+      {"arquivo": "imagens/gozosos-1-08.jpg", "titulo": "Annunciazione di Cestello", "autor": "Sandro Botticelli (1490)"},
+      {"arquivo": "imagens/gozosos-1-09.jpg", "titulo": "Ecce Ancilla Domini", "autor": "Dante Gabriel Rossetti (1850)"}
+    ],
+    [
+      {"arquivo": "imagens/gozosos-2.jpg", "titulo": "", "autor": "Carl Heinrich Bloch (1866)"},
+      {"arquivo": "imagens/gozosos-2-01.jpg", "titulo": "Visitazione", "autor": "Jacopo Pontormo (1529)"},
+      {"arquivo": "imagens/gozosos-2-02.jpg", "titulo": "La Visitación", "autor": "Raffaello Sanzio (1517)"},
+      {"arquivo": "imagens/gozosos-2-03.jpg", "titulo": "Visitazione", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/gozosos-2-04.jpg", "titulo": "Visitazione", "autor": "Mariotto Albertinelli (1503)"},
+      {"arquivo": "imagens/gozosos-2-05.jpg", "titulo": "Visitatie", "autor": "Rogier van der Weyden (1445)"},
+      {"arquivo": "imagens/gozosos-2-06.jpg", "titulo": "Visitatie", "autor": "Jacques Daret (1435)"},
+      {"arquivo": "imagens/gozosos-2-07.jpg", "titulo": "La Visitación", "autor": "El Greco (1614)"},
+      {"arquivo": "imagens/gozosos-2-08.jpg", "titulo": "De Visitatie (Volante do Tríptico da Descida da Cruz)", "autor": "Peter Paul Rubens (1614)"},
+      {"arquivo": "imagens/gozosos-2-09.jpg", "titulo": "Visitation", "autor": "Domenico Ghirlandaio (1491)"}
+    ],
+    [
+      {"arquivo": "imagens/gozosos-3.jpg", "titulo": "", "autor": "Philippe de Champaigne (1643)"},
+      {"arquivo": "imagens/gozosos-3-01.jpg", "titulo": "Adorazione dei pastori (La Notte)", "autor": "Correggio (1530)"},
+      {"arquivo": "imagens/gozosos-3-02.jpg", "titulo": "La Adoración de los Pastores", "autor": "El Greco (1614)"},
+      {"arquivo": "imagens/gozosos-3-03.jpg", "titulo": "Aanbidding der Herders", "autor": "Peter Paul Rubens (1608)"},
+      {"arquivo": "imagens/gozosos-3-04.jpg", "titulo": "Natività con i santi Lorenzo e Francesco d'Assisi", "autor": "Caravaggio (1600)"},
+      {"arquivo": "imagens/gozosos-3-05.jpg", "titulo": "Natività Mistica", "autor": "Sandro Botticelli (1501)"},
+      {"arquivo": "imagens/gozosos-3-06.jpg", "titulo": "Natività", "autor": "Lorenzo Lotto (1523)"},
+      {"arquivo": "imagens/gozosos-3-07.jpg", "titulo": "Geboorte van Christus bij Nacht", "autor": "Geertgen tot Sint Jans (1490)"},
+      {"arquivo": "imagens/gozosos-3-08.jpg", "titulo": "Natività di Gesù", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/gozosos-3-09.jpg", "titulo": "Natività", "autor": "Federico Barocci (1597)"}
+    ],
+    [
+      {"arquivo": "imagens/gozosos-4.jpg", "titulo": "", "autor": "Andey Shishkin (2012)"},
+      {"arquivo": "imagens/gozosos-4-01.jpg", "titulo": "Presentatie in de tempel (Columba-altaar)", "autor": "Rogier van der Weyden (1455)"},
+      {"arquivo": "imagens/gozosos-4-02.jpg", "titulo": "Presentazione al Tempio", "autor": "Ambrogio Lorenzetti (1342)"},
+      {"arquivo": "imagens/gozosos-4-03.jpg", "titulo": "Simeon and Anna in de Tempel", "autor": "Rembrandt (1627)"},
+      {"arquivo": "imagens/gozosos-4-04.jpg", "titulo": "Presentazione di Gesù al Tempio", "autor": "Vittore Carpaccio (1510)"},
+      {"arquivo": "imagens/gozosos-4-05.jpg", "titulo": "Presentazione al Tempio", "autor": "Fra Angelico (1442)"},
+      {"arquivo": "imagens/gozosos-4-06.jpg", "titulo": "Darbringung im Tempel", "autor": "Stefan Lochner (1447)"},
+      {"arquivo": "imagens/gozosos-4-07.jpg", "titulo": "Presentazione di Gesù al Tempio", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/gozosos-4-08.jpg", "titulo": "Presentazione di Gesù al Tempio", "autor": "Fra Bartolomeo (1516)"},
+      {"arquivo": "imagens/gozosos-4-09.jpg", "titulo": "Presentatie in de Tempel", "autor": "Hans Memling (1470)"}
+    ],
+    [
+      {"arquivo": "imagens/gozosos-5.jpg", "titulo": "", "autor": "Philippe de Champaigne (1663)"},
+      {"arquivo": "imagens/gozosos-5-01.jpg", "titulo": "Der zwölfjährige Jesus im Tempel", "autor": "Max Liebermann (1879)"},
+      {"arquivo": "imagens/gozosos-5-02.jpg", "titulo": "Christ among the Doctors", "autor": "Master Of The Catholic Kings (1497)"},
+      {"arquivo": "imagens/gozosos-5-03.jpg", "titulo": "Der Zwölfjährige Jesus im Tempel (Sieben Schmerzen Mariens)", "autor": "Albrecht Dürer (e oficina) (1496)"},
+      {"arquivo": "imagens/gozosos-5-04.jpg", "titulo": "Jesus im Tempel", "autor": "Heinrich Hofmann (1897)"},
+      {"arquivo": "imagens/gozosos-5-05.jpg", "titulo": "Disputa tra i Dottori", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/gozosos-5-06.jpg", "titulo": "Disputa con i Dottori (Maestà)", "autor": "Duccio di Buoninsegna (1311)"},
+      {"arquivo": "imagens/gozosos-5-07.jpg", "titulo": "Cristo Riportato a Casa dai Genitori", "autor": "Simone Martini (1342)"},
+      {"arquivo": "imagens/gozosos-5-08.jpg", "titulo": "Jésus Parmi les Docteurs", "autor": "Jean-Auguste-Dominique Ingres (1862)"},
+      {"arquivo": "imagens/gozosos-5-09.jpg", "titulo": "Jésus Parmi les Docteurs", "autor": "James Tissot (1894)"}
+    ]
   ],
   "dolorosos": [
-    { "arquivo": "imagens/dolorosos-1.jpg", "autor": "Heinrich Hofmann (1890)" },
-    { "arquivo": "imagens/dolorosos-2.jpg", "autor": "William-Adolphe Bouguereau (1880)" },
-    { "arquivo": "imagens/dolorosos-3.jpg", "autor": "Carl Heinrich Bloch (1880)" },
-    { "arquivo": "imagens/dolorosos-4.jpg", "autor": "Mel Gibson · Filme: A Paixão de Cristo (2004)" },
-    { "arquivo": "imagens/dolorosos-5.jpg", "autor": "Peter Paul Rubens (1617)" }
+    [
+      {"arquivo": "imagens/dolorosos-1.jpg", "titulo": "", "autor": "Heinrich Hofmann (1890)"},
+      {"arquivo": "imagens/dolorosos-1-01.jpg", "titulo": "La Oración en el Huerto (Políptico de Isabel, a Católica)", "autor": "Juan de Flandes (1504)"},
+      {"arquivo": "imagens/dolorosos-1-02.jpg", "titulo": "Orazione nell'Orto", "autor": "Correggio (1524)"},
+      {"arquivo": "imagens/dolorosos-1-03.jpg", "titulo": "Orazione nell'Orto (Maestà)", "autor": "Duccio di Buoninsegna (1311)"},
+      {"arquivo": "imagens/dolorosos-1-04.jpg", "titulo": "Bacio di Giuda", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/dolorosos-1-05.jpg", "titulo": "La Oración en el Huerto", "autor": "Francisco de Goya (1819)"},
+      {"arquivo": "imagens/dolorosos-1-06.jpg", "titulo": "Orazione nell'Orto", "autor": "Fra Angelico (1442)"},
+      {"arquivo": "imagens/dolorosos-1-07.jpg", "titulo": "Cristo Sorretto da due Angeli", "autor": "Gaetano Gandolfi (1770)"},
+      {"arquivo": "imagens/dolorosos-1-08.jpg", "titulo": "La Oración en el Huerto", "autor": "El Greco (1605)"},
+      {"arquivo": "imagens/dolorosos-1-09.jpg", "titulo": "Cristo nell'Orto Sorretto da un Angelo", "autor": "Paolo Veronese (1583)"}
+    ],
+    [
+      {"arquivo": "imagens/dolorosos-2.jpg", "titulo": "", "autor": "William-Adolphe Bouguereau (1880)"},
+      {"arquivo": "imagens/dolorosos-2-01.jpg", "titulo": "Flagellazione di Cristo", "autor": "Sebastiano del Piombo (1524)"},
+      {"arquivo": "imagens/dolorosos-2-02.jpg", "titulo": "La Flagellation du Christ", "autor": "William-Adolphe Bouguereau (1880)"},
+      {"arquivo": "imagens/dolorosos-2-03.jpg", "titulo": "Verspottung Christi", "autor": "Matthias Grünewald (1505)"},
+      {"arquivo": "imagens/dolorosos-2-04.jpg", "titulo": "De Geseling van Christus", "autor": "Peter Paul Rubens (1617)"},
+      {"arquivo": "imagens/dolorosos-2-05.jpg", "titulo": "Flagellazione (Armário das Pratas)", "autor": "Fra Angelico (1450)"},
+      {"arquivo": "imagens/dolorosos-2-06.jpg", "titulo": "Flagellazione di Cristo", "autor": "Ludovico Carracci (1589)"},
+      {"arquivo": "imagens/dolorosos-2-07.jpg", "titulo": "Flagellazione (Maestà)", "autor": "Duccio di Buoninsegna (1311)"},
+      {"arquivo": "imagens/dolorosos-2-08.jpg", "titulo": "Flagellazione", "autor": "Luca Signorelli (1480)"},
+      {"arquivo": "imagens/dolorosos-2-09.jpg", "titulo": "Flagellazione di Cristo", "autor": "Caravaggio (1607)"}
+    ],
+    [
+      {"arquivo": "imagens/dolorosos-3.jpg", "titulo": "", "autor": "Carl Heinrich Bloch (1880)"},
+      {"arquivo": "imagens/dolorosos-3-01.jpg", "titulo": "De Doornenkroning", "autor": "Maarten van Heemskerck (1550)"},
+      {"arquivo": "imagens/dolorosos-3-02.jpg", "titulo": "De Doornenkroning", "autor": "Anthony van Dyck (1620)"},
+      {"arquivo": "imagens/dolorosos-3-03.jpg", "titulo": "Incoronazione di Spine", "autor": "Caravaggio (1604)"},
+      {"arquivo": "imagens/dolorosos-3-04.jpg", "titulo": "Incoronazione di Spine", "autor": "Ticiano (1543)"},
+      {"arquivo": "imagens/dolorosos-3-05.jpg", "titulo": "Cristo Deriso", "autor": "Fra Angelico (1441)"},
+      {"arquivo": "imagens/dolorosos-3-06.jpg", "titulo": "Christus met de Doornenkroon", "autor": "Hieronymus Bosch (1500)"},
+      {"arquivo": "imagens/dolorosos-3-07.jpg", "titulo": "Incoronazione di Spine", "autor": "Caravaggio (1610)"},
+      {"arquivo": "imagens/dolorosos-3-08.jpg", "titulo": "Cristo alla Colonna", "autor": "Donato Bramante (1490)"},
+      {"arquivo": "imagens/dolorosos-3-09.jpg", "titulo": "Cristo alla Colonna", "autor": "Antonello da Messina (1478)"}
+    ],
+    [
+      {"arquivo": "imagens/dolorosos-4-01.jpg", "titulo": "De Kruisdraging", "autor": "Hieronymus Bosch (1535)"},
+      {"arquivo": "imagens/dolorosos-4-02.jpg", "titulo": "Kreuztragung Christi", "autor": "Hieronymus Bosch (1500)"},
+      {"arquivo": "imagens/dolorosos-4-03.jpg", "titulo": "Cristo Portacroce", "autor": "Ticiano (1565)"},
+      {"arquivo": "imagens/dolorosos-4-04.jpg", "titulo": "Cristo Portacroce e Maria", "autor": "Sebastiano del Piombo (1540)"},
+      {"arquivo": "imagens/dolorosos-4-05.jpg", "titulo": "Cristo Portacroce", "autor": "Ticiano (1507)"},
+      {"arquivo": "imagens/dolorosos-4-06.jpg", "titulo": "Cristo Portacroce", "autor": "Alvise Vivarini (1474)"},
+      {"arquivo": "imagens/dolorosos-4-07.jpg", "titulo": "Andata al Calvario", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/dolorosos-4-08.jpg", "titulo": "Cristo Abrazado a la Cruz", "autor": "El Greco (1580)"},
+      {"arquivo": "imagens/dolorosos-4-09.jpg", "titulo": "Andata al Calvario", "autor": "Simone Martini (1335)"},
+      {"arquivo": "imagens/dolorosos-4-10.jpg", "titulo": "Andata al Calvario Lo Spasimo di Sicilia", "autor": "Raffaello Sanzio (1517)"}
+    ],
+    [
+      {"arquivo": "imagens/dolorosos-5.jpg", "titulo": "", "autor": "Peter Paul Rubens (1617)"},
+      {"arquivo": "imagens/dolorosos-5-01.jpg", "titulo": "De Kruisoprichting", "autor": "Peter Paul Rubens (1611)"},
+      {"arquivo": "imagens/dolorosos-5-02.jpg", "titulo": "Crocifissione", "autor": "Antonello da Messina (1454)"},
+      {"arquivo": "imagens/dolorosos-5-03.jpg", "titulo": "Cristo Crucificado", "autor": "Diego Velázquez (1632)"},
+      {"arquivo": "imagens/dolorosos-5-04.jpg", "titulo": "Crocifissione", "autor": "Masaccio (1426)"},
+      {"arquivo": "imagens/dolorosos-5-05.jpg", "titulo": "Cristo Crucificado", "autor": "Francisco de Goya (1780)"},
+      {"arquivo": "imagens/dolorosos-5-06.jpg", "titulo": "Crocifissione", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/dolorosos-5-07.jpg", "titulo": "Cristo en la cruz con las dos Marías y San Juan", "autor": "El Greco (1588)"},
+      {"arquivo": "imagens/dolorosos-5-08.jpg", "titulo": "Cristo en la Cruz", "autor": "Francisco de Zurbarán (1627)"},
+      {"arquivo": "imagens/dolorosos-5-09.jpg", "titulo": "Christus aan het Kruis", "autor": "Peter Paul Rubens (1620)"}
+    ]
   ],
   "gloriosos": [
-    { "arquivo": "imagens/gloriosos-1.jpg", "autor": "Carl Heinrich Bloch (1875)" },
-    { "arquivo": "imagens/gloriosos-2.jpg", "autor": "Gebhard Fugel (1894)" },
-    { "arquivo": "imagens/gloriosos-3.jpg", "autor": "Acisclo Antonio Palomino y Velasco (1705)" },
-    { "arquivo": "imagens/gloriosos-4.jpg", "autor": "Manoel da Costa Ataíde (1804)" },
-    { "arquivo": "imagens/gloriosos-5.jpg", "autor": "Diego Velázquez (1636)" }
+    [
+      {"arquivo": "imagens/gloriosos-1.jpg", "titulo": "", "autor": "Carl Heinrich Bloch (1875)"},
+      {"arquivo": "imagens/gloriosos-1-01.jpg", "titulo": "Resurrezione di Cristo", "autor": "Annibale Carracci (1593)"},
+      {"arquivo": "imagens/gloriosos-1-02.jpg", "titulo": "Noli me Tangere", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/gloriosos-1-03.jpg", "titulo": "Auferstehung Christi Isenheimer Altar", "autor": "Matthias Grünewald (1512)"},
+      {"arquivo": "imagens/gloriosos-1-04.jpg", "titulo": "Resurrezione Polittico Averoldi", "autor": "Ticiano (1522)"},
+      {"arquivo": "imagens/gloriosos-1-05.jpg", "titulo": "Resurrezione di Cristo", "autor": "Rafael (Raffaello Sanzio) (1502)"},
+      {"arquivo": "imagens/gloriosos-1-06.jpg", "titulo": "Resurrezione di Cristo", "autor": "Giovanni Bellini (1479)"},
+      {"arquivo": "imagens/gloriosos-1-07.jpg", "titulo": "La Resurrección", "autor": "El Greco (1600)"},
+      {"arquivo": "imagens/gloriosos-1-08.jpg", "titulo": "Resurrezione", "autor": "Piero della Francesca (1465)"},
+      {"arquivo": "imagens/gloriosos-1-09.jpg", "titulo": "Le Pie Donne al Sepolcro", "autor": "Fra Angelico (1442)"}
+    ],
+    [
+      {"arquivo": "imagens/gloriosos-2.jpg", "titulo": "", "autor": "Gebhard Fugel (1894)"},
+      {"arquivo": "imagens/gloriosos-2-01.jpg", "titulo": "Ascensione di Cristo", "autor": "Pietro Perugino (1520)"},
+      {"arquivo": "imagens/gloriosos-2-02.jpg", "titulo": "Ascensione di Cristo", "autor": "Tintoretto (1581)"},
+      {"arquivo": "imagens/gloriosos-2-03.jpg", "titulo": "Ascensione", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/gloriosos-2-04.jpg", "titulo": "La Ascensión", "autor": "Juan de Flandes (1519)"},
+      {"arquivo": "imagens/gloriosos-2-05.jpg", "titulo": "Ascensione di Cristo (Políptico de São Pedro)", "autor": "Pietro Perugino (1500)"},
+      {"arquivo": "imagens/gloriosos-2-06.jpg", "titulo": "De Hemelvaart van Christus", "autor": "Rembrandt (1636)"},
+      {"arquivo": "imagens/gloriosos-2-07.jpg", "titulo": "Ascensão de Cristo", "autor": "Mestre Ataíde (1806)"},
+      {"arquivo": "imagens/gloriosos-2-08.jpg", "titulo": "Ascensione di Cristo", "autor": "Garofalo (1520)"},
+      {"arquivo": "imagens/gloriosos-2-09.jpg", "titulo": "Ascensione (Tríptico dos Uffizi)", "autor": "Andrea Mantegna (1464)"}
+    ],
+    [
+      {"arquivo": "imagens/gloriosos-3.jpg", "titulo": "", "autor": "Acisclo Antonio Palomino y Velasco (1705)"},
+      {"arquivo": "imagens/gloriosos-3-01.jpg", "titulo": "De Nederdaling van de Heilige Geest", "autor": "Anthony van Dyck (1620)"},
+      {"arquivo": "imagens/gloriosos-3-02.jpg", "titulo": "Pentecoste", "autor": "Ticiano (1545)"},
+      {"arquivo": "imagens/gloriosos-3-03.jpg", "titulo": "Pentecostés", "autor": "El Greco (1600)"},
+      {"arquivo": "imagens/gloriosos-3-04.jpg", "titulo": "Pentecoste (Maestà)", "autor": "Duccio di Buoninsegna (1311)"},
+      {"arquivo": "imagens/gloriosos-3-05.jpg", "titulo": "Pentecoste", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/gloriosos-3-06.jpg", "titulo": "La Pentecôte", "autor": "Louis Galloche (1750)"},
+      {"arquivo": "imagens/gloriosos-3-07.jpg", "titulo": "Pentecostés", "autor": "Juan Bautista Maíno (1620)"},
+      {"arquivo": "imagens/gloriosos-3-08.jpg", "titulo": "La Pentecôte", "autor": "Jean Restout (1732)"},
+      {"arquivo": "imagens/gloriosos-3-09.jpg", "titulo": "Pentecoste (Armário das Pratas)", "autor": "Fra Angelico (1450)"}
+    ],
+    [
+      {"arquivo": "imagens/gloriosos-4.jpg", "titulo": "", "autor": "Manoel da Costa Ataíde (1804)"},
+      {"arquivo": "imagens/gloriosos-4-01.jpg", "titulo": "De Tenhemelopneming van Maria", "autor": "Peter Paul Rubens (1612)"},
+      {"arquivo": "imagens/gloriosos-4-02.jpg", "titulo": "Maria-Tenhemelopneming", "autor": "Peter Paul Rubens (1526)"},
+      {"arquivo": "imagens/gloriosos-4-03.jpg", "titulo": "Assunzione della Vergine", "autor": "Correggio (1530)"},
+      {"arquivo": "imagens/gloriosos-4-04.jpg", "titulo": "La Asunción de la Virgen", "autor": "El Greco (1579)"},
+      {"arquivo": "imagens/gloriosos-4-05.jpg", "titulo": "L'Assomption de la Vierge", "autor": "Nicolas Poussin (1632)"},
+      {"arquivo": "imagens/gloriosos-4-06.jpg", "titulo": "Assunzione della Vergine", "autor": "Guido Reni (1617)"},
+      {"arquivo": "imagens/gloriosos-4-07.jpg", "titulo": "Assunta", "autor": "Ticiano (1518)"},
+      {"arquivo": "imagens/gloriosos-4-08.jpg", "titulo": "Assunzione della Vergine", "autor": "Annibale Carracci (1601)"},
+      {"arquivo": "imagens/gloriosos-4-09.jpg", "titulo": "Assunta Passerini", "autor": "Andrea del Sarto (1529)"}
+    ],
+    [
+      {"arquivo": "imagens/gloriosos-5.jpg", "titulo": "", "autor": "Diego Velázquez (1636)"},
+      {"arquivo": "imagens/gloriosos-5-01.jpg", "titulo": "Incoronazione della Vergine Pala di Pesaro", "autor": "Giovanni Bellini (1483)"},
+      {"arquivo": "imagens/gloriosos-5-02.jpg", "titulo": "La Coronación de la Virgen", "autor": "El Greco (1591)"},
+      {"arquivo": "imagens/gloriosos-5-03.jpg", "titulo": "Incoronazione della Vergine", "autor": "Domenico Ghirlandaio (1486)"},
+      {"arquivo": "imagens/gloriosos-5-04.jpg", "titulo": "Incoronazione della Vergine Pala Oddi", "autor": "Rafael (Raffaello Sanzio) (1504)"},
+      {"arquivo": "imagens/gloriosos-5-05.jpg", "titulo": "Incoronazione della Vergine Polittico di Valle Romita", "autor": "Gentile da Fabriano (1412)"},
+      {"arquivo": "imagens/gloriosos-5-06.jpg", "titulo": "Incoronazione della Vergine Pala di San Marco", "autor": "Sandro Botticelli (1490)"},
+      {"arquivo": "imagens/gloriosos-5-07.jpg", "titulo": "Incoronazione di Monteluce", "autor": "Giulio Romano e Giovan Francesco Penni (1525)"},
+      {"arquivo": "imagens/gloriosos-5-08.jpg", "titulo": "Incoronazione della Vergine", "autor": "Fra Angelico (1432)"},
+      {"arquivo": "imagens/gloriosos-5-09.jpg", "titulo": "Incoronazione della Vergine", "autor": "Fra Angelico (1435)"}
+    ]
   ],
   "luminosos": [
-    { "arquivo": "imagens/luminosos-1.jpg", "autor": "Bartolomé Esteban Murillo (1655)" },
-    { "arquivo": "imagens/luminosos-2.jpg", "autor": "Maerten de Vos (1597)" },
-    { "arquivo": "imagens/luminosos-3.jpg", "autor": "Carl Heinrich Bloch (1890)" },
-    { "arquivo": "imagens/luminosos-4.jpg", "autor": "Gerard David (1505)" },
-    { "arquivo": "imagens/luminosos-5.jpg", "autor": "Dieric Bouts (1468)" }
+    [
+      {"arquivo": "imagens/luminosos-1.jpg", "titulo": "", "autor": "Bartolomé Esteban Murillo (1655)"},
+      {"arquivo": "imagens/luminosos-1-01.jpg", "titulo": "Doopsel van Christus (Tríptico de Jan des Trompes)", "autor": "Gerard David (1508)"},
+      {"arquivo": "imagens/luminosos-1-02.jpg", "titulo": "Battesimo di Cristo", "autor": "Cima da Conegliano (1492)"},
+      {"arquivo": "imagens/luminosos-1-03.jpg", "titulo": "Battesimo di Cristo", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/luminosos-1-04.jpg", "titulo": "Battesimo di Cristo", "autor": "Giovanni Bellini (1502)"},
+      {"arquivo": "imagens/luminosos-1-05.jpg", "titulo": "El Bautismo de Cristo", "autor": "El Greco (1600)"},
+      {"arquivo": "imagens/luminosos-1-06.jpg", "titulo": "Battesimo di Cristo", "autor": "Guido Reni (1623)"},
+      {"arquivo": "imagens/luminosos-1-07.jpg", "titulo": "Battesimo di Cristo", "autor": "Piero della Francesca (1450)"},
+      {"arquivo": "imagens/luminosos-1-08.jpg", "titulo": "Battesimo di Cristo", "autor": "Andrea del Verrocchio e Leonardo da Vinci (1475)"},
+      {"arquivo": "imagens/luminosos-1-09.jpg", "titulo": "Battesimo di Cristo", "autor": "Tintoretto (1580)"}
+    ],
+    [
+      {"arquivo": "imagens/luminosos-2.jpg", "titulo": "", "autor": "Maerten de Vos (1597)"},
+      {"arquivo": "imagens/luminosos-2-01.jpg", "titulo": "Nozze di Cana (Maestà)", "autor": "Duccio di Buoninsegna (1311)"},
+      {"arquivo": "imagens/luminosos-2-02.jpg", "titulo": "Nozze di Cana", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/luminosos-2-03.jpg", "titulo": "Les Noces de Cana", "autor": "James Tissot (1894)"},
+      {"arquivo": "imagens/luminosos-2-04.jpg", "titulo": "Las Bodas de Caná", "autor": "Bartolomé Esteban Murillo (1672)"},
+      {"arquivo": "imagens/luminosos-2-05.jpg", "titulo": "Las Bodas de Caná", "autor": "Juan de Flandes (1504)"},
+      {"arquivo": "imagens/luminosos-2-06.jpg", "titulo": "The Marriage at Cana", "autor": "Master of the Catholic Kings (1497)"},
+      {"arquivo": "imagens/luminosos-2-07.jpg", "titulo": "De Bruiloft te Kana", "autor": "Hieronymus Bosch (1550)"},
+      {"arquivo": "imagens/luminosos-2-08.jpg", "titulo": "De Bruiloft te Kana", "autor": "Gerard David (1500)"},
+      {"arquivo": "imagens/luminosos-2-09.jpg", "titulo": "Nozze di Cana (Armário das Pratas)", "autor": "Fra Angelico (1450)"}
+    ],
+    [
+      {"arquivo": "imagens/luminosos-3.jpg", "titulo": "", "autor": "Carl Heinrich Bloch (1890)"},
+      {"arquivo": "imagens/luminosos-3-01.jpg", "titulo": "Vocazione di San Matteo", "autor": "Caravaggio (1599)"},
+      {"arquivo": "imagens/luminosos-3-02.jpg", "titulo": "Il Ritorno del Figliol Prodigo", "autor": "Pompeo Batoni (1773)"},
+      {"arquivo": "imagens/luminosos-3-03.jpg", "titulo": "Christus en de Overspelige Vrouw", "autor": "Rembrandt (1644)"},
+      {"arquivo": "imagens/luminosos-3-04.jpg", "titulo": "Cristo e la Samaritana (Maestà)", "autor": "Duccio di Buoninsegna (1311)"},
+      {"arquivo": "imagens/luminosos-3-05.jpg", "titulo": "Discorso della Montagna", "autor": "Fra Angelico (1440)"},
+      {"arquivo": "imagens/luminosos-3-06.jpg", "titulo": "Vocazione dei Santi Pietro e Andrea (Maestà)", "autor": "Duccio di Buoninsegna (1311)"},
+      {"arquivo": "imagens/luminosos-3-07.jpg", "titulo": "El Regreso del Hijo Pródigo", "autor": "Bartolomé Esteban Murillo (1670)"},
+      {"arquivo": "imagens/luminosos-3-08.jpg", "titulo": "De Terugkeer van de Verloren Zoon", "autor": "Rembrandt (1668)"},
+      {"arquivo": "imagens/luminosos-3-09.jpg", "titulo": "Vocazione di sant'Andrea", "autor": "Federico Barocci (1586)"}
+    ],
+    [
+      {"arquivo": "imagens/luminosos-4.jpg", "titulo": "", "autor": "Gerard David (1505)"},
+      {"arquivo": "imagens/luminosos-4-01.jpg", "titulo": "Trasfigurazione", "autor": "Fra Angelico (1440)"},
+      {"arquivo": "imagens/luminosos-4-02.jpg", "titulo": "Trasfigurazione", "autor": "Giovanni Bellini (1480)"},
+      {"arquivo": "imagens/luminosos-4-03.jpg", "titulo": "Trasfigurazione", "autor": "Lorenzo Lotto (1512)"},
+      {"arquivo": "imagens/luminosos-4-04.jpg", "titulo": "Преображение Господне (Ícone da Iconóstase)", "autor": "Andrei Rublev (1405)"},
+      {"arquivo": "imagens/luminosos-4-05.jpg", "titulo": "Trasfigurazione (Maestà)", "autor": "Duccio di Buoninsegna (1311)"},
+      {"arquivo": "imagens/luminosos-4-06.jpg", "titulo": "Преображение Господне", "autor": "Teófanes, o Grego (1403)"},
+      {"arquivo": "imagens/luminosos-4-07.jpg", "titulo": "Trasfigurazione", "autor": "Ludovico Carracci (1595)"},
+      {"arquivo": "imagens/luminosos-4-08.jpg", "titulo": "Trasfigurazione", "autor": "Rafael (Raffaello Sanzio) (1520)"},
+      {"arquivo": "imagens/luminosos-4-09.jpg", "titulo": "De Transfiguratie", "autor": "Peter Paul Rubens (1605)"}
+    ],
+    [
+      {"arquivo": "imagens/luminosos-5.jpg", "titulo": "", "autor": "Dieric Bouts (1468)"},
+      {"arquivo": "imagens/luminosos-5-01.jpg", "titulo": "Het Laatste Avondmaal", "autor": "Peter Paul Rubens (1631)"},
+      {"arquivo": "imagens/luminosos-5-02.jpg", "titulo": "Ultima Cena", "autor": "Giotto (1305)"},
+      {"arquivo": "imagens/luminosos-5-03.jpg", "titulo": "Comunione degli Apostoli", "autor": "Fra Angelico (1442)"},
+      {"arquivo": "imagens/luminosos-5-04.jpg", "titulo": "Istituzione dell'Eucaristia", "autor": "Federico Barocci (1608)"},
+      {"arquivo": "imagens/luminosos-5-05.jpg", "titulo": "La Última Cena", "autor": "Francisco Ribalta (1606)"},
+      {"arquivo": "imagens/luminosos-5-06.jpg", "titulo": "Ultima Cena (Maestà)", "autor": "Duccio di Buoninsegna (1311)"},
+      {"arquivo": "imagens/luminosos-5-07.jpg", "titulo": "L'Institution de l'Eucharistie", "autor": "Nicolas Poussin (1641)"},
+      {"arquivo": "imagens/luminosos-5-08.jpg", "titulo": "El Salvador con la Eucaristía", "autor": "Juan de Juanes (1550)"},
+      {"arquivo": "imagens/luminosos-5-09.jpg", "titulo": "Cena in Emmaus", "autor": "Jacopo Pontormo (1525)"}
+    ]
   ]
 };
 
@@ -788,3 +1009,52 @@ window.CITACOES = [
     "fonte": "Sulco 768"
   }
 ];
+
+/*
+  NOMES DOS MISTÉRIOS EM INGLÊS
+  Usados quando o idioma do app (Ajustes) é inglês. As orações não mudam por essa opção.
+*/
+window.MISTERIOS.gozosos.en = {
+  nome: "Joyful Mysteries",
+  dias: "Monday and Saturday",
+  misterios: [
+    "The Annunciation (or the Incarnation of the Lord).",
+    "The Visitation of Our Lady to her cousin Saint Elizabeth.",
+    "The Birth of the Son of God in Bethlehem.",
+    "The Presentation of Jesus in the Temple and the Purification of Our Lady.",
+    "The Child Jesus lost and found in the Temple."
+  ]
+};
+window.MISTERIOS.dolorosos.en = {
+  nome: "Sorrowful Mysteries",
+  dias: "Tuesday and Friday",
+  misterios: [
+    "The Prayer of Jesus in the Garden.",
+    "The Scourging of the Lord.",
+    "The Crowning with Thorns.",
+    "Jesus carries the Cross.",
+    "Jesus dies on the Cross."
+  ]
+};
+window.MISTERIOS.gloriosos.en = {
+  nome: "Glorious Mysteries",
+  dias: "Wednesday and Sunday",
+  misterios: [
+    "The Resurrection of the Lord.",
+    "The Ascension of Jesus into Heaven.",
+    "The Descent of the Holy Spirit.",
+    "The Assumption of Our Lady.",
+    "The Coronation of Our Lady."
+  ]
+};
+window.MISTERIOS.luminosos.en = {
+  nome: "Luminous Mysteries",
+  dias: "Thursday",
+  misterios: [
+    "The Baptism of the Lord in the Jordan.",
+    "Christ's self-revelation at the wedding at Cana.",
+    "The proclamation of the Kingdom of God, with the call to conversion.",
+    "The Transfiguration of the Lord.",
+    "The Institution of the Eucharist."
+  ]
+};

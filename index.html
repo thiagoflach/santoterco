@@ -463,6 +463,17 @@ main {
 .v-kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #d6c99a; }
 .v-name { font-family: var(--display); font-style: italic; font-size: 1.45rem; line-height: 1.2; text-wrap: balance; max-width: 30ch; }
 .v-autor { font-size: 12px; color: #a6a078; letter-spacing: .03em; }
+.v-obra { font-size: 12.5px; font-style: italic; color: #cfc6a6; max-width: 36ch; text-wrap: balance; }
+.v-obra:empty { display: none; }
+/* galeria: deslizar o dedo sobre a pintura troca de imagem; os pontinhos mostram quantas há */
+.viewer-fig img { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; will-change: transform; }
+.viewer-fig img.arrasta { transition: none; }
+.viewer-fig img.desliza { transition: transform .22s ease, opacity .22s ease; }
+.v-dots { display: flex; justify-content: center; align-items: center; gap: 7px; height: 12px; margin-bottom: 4px; }
+.v-dots:empty { display: none; }
+.v-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(214, 201, 154, .32); cursor: pointer; transition: background .2s, transform .2s; position: relative; }
+.v-dots button::after { content: ""; position: absolute; inset: -8px -3px; }
+.v-dots button.on { background: #e8d7a4; transform: scale(1.3); }
 .v-conta {
   display: flex;
   align-items: center;
@@ -1115,8 +1126,6 @@ main {
   .b, #halo, .progress span { transition-duration: .01s; }
 }
 </style>
-</head>
-<body>
 
 <header class="top">
   <button id="setBtn" class="setbtn" type="button" aria-haspopup="dialog" aria-label="Escolher os Mistérios">
@@ -1260,6 +1269,13 @@ main {
     </div>
     <div class="opts">
       <div>
+        <div class="opt-label" id="lblIdioma">Idioma do app</div>
+        <div class="seg" role="group" aria-labelledby="lblIdioma">
+          <button type="button" id="idiomaPt" data-idioma="pt" lang="pt">Português</button>
+          <button type="button" id="idiomaEn" data-idioma="en" lang="en">English</button>
+        </div>
+      </div>
+      <div>
         <div class="opt-label" id="lblSom">Som ao passar a conta</div>
         <div class="seg" role="group" aria-labelledby="lblSom">
           <button type="button" id="somOn" data-som="1">Ligado</button>
@@ -1334,8 +1350,10 @@ main {
   <figure class="viewer-fig" id="viewerFig">
     <img id="viewerImg" alt="">
     <figcaption>
+      <span class="v-dots" id="vDots" role="tablist" aria-label="Imagens deste Mistério"></span>
       <span class="v-kicker" id="vKicker"></span>
       <span class="v-name" id="vName"></span>
+      <span class="v-obra" id="vObra"></span>
       <span class="v-autor" id="vAutor"></span>
       <!-- passar a conta sem fechar a imagem -->
       <span class="v-conta" id="vConta">
@@ -1377,7 +1395,7 @@ main {
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>
     </button>
   </div>
-  <div class="ajuda-corpo">
+  <div class="ajuda-corpo" id="ajudaCorpo">
 
     <section>
       <h3>1. Rezar e contar</h3>
@@ -1403,7 +1421,7 @@ main {
       <h3>4. Botões do alto</h3>
       <ul class="lista">
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Mostra em que parte você está. Toque para <b>ir direto</b> a qualquer parte do terço.</li>
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Ajustes:</b> ligar ou desligar o som e a vibração, e <b>recomeçar o terço</b> do início.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Ajustes:</b> ligar ou desligar o som e a vibração, escolher o <b>idioma do app</b> (português ou inglês) e <b>recomeçar o terço</b> do início.</li>
         <li><span class="chip">LA / PT</span> Orações em <b>latim</b> ou em <b>português</b>.</li>
         <li><span class="chip">☀ / ☾</span> Tela <b>clara</b> ou <b>escura</b>.</li>
         <li><span class="chip ajuda-q">?</span> Abre este tutorial.</li>
@@ -1413,7 +1431,7 @@ main {
     <section>
       <h3>5. Durante cada Mistério</h3>
       <ul class="lista">
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span> Mostra uma <b>pintura do Mistério</b>, para ajudar a contemplar. Toque nela para fechar.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span> Mostra <b>pinturas do Mistério</b>, para ajudar a contemplar. Deslize o dedo sobre a pintura para ver as outras; o <b>X</b> fecha.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditação</span> Toca a <b>meditação do Mistério</b>, segundo os escritos de <b>São Josemaria Escrivá</b> no livro <b>“Santo Rosário”</b>. Toque de novo para pausar.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Auxílio</span> Recurso de áudio que aparece em <b>momentos específicos</b>, para lhe acompanhar na oração.</li>
       </ul>
@@ -1448,6 +1466,73 @@ main {
   </div>
 </div>
 
+
+<!-- Tutorial em inglês: entra no lugar do português quando o idioma do app é inglês -->
+<template id="ajudaEn">
+    <section>
+      <h3>1. Pray and count</h3>
+      <p><b>Tap anywhere on the rosary</b> to move to the next bead.</p>
+      <p>The <b>glowing golden bead</b> shows where you are. In the middle of the rosary you see the name of the prayer and the count, for example <b>“3 of 10”</b>.</p>
+      <p>Tapped by mistake? Use <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Back</span>.</p>
+    </section>
+
+    <section>
+      <h3>2. Read the prayer</h3>
+      <p>Don’t know the prayer by heart? Tap <span class="chip cheio"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.5 4 6 3.5 3 4v11.5c3-.5 5.5 0 7 1.5 1.5-1.5 4-2 7-1.5V4c-3-.5-5.5 0-7 1.5zM10 5.5V17"/></svg>See prayer</span> and the text appears.</p>
+      <p>Inside, <b>“Next bead”</b> moves on without closing the text.</p>
+      <p>Long texts show a <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg></span> button at the side that <b>scrolls the text by itself</b>. The <span class="chip">1×</span> button changes the speed.</p>
+    </section>
+
+    <section>
+      <h3>3. The Mysteries of the day</h3>
+      <p>The rosary opens with the <b>Mysteries of the day of the week</b>. Their name appears at the top left.</p>
+      <p>Want to pray other Mysteries? <b>Tap the name</b> and choose.</p>
+    </section>
+
+    <section>
+      <h3>4. Top buttons</h3>
+      <ul class="lista">
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Shows where you are. Tap it to <b>jump straight</b> to any part of the rosary.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Settings:</b> turn the sound and vibration on or off, choose the <b>app language</b> (Portuguese or English) and <b>start the rosary over</b>.</li>
+        <li><span class="chip">LA / PT</span> Prayers in <b>Latin</b> or <b>Portuguese</b>.</li>
+        <li><span class="chip">☀ / ☾</span> <b>Light</b> or <b>dark</b> screen.</li>
+        <li><span class="chip ajuda-q">?</span> Opens this tutorial.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>5. During each Mystery</h3>
+      <ul class="lista">
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Image</span> Shows <b>paintings of the Mystery</b>, to help you contemplate. Swipe across the painting to see the others; the <b>X</b> closes it.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditation</span> Plays the <b>meditation of the Mystery</b>, from the writings of <b>Saint Josemaría Escrivá</b> in the book <b>“Holy Rosary”</b>. Tap again to pause.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Aid</span> An audio aid that appears at <b>specific moments</b>, to accompany you in prayer.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>6. Sounds</h3>
+      <p>Each tap makes the sound of a <b>small stone</b>. At the end of each decade a <b>little bell</b> rings, to tell you the <b>Glory Be</b> has come. At the end of the rosary, <b>three bells</b>.</p>
+      <p>To pray in silence, turn the sound off in <b>Settings</b>.</p>
+    </section>
+
+    <section>
+      <h3>7. Special moments</h3>
+      <p>At the <b>Spiritual Communion</b> the monstrance appears, with the prayer. Tap to continue.</p>
+      <p>At the <b>end of the rosary</b> a golden rose (the Rose of Rialp) appears with a phrase from Saint Josemaría about love for Our Lady. Then the rosary starts again with the same Mysteries, until you change them.</p>
+    </section>
+
+    <section>
+      <h3>8. Close it and come back</h3>
+      <p>The app <b>remembers where you stopped</b>. If you close or reload it, it goes back to the same bead.</p>
+      <p><b>Tip:</b> to open it like an app, add it to your phone’s home screen. On iPhone: <b>Share</b> button → <b>Add to Home Screen</b>.</p>
+    </section>
+
+    <section>
+      <h3>9. Write to the author</h3>
+      <p>At the bottom of the screen, under <b>“Send a message”</b>, you can send suggestions, criticism or praise.</p>
+    </section>
+</template>
+
 <!-- Fim do terço: a rosa dourada aparece, brilha alguns segundos e o terço recomeça -->
 <div class="rosa-fim" id="rosaFim" hidden>
   <div class="rosa-luz"></div>
@@ -1463,7 +1548,7 @@ main {
 <label id="hapticLbl" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
 
 <!-- Textos das orações e nomes dos Mistérios: edite em oracoes.js -->
-<script src="oracoes.js?v=34"></script><!-- o número força o celular a buscar a versão nova do arquivo -->
+<script src="oracoes.js?v=37"></script><!-- o número força o celular a buscar a versão nova do arquivo -->
 <script>
 (function () {
   "use strict";
@@ -1731,12 +1816,13 @@ main {
     const recente = s && s.t && (Date.now() - s.t) < 6 * 3600 * 1000;
     if (valido && (s.date === hojeStr || (s.idx > 0 && recente))) state = { date: s.date, set: s.set, idx: s.idx, t: s.t };
   } catch (e) {}
-  let ajustes = { tema: "escuro", lingua: "la", som: true, vib: true, rolagem: 1 };
+  let ajustes = { tema: "escuro", lingua: "la", idioma: "pt", som: true, vib: true, rolagem: 1 };
   try {
     const a2 = JSON.parse(localStorage.getItem(KEY_AJUSTES) || "null");
     if (a2) {
       if (a2.tema === "claro" || a2.tema === "escuro") ajustes.tema = a2.tema;
       if (a2.lingua === "la" || a2.lingua === "pt") ajustes.lingua = a2.lingua;
+      if (a2.idioma === "pt" || a2.idioma === "en") ajustes.idioma = a2.idioma;
       if (typeof a2.som === "boolean") ajustes.som = a2.som;
       if (typeof a2.vib === "boolean") ajustes.vib = a2.vib;
       if ([0.5, 1, 1.5, 2].includes(a2.rolagem)) ajustes.rolagem = a2.rolagem;
@@ -1750,14 +1836,98 @@ main {
     } catch (e) {}
   }
 
+
+  /* ---------- Idioma da interface (Ajustes): português ou inglês ----------
+     Só a interface muda. As orações seguem o botão LA / PT, à parte. */
+  const EN = {
+    // cabeçalho, botões e rótulos
+    "Escolher os Mistérios": "Choose the Mysteries", "Hoje": "Today", "Mistérios": "Mysteries",
+    "Ir para uma posição do terço": "Go to a point in the rosary", "Ajustes": "Settings",
+    "Como usar o terço": "How to use the rosary", "Passar para a próxima conta": "Go to the next bead",
+    "Idioma das orações": "Prayer language", "Orações em latim": "Prayers in Latin", "Orações em português": "Prayers in Portuguese",
+    "Ver a imagem do Mistério": "See the image of the Mystery", "Imagem": "Image",
+    "Tema": "Theme", "Tema claro": "Light theme", "Tema escuro": "Dark theme",
+    "Ouvir a meditação do Mistério": "Listen to the meditation of the Mystery", "Meditação": "Meditation",
+    "Ouvir o Auxílio": "Listen to the Aid", "Auxílio": "Aid",
+    "Toque em qualquer lugar para passar a conta": "Tap anywhere to move to the next bead",
+    "Parar o áudio": "Stop the audio", "Voltar uma conta": "Back one bead", "Voltar": "Back",
+    "Ver oração": "See prayer", "Rezar de novo": "Pray again", "Enviar uma mensagem": "Send a message",
+    "Oração": "Prayer", "Fechar": "Close", "Rolagem automática": "Auto-scroll",
+    "Iniciar rolagem automática": "Start auto-scroll", "Pausar rolagem automática": "Pause auto-scroll",
+    "Velocidade da rolagem": "Scroll speed", "Próxima conta": "Next bead",
+    "Mistérios do Rosário": "Mysteries of the Rosary", "Ir para": "Go to", "Orações finais": "Closing prayers",
+    "Concluído": "Complete", "Terço concluído": "Rosary complete",
+    // ajustes
+    "Idioma do app": "App language", "Som ao passar a conta": "Sound when moving to the next bead",
+    "Ligado": "On", "Desligado": "Off", "Vibração": "Vibration", "Ligada": "On", "Desligada": "Off",
+    "Terço": "Rosary", "Recomeçar do início": "Start over from the beginning", "Toque de novo para confirmar": "Tap again to confirm",
+    // mensagem
+    "Sugestões, críticas e elogios": "Suggestions, criticism and praise", "Tipo de mensagem": "Message type",
+    "Sugestão": "Suggestion", "Crítica": "Criticism", "Elogio": "Praise",
+    "Sua mensagem": "Your message", "Escreva aqui…": "Write here…", "Seu nome": "Your name",
+    "Seu e-mail, para receber resposta": "Your email, to receive a reply", "Enviar": "Send", "Enviando…": "Sending…", "Enviada ✓": "Sent ✓",
+    "Escreva a mensagem antes de enviar.": "Write your message before sending.",
+    "Informe o seu nome.": "Please enter your name.",
+    "Informe um e-mail válido, para receber a resposta.": "Please enter a valid email, so you can receive a reply.",
+    "Mensagem enviada. Obrigado!": "Message sent. Thank you!",
+    "Não foi possível enviar daqui. ": "It could not be sent from here. ", "Abrir no app de e-mail": "Open in your email app",
+    " ou escreva para ": " or write to ",
+    // imagem, áudio e telas cheias
+    "Imagem do Mistério": "Image of the Mystery", "Imagens deste Mistério": "Images of this Mystery", "Fechar a imagem": "Close the image",
+    "Ouvir a meditação": "Listen to the meditation", "Pausar a meditação": "Pause the meditation",
+    "Pausar o Auxílio": "Pause the Aid", "Auxílio (indisponível no momento)": "Aid (not available right now)",
+    "Ostensório com o Santíssimo Sacramento": "Monstrance with the Blessed Sacrament", "Toque para continuar": "Tap to continue",
+    "Como usar o Santo Terço": "How to use Santo Terço", "Fechar o tutorial": "Close the tutorial", "Entendi": "Got it",
+    "Rosa dourada": "Golden rose",
+    // partes do terço que não são nomes de oração
+    "Visita ao Santíssimo Sacramento": "Visit to the Blessed Sacrament",
+    "Primeiro Mistério": "First Mystery", "Segundo Mistério": "Second Mystery", "Terceiro Mistério": "Third Mystery",
+    "Quarto Mistério": "Fourth Mystery", "Quinto Mistério": "Fifth Mystery",
+    "Para as necessidades da Igreja e do Estado": "For the needs of the Church and of the State",
+    "Para a pessoa e as intenções do senhor Bispo desta Diocese": "For the person and intentions of the Bishop of this Diocese",
+    "Para as benditas almas do Purgatório": "For the holy souls in Purgatory"
+  };
+  const DIAS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const emIngles = () => ajustes.idioma === "en";
+  const T = s => (emIngles() && s && EN[s]) || s;
+  const contagemDe = c => (c && emIngles()) ? c.replace(" de ", " of ") : (c || ""); // "3 de 10" → "3 of 10"
+
+  // textos fixos da página: guarda o original em português para poder voltar
+  const TEXTOS = [], ATRIBUTOS = [];
+  (function coletarTextos() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (n.parentElement.closest("script, style, template, #ajudaCorpo")) continue;
+      const k = n.nodeValue.trim();
+      if (k && EN[k]) TEXTOS.push([n, n.nodeValue, k]);
+    }
+    document.querySelectorAll("[aria-label], [placeholder], [alt]").forEach(e => {
+      ["aria-label", "placeholder", "alt"].forEach(a => { const v = e.getAttribute(a); if (v && EN[v]) ATRIBUTOS.push([e, a, v]); });
+    });
+  })();
+  const ajudaCorpo = document.getElementById("ajudaCorpo");
+  const AJUDA_PT = ajudaCorpo.innerHTML;
+  const AJUDA_EN = document.getElementById("ajudaEn").innerHTML;
+  function aplicarIdioma() {
+    const en = emIngles();
+    document.documentElement.lang = en ? "en" : "pt-BR";
+    TEXTOS.forEach(([n, orig, k]) => { n.nodeValue = en ? orig.replace(k, EN[k]) : orig; });
+    ATRIBUTOS.forEach(([e, a, v]) => e.setAttribute(a, en ? EN[v] : v));
+    const html = en ? AJUDA_EN : AJUDA_PT;
+    if (ajudaCorpo.innerHTML !== html) ajudaCorpo.innerHTML = html;
+  }
+
   /* ---------- Interface ---------- */
 
   const $ = id => document.getElementById(id);
   const center = $("center"), hint = $("hint"), stage = $("stage");
   let ultimo = -1;
 
-  const conjunto = () => MISTERIOS[state.set][ajustes.lingua];
-  const tituloDe = p => p.oracao ? ORACOES[ajustes.lingua][p.oracao].titulo : p.titulo;
+  const nomesDe = key => (emIngles() && MISTERIOS[key].en) || MISTERIOS[key][ajustes.lingua];
+  const conjunto = () => nomesDe(state.set);
+  // nome de oração segue o idioma das orações; o resto do título segue o idioma do app
+  const tituloDe = p => p.oracao ? ORACOES[ajustes.lingua][p.oracao].titulo : T(p.titulo);
 
   function aplicarTema() {
     document.documentElement.setAttribute("data-tema", ajustes.tema);
@@ -1771,6 +1941,8 @@ main {
     $("somOff").setAttribute("aria-pressed", !ajustes.som);
     $("vibOn").setAttribute("aria-pressed", ajustes.vib);
     $("vibOff").setAttribute("aria-pressed", !ajustes.vib);
+    $("idiomaPt").setAttribute("aria-pressed", ajustes.idioma === "pt");
+    $("idiomaEn").setAttribute("aria-pressed", ajustes.idioma === "en");
   }
 
   // o nome dos Mistérios diminui só o necessário para caber numa linha (cada tela e cada nome é diferente)
@@ -1784,7 +1956,7 @@ main {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajustarNome()); // depois que a fonte do título carrega
 
   function renderCabecalho() {
-    $("dayLbl").textContent = DIAS[hoje.getDay()]; // só o dia (a lista de Mistérios marca qual é o de "Hoje")
+    $("dayLbl").textContent = (emIngles() ? DIAS_EN : DIAS)[hoje.getDay()]; // só o dia (a lista de Mistérios marca qual é o de "Hoje")
     $("setLbl").textContent = conjunto().nome;
     ajustarNome();
   }
@@ -1820,17 +1992,17 @@ main {
     const s = fim
       ? { secao: "Terço concluído", titulo: "", contagem: "" }
       : passos[i];
-    $("kicker").textContent = s.secao || "";
+    $("kicker").textContent = T(s.secao) || "";
     $("mname").textContent = s.misterio ? conjunto().misterios[s.misterio - 1] : "";
     const t = $("ptitle");
     t.textContent = fim ? s.titulo : tituloDe(s);
     t.classList.toggle("medio", t.textContent.length > 12 && t.textContent.length <= 15); // ex.: "Oratio Fatimae", que fica numa linha só
     t.classList.toggle("long", t.textContent.length > 22 && t.textContent.length <= 32);
     t.classList.toggle("xlong", t.textContent.length > 32);
-    $("count").textContent = s.contagem || "";
+    $("count").textContent = contagemDe(s.contagem);
     const img = imagemAtual();
     $("imgBtn").hidden = !img;
-    if (img) new Image().src = img.arquivo; // já carrega a imagem, para abrir na hora
+    if (img) new Image().src = img.arquivo; // já carrega a imagem sorteada, para abrir na hora
     sincronizarAudio();
     if (ultimo !== -1 && ultimo !== i) {
       center.classList.remove("swap");
@@ -1839,13 +2011,13 @@ main {
     }
     ultimo = i;
 
-    $("stepLbl").textContent = fim ? "Concluído" : (i + 1) + " / " + n;
+    $("stepLbl").textContent = fim ? T("Concluído") : (i + 1) + " / " + n;
     $("bar").style.width = (Math.min(i, n) / n * 100) + "%";
     $("backBtn").disabled = i === 0;
     // no fim do terço, o botão principal vira "Rezar de novo"
-    $("textLbl").textContent = fim ? "Rezar de novo" : "Ver oração";
+    $("textLbl").textContent = T(fim ? "Rezar de novo" : "Ver oração");
     $("resetBtn").disabled = i === 0;
-    $("resetBtn").textContent = "Recomeçar do início";
+    $("resetBtn").textContent = T("Recomeçar do início");
     $("resetBtn").classList.remove("warn");
     salvar();
   }
@@ -2155,7 +2327,7 @@ main {
       return;
     }
     btn.classList.add("warn");
-    btn.textContent = "Toque de novo para confirmar";
+    btn.textContent = T("Toque de novo para confirmar");
     resetTimer = setTimeout(render, 3000);
   });
 
@@ -2187,9 +2359,9 @@ main {
     const s = passos[state.idx];
     $("sheetTitle").textContent = tituloDe(s);
     const sub = [];
-    if (s.secao) sub.push(s.secao);
+    if (s.secao) sub.push(T(s.secao));
     if (s.misterio) sub.push(conjunto().misterios[s.misterio - 1]);
-    if (s.contagem) sub.push(s.contagem);
+    if (s.contagem) sub.push(contagemDe(s.contagem));
     $("sheetSub").textContent = sub.join(" · ");
     const body = $("sheetBody");
     body.textContent = "";
@@ -2217,7 +2389,7 @@ main {
       ? '<rect x="5" y="4" width="3.6" height="12" rx="1"/><rect x="11.4" y="4" width="3.6" height="12" rx="1"/>'
       : '<path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/>';
     $("rolarBtn").setAttribute("aria-pressed", rolando);
-    $("rolarBtn").setAttribute("aria-label", rolando ? "Pausar rolagem automática" : "Iniciar rolagem automática");
+    $("rolarBtn").setAttribute("aria-label", T(rolando ? "Pausar rolagem automática" : "Iniciar rolagem automática"));
   }
   function passoRolagem(t) {
     if (!rolando) return;
@@ -2281,7 +2453,7 @@ main {
     const list = $("setList");
     list.textContent = "";
     Object.keys(MISTERIOS).forEach(key => {
-      const S = MISTERIOS[key][ajustes.lingua];
+      const S = nomesDe(key);
       const b = document.createElement("button");
       b.type = "button";
       b.className = "setopt" + (key === state.set ? " sel" : "");
@@ -2292,7 +2464,7 @@ main {
       b.appendChild(txt);
       if (key === conjuntoHoje) {
         const tag = document.createElement("span");
-        tag.className = "tag"; tag.textContent = "Hoje";
+        tag.className = "tag"; tag.textContent = T("Hoje");
         b.appendChild(tag);
       }
       b.addEventListener("click", () => {
@@ -2308,25 +2480,42 @@ main {
 
   /* ---------- Imagem do Mistério ---------- */
 
-  function imagemAtual() {
+  // cada Mistério tem uma lista de pinturas; ao entrar num Mistério, sorteia por qual começar
+  let galeriaChave = "", galeriaIdx = 0;
+  function imagensAtuais() {
     const s = passos[state.idx];
-    if (!s || !s.misterio) return null;
+    if (!s || !s.misterio) return [];
     const lista = IMAGENS[state.set];
-    return (lista && lista[s.misterio - 1]) || null;
+    const item = lista && lista[s.misterio - 1];
+    if (!item) return [];
+    const imgs = Array.isArray(item) ? item : [item];
+    const chave = state.set + "-" + s.misterio;
+    if (chave !== galeriaChave) { galeriaChave = chave; galeriaIdx = Math.floor(Math.random() * imgs.length); }
+    if (galeriaIdx >= imgs.length) galeriaIdx = 0;
+    return imgs;
+  }
+  function imagemAtual() {
+    const imgs = imagensAtuais();
+    return imgs.length ? imgs[galeriaIdx] : null;
   }
   const viewer = $("viewer"), fig = $("viewerFig");
   // mostra a pintura do Mistério atual e a conta em que a pessoa está
   function atualizarViewer() {
     const img = imagemAtual(), s = passos[state.idx];
     if (!img) { viewer.hidden = true; return; }    // saiu dos Mistérios: fecha a imagem
+    const imgs = imagensAtuais();
     if ($("viewerImg").getAttribute("src") !== img.arquivo) {
       $("viewerImg").src = img.arquivo;
-      $("viewerImg").alt = conjunto().misterios[s.misterio - 1];
+      $("viewerImg").alt = (img.titulo ? img.titulo + ", " : "") + conjunto().misterios[s.misterio - 1];
     }
-    $("vKicker").textContent = s.secao;
+    $("vKicker").textContent = T(s.secao);
     $("vName").textContent = conjunto().misterios[s.misterio - 1];
+    $("vObra").textContent = img.titulo || "";
     $("vAutor").textContent = img.autor || "";
-    $("vPasso").textContent = tituloDe(s) + (s.contagem ? " · " + s.contagem : "");
+    desenharPontos(imgs.length);
+    // já carrega as vizinhas, para o deslizar ser imediato
+    if (imgs.length > 1) [1, -1].forEach(d => { new Image().src = imgs[(galeriaIdx + d + imgs.length) % imgs.length].arquivo; });
+    $("vPasso").textContent = tituloDe(s) + (s.contagem ? " · " + contagemDe(s.contagem) : "");
     $("vVolta").disabled = state.idx === 0;
   }
   $("imgBtn").addEventListener("click", e => {
@@ -2349,6 +2538,96 @@ main {
     avancar();
     if (!viewer.hidden) atualizarViewer();
   });
+  // pontinhos: um por pintura, o aceso é a que está na tela (tocar num pontinho vai direto a ela)
+  const dots = $("vDots");
+  function desenharPontos(n) {
+    if (n < 2) { dots.innerHTML = ""; return; }
+    if (dots.children.length !== n || dots.dataset.idioma !== ajustes.idioma) {
+      dots.dataset.idioma = ajustes.idioma;
+      dots.innerHTML = "";
+      for (let k = 0; k < n; k++) {
+        const b = document.createElement("button");
+        b.type = "button"; b.setAttribute("role", "tab");
+        b.setAttribute("aria-label", (emIngles() ? "Image " + (k + 1) + " of " : "Imagem " + (k + 1) + " de ") + n);
+        b.addEventListener("click", e => { e.stopPropagation(); if (k !== galeriaIdx) trocarImagem(k > galeriaIdx ? 1 : -1, k); });
+        dots.appendChild(b);
+      }
+    }
+    [...dots.children].forEach((b, k) => { b.classList.toggle("on", k === galeriaIdx); b.setAttribute("aria-selected", k === galeriaIdx); });
+  }
+  // troca de pintura: a atual sai para o lado do dedo e a nova entra pelo outro
+  const vImg = $("viewerImg");
+  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
+  let trocando = false;
+  function trocarImagem(dir, alvo) {
+    const imgs = imagensAtuais(), n = imgs.length;
+    if (n < 2 || trocando) return;
+    const novo = alvo != null ? alvo : (galeriaIdx + dir + n) % n;
+    if (semMovimento.matches) { galeriaIdx = novo; vImg.style.transform = ""; atualizarViewer(); return; }
+    trocando = true;
+    const w = vImg.getBoundingClientRect().width || 300;
+    vImg.classList.remove("arrasta"); vImg.classList.add("desliza");
+    vImg.style.transform = "translateX(" + (-dir * w * .6) + "px)"; vImg.style.opacity = "0";
+    setTimeout(() => {
+      galeriaIdx = novo;
+      vImg.classList.remove("desliza");
+      vImg.style.transform = "translateX(" + (dir * w * .6) + "px)";
+      atualizarViewer();
+      const entrar = () => {
+        requestAnimationFrame(() => {
+          vImg.classList.add("desliza");
+          vImg.style.transform = ""; vImg.style.opacity = "";
+          setTimeout(() => { vImg.classList.remove("desliza"); trocando = false; }, 230);
+        });
+      };
+      if (vImg.complete) requestAnimationFrame(entrar); else { vImg.onload = vImg.onerror = () => { vImg.onload = vImg.onerror = null; entrar(); }; }
+    }, 200);
+  }
+  // deslizar o dedo sobre a pintura: a imagem acompanha o dedo; passou de um tanto, troca
+  let toque = null;
+  vImg.addEventListener("pointerdown", e => {
+    if (trocando || imagensAtuais().length < 2) return;
+    toque = { x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, horiz: null, t: Date.now() };
+  });
+  vImg.addEventListener("pointermove", e => {
+    if (!toque || e.pointerId !== toque.id) return;
+    const dx = e.clientX - toque.x, dy = e.clientY - toque.y;
+    if (toque.horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      toque.horiz = Math.abs(dx) > Math.abs(dy);
+      if (toque.horiz) { try { vImg.setPointerCapture(e.pointerId); } catch (_) {} vImg.classList.add("arrasta"); }
+    }
+    if (!toque.horiz) return;
+    toque.dx = dx;
+    vImg.style.transform = "translateX(" + dx + "px)";
+    vImg.style.opacity = String(Math.max(.4, 1 - Math.abs(dx) / 500));
+  });
+  function soltar(e) {
+    if (!toque || e.pointerId !== toque.id) return;
+    const t = toque; toque = null;
+    vImg.classList.remove("arrasta");
+    if (!t.horiz) {
+      // toque rápido (sem arrastar) na altura da pintura: no quarto esquerdo da TELA volta, no quarto direito avança; no centro nada acontece
+      if (t.horiz === null && Date.now() - t.t < 500) {
+        const fx = e.clientX / (window.innerWidth || document.documentElement.clientWidth);
+        if (fx < .25) trocarImagem(-1);
+        else if (fx > .75) trocarImagem(1);
+      }
+      return;
+    }
+    const rapido = Math.abs(t.dx) > 25 && Date.now() - t.t < 300;
+    if (Math.abs(t.dx) > 60 || rapido) trocarImagem(t.dx < 0 ? 1 : -1);
+    else { vImg.classList.add("desliza"); vImg.style.transform = ""; vImg.style.opacity = ""; setTimeout(() => vImg.classList.remove("desliza"), 230); }
+  }
+  vImg.addEventListener("pointerup", soltar);
+  vImg.addEventListener("pointercancel", soltar);
+  vImg.addEventListener("dragstart", e => e.preventDefault());
+  // no computador, as setas trocam de pintura enquanto a imagem está aberta
+  document.addEventListener("keydown", e => {
+    if (viewer.hidden) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); trocarImagem(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); trocarImagem(1); }
+  });
+
   // com a imagem aberta, só o X fecha e só os botões passam ou voltam a conta (tocar na imagem não faz nada)
   viewer.addEventListener("click", e => e.stopPropagation());
   $("viewerClose").addEventListener("click", e => { e.stopPropagation(); viewer.hidden = true; });
@@ -2420,10 +2699,10 @@ main {
       if (!cap) return;
       b.classList.toggle("desativado", !!cap.desativado);
       b.setAttribute("aria-disabled", cap.desativado ? "true" : "false");
-      if (cap.desativado) { b.setAttribute("aria-label", "Auxílio (indisponível no momento)"); $(bt.ico).innerHTML = PLAY; return; }
+      if (cap.desativado) { b.setAttribute("aria-label", T("Auxílio (indisponível no momento)")); $(bt.ico).innerHTML = PLAY; return; }
       const meu = ativo && ativo.chave === cap.chave && tocando;
       $(bt.ico).innerHTML = meu ? PAUSE : PLAY; // o ícone mostra se está tocando (pausa) ou parado (play)
-      b.setAttribute("aria-label", (meu ? "Pausar " : "Ouvir ") + bt.nome);
+      b.setAttribute("aria-label", T((meu ? "Pausar " : "Ouvir ") + bt.nome));
     });
   }
 
@@ -2538,7 +2817,7 @@ main {
       const chave = p.secao || null;
       if (chave && chave !== grupoAtual) {
         const h = document.createElement("h4");
-        h.textContent = p.secao;
+        h.textContent = T(p.secao);
         if (p.misterio) {
           const m = document.createElement("small");
           m.textContent = conjunto().misterios[p.misterio - 1];
@@ -2552,7 +2831,7 @@ main {
           list.appendChild(sp);
         } else {
           const h = document.createElement("h4");
-          h.textContent = "Orações finais";
+          h.textContent = T("Orações finais");
           list.appendChild(h);
         }
       }
@@ -2561,7 +2840,7 @@ main {
       b.type = "button";
       b.className = "jitem" + (i === state.idx ? " atual" : i < state.idx ? " feito" : "");
       const t = document.createElement("span"); t.textContent = tituloDe(p);
-      const c = document.createElement("span"); c.textContent = p.contagem || "";
+      const c = document.createElement("span"); c.textContent = contagemDe(p.contagem);
       b.appendChild(t); b.appendChild(c);
       b.addEventListener("click", () => {
         state.idx = i;
@@ -2707,10 +2986,10 @@ main {
     st.className = "msg-status";
     const nome = $("msgNome").value.trim(), email = $("msgEmail").value.trim();
     // mensagem, nome e e-mail são obrigatórios
-    if (!texto) { st.textContent = "Escreva a mensagem antes de enviar."; $("msgTexto").focus(); return; }
-    if (!nome) { st.textContent = "Informe o seu nome."; $("msgNome").focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.textContent = "Informe um e-mail válido, para receber a resposta."; $("msgEmail").focus(); return; }
-    btn.disabled = true; btn.textContent = "Enviando…";
+    if (!texto) { st.textContent = T("Escreva a mensagem antes de enviar."); $("msgTexto").focus(); return; }
+    if (!nome) { st.textContent = T("Informe o seu nome."); $("msgNome").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.textContent = T("Informe um e-mail válido, para receber a resposta."); $("msgEmail").focus(); return; }
+    btn.disabled = true; btn.textContent = T("Enviando…");
     try {
       const r = await fetch("https://formsubmit.co/ajax/" + EMAIL_AUTOR, {
         method: "POST",
@@ -2728,30 +3007,30 @@ main {
       if (!r.ok) throw new Error("http " + r.status);
       // enviada: limpa o formulário (para não reenviar), agradece e fecha a tela
       enviada = true;
-      st.textContent = "Mensagem enviada. Obrigado!";
+      st.textContent = T("Mensagem enviada. Obrigado!");
       st.className = "msg-status ok";
       limparMensagem();
-      btn.textContent = "Enviada ✓";
+      btn.textContent = T("Enviada ✓");
       vibrar(12);
       setTimeout(() => {
         enviada = false;
-        btn.disabled = false; btn.textContent = "Enviar";
+        btn.disabled = false; btn.textContent = T("Enviar");
         st.textContent = ""; st.className = "msg-status";
         if (!$("msgSheet").hidden) fecharFolhas();
-        aviso("Mensagem enviada. Obrigado!");
+        aviso(T("Mensagem enviada. Obrigado!"));
       }, 1600);
     } catch (err) {
       // sem conexão com o serviço (ou dentro do link do Claude): oferece o app de e-mail
       const assunto = encodeURIComponent("Santo Terço · " + tipoMsg);
       const corpo = encodeURIComponent(texto + (nome ? "\n\n" + nome : ""));
       st.innerHTML = "";
-      st.append("Não foi possível enviar daqui. ");
+      st.append(T("Não foi possível enviar daqui. "));
       const a = document.createElement("a");
       a.href = "mailto:" + EMAIL_AUTOR + "?subject=" + assunto + "&body=" + corpo;
-      a.textContent = "Abrir no app de e-mail";
-      st.append(a, " ou escreva para " + EMAIL_AUTOR + ".");
+      a.textContent = T("Abrir no app de e-mail");
+      st.append(a, T(" ou escreva para ") + EMAIL_AUTOR + ".");
     } finally {
-      if (!enviada) { btn.disabled = false; btn.textContent = "Enviar"; }
+      if (!enviada) { btn.disabled = false; btn.textContent = T("Enviar"); }
     }
   });
   let enviada = false;
@@ -2795,6 +3074,18 @@ main {
     render();
   }));
 
+  document.querySelectorAll("[data-idioma]").forEach(b => b.addEventListener("click", () => {
+    if (ajustes.idioma === b.dataset.idioma) return;
+    ajustes.idioma = b.dataset.idioma;
+    aplicarIdioma();
+    aplicarTema();
+    renderCabecalho();
+    render();
+    iconeRolagem();
+    if (!$("prayerSheet").hidden) preencherOracao();
+    if (!viewer.hidden) atualizarViewer();
+  }));
+
   /* ---------- Manter a tela acesa ---------- */
 
   let wake = null;
@@ -2813,10 +3104,12 @@ main {
   window.addEventListener("pagehide", salvar); // garante a posição salva ao fechar ou recarregar
 
   carregarSpotify(); // o player já vai carregando, para o áudio começar na hora do toque
+  aplicarIdioma();
   aplicarTema();
   renderCabecalho();
   render();
 })();
 </script>
+
 </body>
 </html>
