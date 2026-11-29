@@ -80,7 +80,14 @@
 * { box-sizing: border-box; }
 
 [hidden] { display: none !important; }
-html { height: 100%; }
+html {
+  height: 100%;
+  /* altura da área visível medida pelo app (ver o script logo abaixo do estilo); sem ela, 100% */
+  height: var(--app-h, 100%);
+  overflow: hidden;
+}
+/* telas por cima do app (imagem, orações, ajuda...) também ocupam a área visível inteira */
+.viewer, .sheet-wrap, .comunhao, .ajuda, .rosa-fim { height: var(--app-h, auto); }
 body {
   height: 100%;
   margin: 0;
@@ -1126,6 +1133,33 @@ main {
   .b, #halo, .progress span { transition-duration: .01s; }
 }
 </style>
+<script>
+/* Ocupa sempre toda a área visível da tela.
+   No iPhone, aberto pelo ícone da tela de início, o Safari informa uma altura menor que a tela
+   (desconta a barra de status, embora a página se estenda por baixo dela), e sobrava uma faixa vazia embaixo.
+   Aqui o app mede a altura de verdade e a guarda em --app-h; mede de novo ao girar ou redimensionar. */
+(function () {
+  var raiz = document.documentElement;
+  var ios = /iP(hone|od|ad)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  function tela() {
+    return navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
+  }
+  function ajustar() {
+    var h = window.innerHeight;
+    if (ios && tela()) {
+      var retrato = matchMedia("(orientation: portrait)").matches;
+      var alturaTela = retrato ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      if (alturaTela > h) h = alturaTela;
+    }
+    raiz.style.setProperty("--app-h", h + "px");
+  }
+  ajustar();
+  window.addEventListener("resize", ajustar);
+  window.addEventListener("orientationchange", function () { setTimeout(ajustar, 250); });
+  window.addEventListener("pageshow", ajustar);
+  if (window.visualViewport) visualViewport.addEventListener("resize", ajustar);
+})();
+</script>
 
 <header class="top">
   <button id="setBtn" class="setbtn" type="button" aria-haspopup="dialog" aria-label="Escolher os Mistérios">
