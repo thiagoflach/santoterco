@@ -1685,7 +1685,7 @@ body.modo-apoio main { cursor: default; }
 
     <section>
       <h3>10. Sons, vibração e tela acesa</h3>
-      <p>Cada toque faz o som de uma <b>pedrinha</b>. No fim de cada dezena toca um <b>sininho</b>, para avisar que chegou o <b>Glória ao Pai</b>. No fim do terço, <b>três sininhos</b>.</p>
+      <p>Cada toque faz o som de uma <b>pedrinha</b>. No fim de cada dezena toca um <b>sininho</b>, para avisar que chegou o <b>Glória ao Pai</b>. Ao passar do Glória para a <b>Oração de Fátima</b>, toca uma pedrinha mais aguda, como cristal. No fim do terço, <b>três sininhos</b>.</p>
       <p>O celular também <b>vibra</b> de leve a cada conta, com um toque duplo no começo de cada Mistério e no Glória ao Pai.</p>
       <p>Para rezar em silêncio, desligue o som ou a vibração nos <b>Ajustes</b>.</p>
       <p>Enquanto você reza, o app procura manter a <b>tela do celular acesa</b>.</p>
@@ -1817,7 +1817,7 @@ body.modo-apoio main { cursor: default; }
 
     <section>
       <h3>10. Sound, vibration and screen</h3>
-      <p>Each tap makes the sound of a <b>small stone</b>. At the end of each decade a <b>little bell</b> rings, to tell you the <b>Glory Be</b> has come. At the end of the rosary, <b>three bells</b>.</p>
+      <p>Each tap makes the sound of a <b>small stone</b>. At the end of each decade a <b>little bell</b> rings, to tell you the <b>Glory Be</b> has come. Moving from the Glory Be to the <b>Fatima Prayer</b> plays a higher, crystal-like stone sound. At the end of the rosary, <b>three bells</b>.</p>
       <p>The phone also <b>vibrates</b> gently with each bead, with a double pulse at the start of each Mystery and at the Glory Be.</p>
       <p>To pray in silence, turn the sound or vibration off in <b>Settings</b>.</p>
       <p>While you pray, the app tries to keep your <b>phone screen on</b>.</p>
@@ -2560,7 +2560,8 @@ body.modo-apoio main { cursor: default; }
     const s = passos[state.idx];
     const fimDaDezena = !!(s && s.misterio && s.titulo === "Glória ao Pai");
     vibrar(s && (s.novo || fimDaDezena) ? [14, 60, 14] : 10);
-    if (fimDaDezena) somDeSino(); else if (s) somDePedra(!!s.novo);
+    const doGloriaParaFatima = !!(s && s.misterio && s.titulo === "Oração de Fátima");
+    if (fimDaDezena) somDeSino(); else if (doGloriaParaFatima) somDeConcluida(); else if (s) somDePedra(!!s.novo);
     balancar();
     if (state.idx >= passos.length) celebrarFim();
     hint.classList.add("gone");
