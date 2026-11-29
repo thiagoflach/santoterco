@@ -384,6 +384,10 @@ main {
 /* Meditação e Auxílio nos cantos de baixo da área do terço */
 .canto-esq, .canto-dir { position: absolute; bottom: 8px; z-index: 3; }
 .canto-esq { left: 0; }
+/* seletor de modo (Virtual | Físico), no meio da faixa do topo */
+.mini.modo-mini button { width: auto; padding: 0 9px; letter-spacing: .02em; font-size: 12px; }
+@media (max-width: 374px) { .mini.modo-mini button { padding: 0 6px; font-size: 11.5px; letter-spacing: 0; } }
+@media (max-width: 340px) { .toolbar { gap: 6px; } .mini.modo-mini button { padding: 0 4px; font-size: 11px; } }
 .canto-dir { right: 0; }
 .mini {
   display: inline-flex;
@@ -1309,9 +1313,11 @@ body.modo-apoio main { cursor: default; }
       </div>
     </div>
     <div class="col-meio">
-      <button class="imgbtn" id="imgBtn" type="button" hidden aria-label="Ver a imagem do Mistério">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem
-      </button>
+      <!-- modo do terço: Virtual (o terço desenhado) ou Físico (apoio para quem tem um terço nas mãos) -->
+      <div class="mini modo-mini" role="group" aria-label="Modo">
+      <button type="button" id="modoTerco" data-modo="terco">Virtual</button>
+      <button type="button" id="modoApoio" data-modo="apoio">Físico</button>
+      </div>
     </div>
     <div class="col-dir">
       <div class="mini" role="group" aria-label="Tema">
@@ -1366,6 +1372,10 @@ body.modo-apoio main { cursor: default; }
       <div class="a-oracoes" id="aOracoes"></div>
     </div>
   </section>
+  <!-- Imagem do Mistério: canto de baixo, à direita (durante os Mistérios; o Auxílio só aparece na Ladainha, fora deles) -->
+  <button class="imgbtn canto-dir" id="imgBtn" type="button" hidden aria-label="Ver a imagem do Mistério">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem
+      </button>
   <!-- áudio nos cantos de baixo (o pingente e a cruz ficam no centro): Meditação à esquerda, Auxílio à direita -->
   <button class="imgbtn audbtn canto-esq" id="vAudio" type="button" hidden aria-label="Ouvir a meditação do Mistério">
   <svg id="vAudioIco" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>
@@ -1456,13 +1466,6 @@ body.modo-apoio main { cursor: default; }
       </button>
     </div>
     <div class="opts">
-      <div>
-        <div class="opt-label" id="lblModo">Modo</div>
-        <div class="seg" role="group" aria-labelledby="lblModo">
-          <button type="button" id="modoTerco" data-modo="terco">Virtual</button>
-          <button type="button" id="modoApoio" data-modo="apoio">Físico</button>
-        </div>
-      </div>
       <div>
         <div class="opt-label" id="lblIdioma">Idioma do app</div>
         <div class="seg" role="group" aria-labelledby="lblIdioma">
@@ -1594,7 +1597,7 @@ body.modo-apoio main { cursor: default; }
 
     <section>
       <h3>1. Modo Virtual</h3>
-      <p>O app tem <b>dois modos</b> de rezar o terço: <b>Virtual</b> e <b>Físico</b>. Escolha nos <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ajustes</span>, em <b>“Modo”</b>. O app lembra a sua escolha.</p>
+      <p>O app tem <b>dois modos</b> de rezar o terço: <b>Virtual</b> e <b>Físico</b>. Troque de modo no botão <span class="chip">Virtual | Físico</span>, no alto, no meio da tela. Ele aparece nos dois modos. O app sempre abre no modo <b>Virtual</b>.</p>
       <p>No modo <b>Virtual</b> você reza <b>sem precisar de um terço nas mãos</b>: o terço aparece desenhado na tela e cada toque passa uma conta.</p>
       <p>As seções a partir da 3 explicam o modo Virtual em detalhes.</p>
     </section>
@@ -1639,8 +1642,9 @@ body.modo-apoio main { cursor: default; }
       <h3>6. Botões do alto</h3>
       <ul class="lista">
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Mostra em que parte você está. Toque para ver a lista de todas as partes e <b>ir direto</b> a qualquer uma.</li>
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Ajustes:</b> escolher o <b>modo</b> (Virtual ou Físico), o <b>idioma do app</b>, ligar ou desligar o <b>som</b> e a <b>vibração</b>, e <b>recomeçar o terço</b> do início. Para recomeçar, toque duas vezes no botão: o segundo toque confirma.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Ajustes:</b> escolher o <b>idioma do app</b>, ligar ou desligar o <b>som</b> e a <b>vibração</b>, e <b>recomeçar o terço</b> do início. Para recomeçar, toque duas vezes no botão: o segundo toque confirma.</li>
         <li><span class="chip">LA / PT</span> Orações em <b>latim</b> ou em <b>português</b>. Veja mais em “Idiomas”.</li>
+        <li><span class="chip">Virtual | Físico</span> No meio, entre LA / PT e o tema: troca o <b>modo</b> do terço (veja as seções 1 e 2).</li>
         <li><span class="chip">☀ / ☾</span> Tela <b>clara</b> ou <b>escura</b>. O app lembra a sua escolha.</li>
         <li><span class="chip ajuda-q">?</span> Abre esta ajuda. Use o <b>índice</b> no começo para ir direto ao assunto.</li>
       </ul>
@@ -1658,7 +1662,7 @@ body.modo-apoio main { cursor: default; }
 
     <section>
       <h3>8. Pinturas do Mistério</h3>
-      <p>Durante cada Mistério aparece, no alto, o botão <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span>. Ele mostra <b>pinturas do Mistério</b>, para ajudar a contemplar. Cada Mistério tem várias pinturas, e a cada vez o app começa por uma diferente.</p>
+      <p>Durante cada Mistério aparece, embaixo, à direita, o botão <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span>. Ele mostra <b>pinturas do Mistério</b>, para ajudar a contemplar. Cada Mistério tem várias pinturas, e a cada vez o app começa por uma diferente.</p>
       <ul class="lista">
         <li><b>Ver outras pinturas:</b> deslize o dedo para o lado sobre a pintura, ou toque perto da <b>borda esquerda ou direita</b> da tela. Os <b>pontinhos</b> mostram quantas há; tocar num deles vai direto àquela pintura.</li>
         <li><b>Rezar olhando a pintura:</b> embaixo dela há <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Voltar</span> e <span class="chip">Próxima conta<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></span>, para passar as contas sem fechar a imagem.</li>
@@ -1725,7 +1729,7 @@ body.modo-apoio main { cursor: default; }
 <template id="ajudaEn">
     <section>
       <h3>1. Virtual mode</h3>
-      <p>The app has <b>two ways</b> to pray the rosary: <b>Virtual</b> and <b>Physical</b>. Choose one in <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</span>, under <b>“Mode”</b>. The app remembers your choice.</p>
+      <p>The app has <b>two ways</b> to pray the rosary: <b>Virtual</b> and <b>Physical</b>. Switch with the <span class="chip">Virtual | Physical</span> button at the top, in the middle of the screen. It appears in both modes. The app always opens in <b>Virtual</b> mode.</p>
       <p>In <b>Virtual</b> mode you pray <b>without needing a rosary in your hands</b>: the rosary is drawn on the screen and each tap moves to the next bead.</p>
       <p>The sections from 3 onwards explain Virtual mode in detail.</p>
     </section>
@@ -1770,8 +1774,9 @@ body.modo-apoio main { cursor: default; }
       <h3>6. Top buttons</h3>
       <ul class="lista">
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Shows where you are. Tap it to see a list of every part and <b>jump straight</b> to any of them.</li>
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Settings:</b> choose the <b>mode</b> (Virtual or Physical), the <b>app language</b>, turn the <b>sound</b> and <b>vibration</b> on or off, and <b>start the rosary over</b>. To start over, tap the button twice: the second tap confirms.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Settings:</b> choose the <b>app language</b>, turn the <b>sound</b> and <b>vibration</b> on or off, and <b>start the rosary over</b>. To start over, tap the button twice: the second tap confirms.</li>
         <li><span class="chip">LA / PT</span> Prayers in <b>Latin</b> or <b>Portuguese</b>. See more in “Languages”.</li>
+        <li><span class="chip">Virtual | Physical</span> In the middle, between LA / PT and the theme: switches the rosary <b>mode</b> (see sections 1 and 2).</li>
         <li><span class="chip">☀ / ☾</span> <b>Light</b> or <b>dark</b> screen. The app remembers your choice.</li>
         <li><span class="chip ajuda-q">?</span> Opens this help. Use the <b>contents</b> at the top to go straight to a topic.</li>
       </ul>
@@ -1789,7 +1794,7 @@ body.modo-apoio main { cursor: default; }
 
     <section>
       <h3>8. Paintings of the Mystery</h3>
-      <p>During each Mystery the <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Image</span> button appears at the top. It shows <b>paintings of the Mystery</b>, to help you contemplate. Each Mystery has several paintings, and each time the app starts with a different one.</p>
+      <p>During each Mystery the <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Image</span> button appears at the bottom right. It shows <b>paintings of the Mystery</b>, to help you contemplate. Each Mystery has several paintings, and each time the app starts with a different one.</p>
       <ul class="lista">
         <li><b>See other paintings:</b> swipe sideways across the painting, or tap near the <b>left or right edge</b> of the screen. The <b>dots</b> show how many there are; tap one to go straight to that painting.</li>
         <li><b>Pray while looking at the painting:</b> below it there are <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Back</span> and <span class="chip">Next bead<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></span>, so you can move through the beads without closing the image.</li>
@@ -2129,7 +2134,7 @@ body.modo-apoio main { cursor: default; }
     const recente = s && s.t && (Date.now() - s.t) < 6 * 3600 * 1000;
     if (valido && (s.date === hojeStr || (s.idx > 0 && recente))) state = { date: s.date, set: s.set, idx: s.idx, t: s.t };
   } catch (e) {}
-  let ajustes = { tema: "escuro", lingua: "la", idioma: "pt", som: true, vib: true, rolagem: 1, modo: "terco" };
+  let ajustes = { tema: "escuro", lingua: "la", idioma: "pt", som: true, vib: true, rolagem: 1, modo: "terco" }; // o app abre sempre no modo Virtual ("terco")
   try {
     const a2 = JSON.parse(localStorage.getItem(KEY_AJUSTES) || "null");
     if (a2) {
@@ -2139,7 +2144,6 @@ body.modo-apoio main { cursor: default; }
       if (typeof a2.som === "boolean") ajustes.som = a2.som;
       if (typeof a2.vib === "boolean") ajustes.vib = a2.vib;
       if ([0.5, 1, 1.5, 2].includes(a2.rolagem)) ajustes.rolagem = a2.rolagem;
-      if (a2.modo === "terco" || a2.modo === "apoio") ajustes.modo = a2.modo;
     }
   } catch (e) {}
   function salvar() {
