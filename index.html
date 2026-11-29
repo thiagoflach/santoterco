@@ -985,14 +985,14 @@ main {
   position: fixed; inset: 0; z-index: 60;
   display: flex; align-items: center; justify-content: center;
   padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
-  background: var(--backdrop);
+  background: color-mix(in srgb, var(--bg) 25%, transparent);
   animation: fade .3s ease;
 }
 .novidades[hidden] { display: none; }
 .nov-card {
   display: flex; flex-direction: column;
   width: min(100%, 460px); max-height: 100%;
-  background: var(--raised); color: var(--fg);
+  background: color-mix(in srgb, var(--raised) 86%, transparent); color: var(--fg); /* levemente transparente: o terço aparece de leve por trás */
   border: 1px solid var(--line); border-radius: 18px;
   box-shadow: var(--shadow);
   padding: 16px 18px 18px;
