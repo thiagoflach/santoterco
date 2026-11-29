@@ -1966,7 +1966,10 @@ main {
   const center = $("center"), hint = $("hint"), stage = $("stage");
   let ultimo = -1;
 
-  const nomesDe = key => (emIngles() && MISTERIOS[key].en) || MISTERIOS[key][ajustes.lingua];
+  // nomes dos Mistérios (do grupo e de cada um) seguem sempre o idioma das orações (LA/PT), nunca o idioma do app
+  const nomesDe = key => MISTERIOS[key][ajustes.lingua];
+  // os dias da semana são texto de interface: em inglês quando o app está em inglês
+  const diasDe = key => (emIngles() && MISTERIOS[key].en && MISTERIOS[key].en.dias) || nomesDe(key).dias;
   const conjunto = () => nomesDe(state.set);
   // nome de oração segue o idioma das orações; o resto do título segue o idioma do app
   const tituloDe = p => p.oracao ? ORACOES[ajustes.lingua][p.oracao].titulo : T(p.titulo);
@@ -2501,7 +2504,7 @@ main {
       b.className = "setopt" + (key === state.set ? " sel" : "");
       const txt = document.createElement("span");
       const t = document.createElement("b"); t.textContent = S.nome;
-      const d = document.createElement("small"); d.textContent = S.dias;
+      const d = document.createElement("small"); d.textContent = diasDe(key);
       txt.appendChild(t); txt.appendChild(d);
       b.appendChild(txt);
       if (key === conjuntoHoje) {
