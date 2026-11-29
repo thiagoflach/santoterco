@@ -1177,10 +1177,11 @@ body.modo-apoio main { cursor: default; }
 }
 .a-or .a-conta { color: var(--muted); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; flex: none; }
 .a-or:active { background: var(--sel); border-color: var(--accent); }
-.a-baixo { flex: none; display: flex; flex-direction: column; gap: 8px; }
-.a-baixo .imgbtn { align-self: center; }
-.a-oracoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.a-oracoes .a-or { min-height: 44px; padding: 8px 12px; justify-content: center; text-align: center; font-size: 14.5px; border-radius: 999px; }
+/* Meditação e as orações do Mistério: todos do mesmo tamanho (o do botão Meditação), lado a lado, para sobrar espaço à pintura */
+.a-baixo { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.a-oracoes { display: contents; }
+@media (max-width: 340px) { .a-ponta { padding: 0 9px; } .a-pedra { width: 38px; } .a-pedra svg { width: 30px; height: 30px; } }
+.a-oracoes .a-or { min-height: 0; height: 38px; padding: 0 14px; justify-content: center; font-size: 13px; border-radius: 999px; white-space: nowrap; }
 #sAux { align-self: center; flex: none; }
 
 /* ===== Celular deitado: duas colunas — o terço à esquerda, o resto à direita ===== */
