@@ -469,6 +469,13 @@ main {
 .viewer-fig img { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; will-change: transform; }
 .viewer-fig img.arrasta { transition: none; }
 .viewer-fig img.desliza { transition: transform .22s ease, opacity .22s ease; }
+.viewer-fig img { cursor: zoom-in; }
+/* tela cheia: tocar no meio da pintura mostra só ela, ocupando a tela; qualquer toque sai */
+.viewer.cheia { padding: 0; }
+.viewer.cheia .viewer-bg { background: #000; }
+.viewer.cheia figcaption, .viewer.cheia .v-close { display: none; }
+.viewer.cheia .viewer-fig { gap: 0; animation: none; }
+.viewer.cheia .viewer-fig img { width: 100%; height: 100%; max-width: 100%; filter: none; cursor: zoom-out; animation: fade .25s ease; }
 .v-dots { display: flex; justify-content: center; align-items: center; gap: 7px; height: 12px; margin-bottom: 4px; }
 .v-dots:empty { display: none; }
 .v-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(214, 201, 154, .32); cursor: pointer; transition: background .2s, transform .2s; position: relative; }
@@ -1431,7 +1438,7 @@ main {
     <section>
       <h3>5. Durante cada Mistério</h3>
       <ul class="lista">
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span> Mostra <b>pinturas do Mistério</b>, para ajudar a contemplar. Deslize o dedo sobre a pintura para ver as outras; o <b>X</b> fecha.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span> Mostra <b>pinturas do Mistério</b>, para ajudar a contemplar. Deslize o dedo sobre a pintura para ver as outras. <b>Toque no meio da pintura</b> para vê-la em <b>tela cheia</b>; toque de novo para sair. O <b>X</b> fecha.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditação</span> Toca a <b>meditação do Mistério</b>, segundo os escritos de <b>São Josemaria Escrivá</b> no livro <b>“Santo Rosário”</b>. Toque de novo para pausar.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Auxílio</span> Recurso de áudio que aparece em <b>momentos específicos</b>, para lhe acompanhar na oração.</li>
       </ul>
@@ -1503,7 +1510,7 @@ main {
     <section>
       <h3>5. During each Mystery</h3>
       <ul class="lista">
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Image</span> Shows <b>paintings of the Mystery</b>, to help you contemplate. Swipe across the painting to see the others; the <b>X</b> closes it.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Image</span> Shows <b>paintings of the Mystery</b>, to help you contemplate. Swipe across the painting to see the others. <b>Tap the middle of the painting</b> to see it <b>full screen</b>; tap again to leave. The <b>X</b> closes it.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditation</span> Plays the <b>meditation of the Mystery</b>, from the writings of <b>Saint Josemaría Escrivá</b> in the book <b>“Holy Rosary”</b>. Tap again to pause.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Aid</span> An audio aid that appears at <b>specific moments</b>, to accompany you in prayer.</li>
       </ul>
@@ -2299,7 +2306,7 @@ main {
 
   const algumaFolhaAberta = () => ["prayerSheet", "setSheet", "optSheet", "jumpSheet", "viewer", "msgSheet", "rosaFim", "comunhao", "ajuda"].some(id => !$(id).hidden);
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { if (!viewer.hidden) return; fecharComunhao(); fecharFolhas(); return; }
+    if (e.key === "Escape") { if (!viewer.hidden) { if (viewer.classList.contains("cheia")) sairTelaCheia(); return; } fecharComunhao(); fecharFolhas(); return; }
     if (!$("prayerSheet").hidden && e.key === "ArrowRight") { avancar(); return; }
     if (algumaFolhaAberta()) return;
     if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
@@ -2523,6 +2530,7 @@ main {
     if (!imagemAtual()) return;
     atualizarViewer();
     fig.style.transform = ""; fig.style.opacity = "";
+    viewer.classList.remove("cheia");
     viewer.hidden = false;
     $("viewerClose").focus({ preventScroll: true });
   });
@@ -2586,14 +2594,14 @@ main {
   // deslizar o dedo sobre a pintura: a imagem acompanha o dedo; passou de um tanto, troca
   let toque = null;
   vImg.addEventListener("pointerdown", e => {
-    if (trocando || imagensAtuais().length < 2) return;
+    if (trocando) return;
     toque = { x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, horiz: null, t: Date.now() };
   });
   vImg.addEventListener("pointermove", e => {
     if (!toque || e.pointerId !== toque.id) return;
     const dx = e.clientX - toque.x, dy = e.clientY - toque.y;
     if (toque.horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-      toque.horiz = Math.abs(dx) > Math.abs(dy);
+      toque.horiz = Math.abs(dx) > Math.abs(dy) && imagensAtuais().length > 1; // só desliza se houver outras pinturas
       if (toque.horiz) { try { vImg.setPointerCapture(e.pointerId); } catch (_) {} vImg.classList.add("arrasta"); }
     }
     if (!toque.horiz) return;
@@ -2606,11 +2614,14 @@ main {
     const t = toque; toque = null;
     vImg.classList.remove("arrasta");
     if (!t.horiz) {
-      // toque rápido (sem arrastar) na altura da pintura: no quarto esquerdo da TELA volta, no quarto direito avança; no centro nada acontece
+      // toque rápido (sem arrastar) na altura da pintura: no quarto esquerdo da TELA volta, no quarto direito avança,
+      // no meio abre a pintura em tela cheia. Em tela cheia, um toque em qualquer lugar sai dela.
       if (t.horiz === null && Date.now() - t.t < 500) {
+        if (viewer.classList.contains("cheia")) { sairTelaCheia(); return; }
         const fx = e.clientX / (window.innerWidth || document.documentElement.clientWidth);
         if (fx < .25) trocarImagem(-1);
         else if (fx > .75) trocarImagem(1);
+        else entrarTelaCheia();
       }
       return;
     }
@@ -2629,8 +2640,29 @@ main {
   });
 
   // com a imagem aberta, só o X fecha e só os botões passam ou voltam a conta (tocar na imagem não faz nada)
-  viewer.addEventListener("click", e => e.stopPropagation());
-  $("viewerClose").addEventListener("click", e => { e.stopPropagation(); viewer.hidden = true; });
+  viewer.addEventListener("click", e => {
+    e.stopPropagation();
+    // em tela cheia, tocar fora da pintura (nas faixas pretas) também sai
+    if (viewer.classList.contains("cheia") && e.target !== vImg) sairTelaCheia();
+  });
+  $("viewerClose").addEventListener("click", e => { e.stopPropagation(); sairTelaCheia(); viewer.hidden = true; });
+
+  // tela cheia da pintura: esconde legenda e botões; onde o navegador deixa, esconde também as barras dele
+  function entrarTelaCheia() {
+    viewer.classList.add("cheia");
+    try {
+      const r = document.documentElement;
+      if (r.requestFullscreen && !document.fullscreenElement) { const p = r.requestFullscreen(); if (p && p.catch) p.catch(() => {}); }
+    } catch (_) {}
+  }
+  function sairTelaCheia() {
+    viewer.classList.remove("cheia");
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); }
+    } catch (_) {}
+  }
+  // saiu da tela cheia pelo próprio navegador (gesto de voltar, tecla Esc): volta à imagem com a legenda
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) viewer.classList.remove("cheia"); });
 
   /* ---------- Áudio pelo player do Spotify: meditação dos Mistérios e Auxílio da Ladainha ---------- */
 
