@@ -1609,7 +1609,7 @@ body.modo-apoio main { cursor: default; }
       <p>O modo <b>Físico</b> é para quem reza <b>com um terço nas mãos</b>. Não há terço desenhado nem contas para passar: o app oferece as orações, as pinturas e a meditação de cada Mistério.</p>
       <ul class="lista">
         <li><span class="chip">Início</span> No alto, à esquerda. Mostra botões com as orações do começo do terço: as três Adorações, a Comunhão Espiritual, o Sinal da Santa Cruz e o Ato de Contrição. O modo Físico sempre abre nesta tela.</li>
-        <li><b>As 5 pedrinhas</b>, entre Início e Fim, são os cinco Mistérios. Toque numa pedrinha para <b>escolher o Mistério</b> que está rezando. Toque <b>de novo</b> na mesma pedrinha para <b>marcar como concluído</b>: ela fica dourada. Mais um toque desmarca.</li>
+        <li><b>As 5 pedrinhas</b>, entre Início e Fim, são os cinco Mistérios. Toque numa pedrinha para <b>escolher o Mistério</b> que está rezando. Toque <b>de novo</b> na mesma pedrinha para <b>marcar como concluído</b>: ela fica dourada e faz um som de pedrinha mais agudo, como cristal. Mais um toque desmarca.</li>
         <li><b>Pinturas:</b> com um Mistério escolhido, as pinturas dele aparecem no centro. Deslize o dedo para o lado, ou toque perto da borda da tela, para ver outras. Toque no <b>meio da pintura</b> para abrir em <b>tela cheia</b>, com zoom de dois dedos. Um toque rápido volta.</li>
         <li>Embaixo ficam os botões das orações do Mistério: Pai Nosso, Ave Maria, Glória ao Pai e Oração de Fátima. Por último, <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditação</span>.</li>
         <li><span class="chip">Fim</span> No alto, à direita. Mostra as orações finais: as três Ave Marias, a Ladainha e as orações pela Igreja e pelo Estado, pelo Bispo e pelas almas do Purgatório.</li>
@@ -1741,7 +1741,7 @@ body.modo-apoio main { cursor: default; }
       <p><b>Physical</b> mode is for praying <b>with a rosary in your hands</b>. There is no drawn rosary and no beads to move: the app gives you the prayers, the paintings and the meditation of each Mystery.</p>
       <ul class="lista">
         <li><span class="chip">Start</span> At the top left. Shows buttons with the prayers at the beginning of the rosary: the three Adorations, the Spiritual Communion, the Sign of the Cross and the Act of Contrition. Physical mode always opens on this screen.</li>
-        <li><b>The 5 stones</b>, between Start and End, are the five Mysteries. Tap a stone to <b>choose the Mystery</b> you are praying. Tap the same stone <b>again</b> to <b>mark it as done</b>: it turns golden. One more tap unmarks it.</li>
+        <li><b>The 5 stones</b>, between Start and End, are the five Mysteries. Tap a stone to <b>choose the Mystery</b> you are praying. Tap the same stone <b>again</b> to <b>mark it as done</b>: it turns golden and makes a higher, crystal-like stone sound. One more tap unmarks it.</li>
         <li><b>Paintings:</b> once a Mystery is chosen, its paintings appear in the middle. Swipe sideways, or tap near the edge of the screen, to see others. Tap the <b>middle of the painting</b> to open it in <b>full screen</b>, with two-finger zoom. A quick tap goes back.</li>
         <li>At the bottom are buttons for the prayers of the Mystery: Our Father, Hail Mary, Glory Be and the Fatima Prayer. Last comes <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditation</span>.</li>
         <li><span class="chip">End</span> At the top right. Shows the closing prayers: the three Hail Marys, the Litany and the prayers for the Church and the State, for the Bishop and for the souls in Purgatory.</li>
@@ -2469,6 +2469,32 @@ body.modo-apoio main { cursor: default; }
       const f = 1300 + Math.random() * 400;
       batida(t0, forte ? 1 : .75, f);
       batida(t0 + .018 + Math.random() * .012, forte ? .3 : .2, f * (1.08 + Math.random() * .12));
+    } catch (e) {}
+  }
+
+  // Pedrinha concluída (modo Físico): estalo agudo de pedra com um brilho curto, como cristal
+  function somDeConcluida() {
+    if (!ajustes.som) return;
+    try {
+      const ac = ctxAudio(), t = ac.currentTime + .005;
+      const dur = .022, n = Math.floor(ac.sampleRate * dur);
+      const buf = ac.createBuffer(1, n, ac.sampleRate), ch = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 8);
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = 1.4;
+      const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5000;
+      const g = ac.createGain(); g.gain.value = .9;
+      src.connect(bp).connect(lp).connect(g).connect(ac.destination); src.start(t);
+      const o = ac.createOscillator(), og = ac.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(2600 * .55, t); o.frequency.exponentialRampToValueAtTime(2600 * .4, t + .03);
+      og.gain.setValueAtTime(.27, t); og.gain.exponentialRampToValueAtTime(.0001, t + .035);
+      o.connect(og).connect(ac.destination); o.start(t); o.stop(t + .04);
+      [[2637, .16, .22], [3951, .06, .14]].forEach(([f, v, d]) => {
+        const b = ac.createOscillator(), bg = ac.createGain(), tb = t + .002;
+        b.type = "sine"; b.frequency.value = f;
+        bg.gain.setValueAtTime(0, tb); bg.gain.linearRampToValueAtTime(v, tb + .003); bg.gain.exponentialRampToValueAtTime(.0001, tb + d);
+        b.connect(bg).connect(ac.destination); b.start(tb); b.stop(tb + d + .02);
+      });
     } catch (e) {}
   }
 
@@ -3691,7 +3717,7 @@ body.modo-apoio main { cursor: default; }
       f[k - 1] = !f[k - 1];
       apoio.feitos[apoio.set] = f;
       salvarApoio();
-      somDePedra(true);
+      if (f[k - 1]) somDeConcluida(); else somDePedra(true);
       vibrar(f[k - 1] ? [14, 60, 14] : 10);
     } else {
       apoio.sel = k;
