@@ -384,6 +384,10 @@ main {
 /* Meditação e Auxílio nos cantos de baixo da área do terço */
 .canto-esq, .canto-dir { position: absolute; bottom: 8px; z-index: 3; }
 .canto-esq { left: 0; }
+/* seletor de modo (Virtual | Físico), no meio da faixa do topo */
+.mini.modo-mini button { width: auto; padding: 0 9px; letter-spacing: .02em; font-size: 12px; }
+@media (max-width: 374px) { .mini.modo-mini button { padding: 0 6px; font-size: 11.5px; letter-spacing: 0; } }
+@media (max-width: 340px) { .toolbar { gap: 6px; } .mini.modo-mini button { padding: 0 4px; font-size: 11px; } }
 .canto-dir { right: 0; }
 .mini {
   display: inline-flex;
@@ -1118,6 +1122,66 @@ main {
 }
 @keyframes cintila { 0%, 100% { opacity: 0; transform: scale(.3); } 45% { opacity: 1; transform: scale(1.4); } }
 
+/* ===== Modo Físico: para quem reza com um terço nas mãos =====
+   (no código, o modo Físico se chama "apoio" e o modo Virtual, "terco")
+   Sem o desenho do terço: Início, 5 pedrinhas (uma por Mistério) e Fim no alto;
+   no centro, as pinturas do Mistério ou os botões das orações; embaixo, Meditação e as orações do Mistério. */
+.apoio { display: none; }
+body.modo-apoio .apoio { display: flex; }
+body.modo-apoio .stage-area, body.modo-apoio #imgBtn, body.modo-apoio .hint, body.modo-apoio #vAudio, body.modo-apoio #cAudio,
+body.modo-apoio .ripple, body.modo-apoio .progress, body.modo-apoio .bottom, body.modo-apoio #stepBtn,
+body.modo-apoio #sheetNext, body.modo-apoio #vConta { display: none !important; }
+body:not(.modo-apoio) #sAux { display: none !important; }
+body.modo-apoio main { cursor: default; }
+.apoio { flex: 1; min-height: 0; flex-direction: column; gap: 10px; padding-block: 10px 12px; }
+.a-topo { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.a-ponta {
+  flex: none; height: 34px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--raised); box-shadow: var(--shadow);
+  color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+.a-ponta[aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
+.a-pedras { flex: 1; display: flex; justify-content: space-evenly; align-items: center; min-width: 0; }
+.a-pedra { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; flex: none; }
+.a-pedra svg { width: 34px; height: 34px; overflow: visible; }
+.a-pedra .b { transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 0 0; }
+.a-pedra.sel .b { transform: scale(1.32); filter: url(#a-glow); }
+.a-pedra.sel::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--accent); }
+.a-centro { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.a-cab { flex: none; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-bottom: 6px; }
+.a-cab .kicker { font-size: 12px; }
+.a-nome { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.4rem; line-height: 1.15; text-wrap: balance; }
+.a-dica { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.a-dica.ok { color: var(--accent); font-weight: 600; }
+.a-galeria { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; }
+.a-galeria img {
+  flex: 1; min-height: 0; width: 100%; object-fit: contain; border-radius: 6px;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; cursor: zoom-in;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.a-galeria img.troca { opacity: 0; }
+.a-galeria figcaption { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.a-galeria .v-dots button { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+.a-galeria .v-dots button.on { background: var(--accent); }
+.a-obra { font-size: 12.5px; font-style: italic; color: var(--fg); opacity: .8; max-width: 36ch; text-wrap: balance; }
+.a-obra:empty { display: none; }
+.a-autor { font-size: 12px; color: var(--muted); }
+.a-lista { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: 4px; }
+.a-lista h4 { margin: 4px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.a-lista .a-espaco { height: 6px; flex: none; }
+.a-or {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 52px; padding: 10px 16px; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--raised); box-shadow: var(--shadow);
+  text-align: left; font-size: 15.5px; font-weight: 600; line-height: 1.25;
+}
+.a-or .a-conta { color: var(--muted); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; flex: none; }
+.a-or:active { background: var(--sel); border-color: var(--accent); }
+.a-baixo { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.a-baixo .imgbtn { align-self: center; }
+.a-oracoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.a-oracoes .a-or { min-height: 44px; padding: 8px 12px; justify-content: center; text-align: center; font-size: 14.5px; border-radius: 999px; }
+#sAux { align-self: center; flex: none; }
 
 /* ===== Celular deitado: duas colunas — o terço à esquerda, o resto à direita ===== */
 @media (orientation: landscape) and (max-height: 560px) {
@@ -1158,6 +1222,12 @@ main {
   .com-txt p, .rosa-cit p { font-size: 1.12rem; }
   .com-dica { position: absolute; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; }
   .sheet { max-height: 92%; }
+  /* modo Físico deitado: pedrinhas e pinturas à esquerda, cabeçalho e botões à direita */
+  body.modo-apoio { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  body.modo-apoio .apoio { display: contents; }
+  body.modo-apoio .a-topo { grid-column: 1; grid-row: 1; padding-top: 10px; }
+  body.modo-apoio .a-centro { grid-column: 1; grid-row: 2 / -1; min-height: 0; padding-block: 8px 10px; }
+  body.modo-apoio .a-baixo { grid-column: 2; grid-row: 7; align-self: end; padding-bottom: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1243,9 +1313,11 @@ main {
       </div>
     </div>
     <div class="col-meio">
-      <button class="imgbtn" id="imgBtn" type="button" hidden aria-label="Ver a imagem do Mistério">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem
-      </button>
+      <!-- modo do terço: Virtual (o terço desenhado) ou Físico (apoio para quem tem um terço nas mãos) -->
+      <div class="mini modo-mini" role="group" aria-label="Modo">
+      <button type="button" id="modoTerco" data-modo="terco">Virtual</button>
+      <button type="button" id="modoApoio" data-modo="apoio">Físico</button>
+      </div>
     </div>
     <div class="col-dir">
       <div class="mini" role="group" aria-label="Tema">
@@ -1269,6 +1341,41 @@ main {
       </div>
     </div>
   </div>
+  <!-- modo Físico (para quem reza com um terço nas mãos): montado pelo código; no modo Virtual fica escondido -->
+  <section class="apoio" id="apoio" aria-label="Terço físico">
+    <div class="a-topo">
+      <button type="button" class="a-ponta" id="aInicio" aria-pressed="false">Início</button>
+      <div class="a-pedras" id="aPedras" role="group" aria-label="Mistérios"></div>
+      <button type="button" class="a-ponta" id="aFim" aria-pressed="false">Fim</button>
+    </div>
+    <div class="a-centro" id="aCentro">
+      <div class="a-cab" id="aCab">
+        <div class="kicker" id="aKicker"></div>
+        <div class="a-nome" id="aNome"></div>
+        <div class="a-dica" id="aDica"></div>
+      </div>
+      <figure class="a-galeria" id="aGaleria">
+        <img id="aImg" alt="">
+        <figcaption>
+          <span class="v-dots" id="aDots" role="tablist" aria-label="Imagens deste Mistério"></span>
+          <span class="a-obra" id="aObra"></span>
+          <span class="a-autor" id="aAutor"></span>
+        </figcaption>
+      </figure>
+      <div class="a-lista" id="aLista"></div>
+    </div>
+    <div class="a-baixo" id="aBaixo">
+      <button class="imgbtn audbtn" id="aMed" type="button" hidden aria-label="Ouvir a meditação do Mistério">
+      <svg id="aMedIco" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>
+      <span>Meditação</span>
+      </button>
+      <div class="a-oracoes" id="aOracoes"></div>
+    </div>
+  </section>
+  <!-- Imagem do Mistério: canto de baixo, à direita (durante os Mistérios; o Auxílio só aparece na Ladainha, fora deles) -->
+  <button class="imgbtn canto-dir" id="imgBtn" type="button" hidden aria-label="Ver a imagem do Mistério">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem
+      </button>
   <!-- áudio nos cantos de baixo (o pingente e a cruz ficam no centro): Meditação à esquerda, Auxílio à direita -->
   <button class="imgbtn audbtn canto-esq" id="vAudio" type="button" hidden aria-label="Ouvir a meditação do Mistério">
   <svg id="vAudioIco" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>
@@ -1323,6 +1430,11 @@ main {
         <button type="button" id="velBtn" aria-label="Velocidade da rolagem">1×</button>
       </div>
     </div>
+    <!-- modo Físico: o Auxílio da Ladainha (em latim) fica aqui, junto do texto -->
+    <button class="imgbtn audbtn" id="sAux" type="button" hidden aria-label="Ouvir o Auxílio">
+    <svg id="sAuxIco" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>
+    <span>Auxílio</span>
+    </button>
     <button class="btn primary wide" id="sheetNext" type="button">Próxima conta
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg>
     </button>
@@ -1484,7 +1596,29 @@ main {
   <div class="ajuda-corpo" id="ajudaCorpo">
 
     <section>
-      <h3>1. Rezar e contar</h3>
+      <h3>1. Modo Virtual</h3>
+      <p>O app tem <b>dois modos</b> de rezar o terço: <b>Virtual</b> e <b>Físico</b>. Troque de modo no botão <span class="chip">Virtual | Físico</span>, no alto, no meio da tela. Ele aparece nos dois modos. O app sempre abre no modo <b>Virtual</b>.</p>
+      <p>No modo <b>Virtual</b> você reza <b>sem precisar de um terço nas mãos</b>: o terço aparece desenhado na tela e cada toque passa uma conta.</p>
+      <p>As seções a partir da 3 explicam o modo Virtual em detalhes.</p>
+    </section>
+
+    <section>
+      <h3>2. Modo Físico</h3>
+      <p>O modo <b>Físico</b> é para quem reza <b>com um terço nas mãos</b>. Não há terço desenhado nem contas para passar: o app oferece as orações, as pinturas e a meditação de cada Mistério.</p>
+      <ul class="lista">
+        <li><span class="chip">Início</span> No alto, à esquerda. Mostra botões com as orações do começo do terço: as três Adorações, a Comunhão Espiritual, o Sinal da Santa Cruz e o Ato de Contrição. O modo Físico sempre abre nesta tela.</li>
+        <li><b>As 5 pedrinhas</b>, entre Início e Fim, são os cinco Mistérios. Toque numa pedrinha para <b>escolher o Mistério</b> que está rezando. Toque <b>de novo</b> na mesma pedrinha para <b>marcar como concluído</b>: ela fica dourada. Mais um toque desmarca.</li>
+        <li><b>Pinturas:</b> com um Mistério escolhido, as pinturas dele aparecem no centro. Deslize o dedo para o lado, ou toque perto da borda da tela, para ver outras. Toque no <b>meio da pintura</b> para abrir em <b>tela cheia</b>, com zoom de dois dedos. Um toque rápido volta.</li>
+        <li>Embaixo ficam <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditação</span> e os botões das orações do Mistério: Pai Nosso, Ave Maria, Glória ao Pai e Oração de Fátima.</li>
+        <li><span class="chip">Fim</span> No alto, à direita. Mostra as orações finais: as três Ave Marias, a Ladainha e as orações pela Igreja e pelo Estado, pelo Bispo e pelas almas do Purgatório.</li>
+        <li>Cada botão abre <b>só o texto da oração</b>, com a rolagem automática. Na Ladainha em latim aparece também o botão <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Auxílio</span>.</li>
+      </ul>
+      <p>O modo Físico guarda <b>à parte</b> os Mistérios concluídos. No dia seguinte, começa de novo. Para desmarcar tudo antes, use <b>“Recomeçar do início”</b> nos Ajustes.</p>
+      <p>Os Mistérios seguem o dia da semana; toque no nome deles, no alto, para escolher outros. LA / PT, o tema e o idioma do app funcionam igual nos dois modos.</p>
+    </section>
+
+    <section>
+      <h3>3. Rezar e contar</h3>
       <p><b>Toque em qualquer lugar do terço</b> para passar para a próxima conta. O terço balança de leve a cada toque.</p>
       <p>A <b>conta que brilha</b> mostra onde você está. As contas já rezadas ficam <b>douradas</b>. No meio do terço aparecem o nome da oração e a contagem, por exemplo <b>“3 de 10”</b>. A linha fina embaixo mostra quanto do terço já foi rezado.</p>
       <p>O terço começa pelo <b>pingente</b>, com a Visita ao Santíssimo, e depois segue pela volta, um Mistério de cada vez.</p>
@@ -1492,31 +1626,32 @@ main {
     </section>
 
     <section>
-      <h3>2. Ler a oração</h3>
+      <h3>4. Ler a oração</h3>
       <p>Não sabe a oração de cor? Toque em <span class="chip cheio"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.5 4 6 3.5 3 4v11.5c3-.5 5.5 0 7 1.5 1.5-1.5 4-2 7-1.5V4c-3-.5-5.5 0-7 1.5zM10 5.5V17"/></svg>Ver oração</span> e o texto aparece.</p>
       <p>Lá dentro, <b>“Próxima conta”</b> passa para a seguinte sem fechar o texto.</p>
       <p>Nos textos longos aparece, ao lado, um botão <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg></span> que <b>rola o texto sozinho</b>. Toque de novo para pausar. O botão <span class="chip">1×</span> muda a velocidade.</p>
     </section>
 
     <section>
-      <h3>3. Os Mistérios do dia</h3>
+      <h3>5. Os Mistérios do dia</h3>
       <p>O terço já abre com os <b>Mistérios do dia da semana</b>. O nome aparece no alto, à esquerda, com o dia logo acima.</p>
       <p>Quer rezar outros Mistérios? <b>Toque no nome</b> e escolha. Na lista, a etiqueta <b>“Hoje”</b> marca os Mistérios do dia.</p>
     </section>
 
     <section>
-      <h3>4. Botões do alto</h3>
+      <h3>6. Botões do alto</h3>
       <ul class="lista">
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Mostra em que parte você está. Toque para ver a lista de todas as partes e <b>ir direto</b> a qualquer uma.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Ajustes:</b> escolher o <b>idioma do app</b>, ligar ou desligar o <b>som</b> e a <b>vibração</b>, e <b>recomeçar o terço</b> do início. Para recomeçar, toque duas vezes no botão: o segundo toque confirma.</li>
         <li><span class="chip">LA / PT</span> Orações em <b>latim</b> ou em <b>português</b>. Veja mais em “Idiomas”.</li>
+        <li><span class="chip">Virtual | Físico</span> No meio, entre LA / PT e o tema: troca o <b>modo</b> do terço (veja as seções 1 e 2).</li>
         <li><span class="chip">☀ / ☾</span> Tela <b>clara</b> ou <b>escura</b>. O app lembra a sua escolha.</li>
         <li><span class="chip ajuda-q">?</span> Abre esta ajuda. Use o <b>índice</b> no começo para ir direto ao assunto.</li>
       </ul>
     </section>
 
     <section>
-      <h3>5. Idiomas</h3>
+      <h3>7. Idiomas</h3>
       <p>O app tem <b>dois idiomas separados</b>, que você escolhe à vontade:</p>
       <ul class="lista">
         <li><span class="chip">LA / PT</span> muda as <b>orações</b> e também os <b>nomes dos Mistérios e das orações</b>, em todo o app.</li>
@@ -1526,8 +1661,8 @@ main {
     </section>
 
     <section>
-      <h3>6. Pinturas do Mistério</h3>
-      <p>Durante cada Mistério aparece, no alto, o botão <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span>. Ele mostra <b>pinturas do Mistério</b>, para ajudar a contemplar. Cada Mistério tem várias pinturas, e a cada vez o app começa por uma diferente.</p>
+      <h3>8. Pinturas do Mistério</h3>
+      <p>Durante cada Mistério aparece, embaixo, à direita, o botão <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span>. Ele mostra <b>pinturas do Mistério</b>, para ajudar a contemplar. Cada Mistério tem várias pinturas, e a cada vez o app começa por uma diferente.</p>
       <ul class="lista">
         <li><b>Ver outras pinturas:</b> deslize o dedo para o lado sobre a pintura, ou toque perto da <b>borda esquerda ou direita</b> da tela. Os <b>pontinhos</b> mostram quantas há; tocar num deles vai direto àquela pintura.</li>
         <li><b>Rezar olhando a pintura:</b> embaixo dela há <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Voltar</span> e <span class="chip">Próxima conta<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></span>, para passar as contas sem fechar a imagem.</li>
@@ -1538,7 +1673,7 @@ main {
     </section>
 
     <section>
-      <h3>7. Meditação e Auxílio</h3>
+      <h3>9. Meditação e Auxílio</h3>
       <ul class="lista">
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditação</span> Aparece embaixo, à esquerda, durante cada Mistério. Toca a <b>meditação daquele Mistério</b>, segundo os escritos de <b>São Josemaria Escrivá</b> no livro <b>“Santo Rosário”</b>. Um pequeno tocador aparece embaixo da tela. Toque de novo no botão para pausar, ou no <b>X</b> ao lado do tocador para parar. O áudio para sozinho no fim da meditação e quando você passa para outro Mistério.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Auxílio</span> Aparece embaixo, à direita, na <b>Ladainha</b>, quando as orações estão em <b>latim</b>. É um áudio para lhe acompanhar nessa oração. Se o botão estiver <b>apagado</b>, ainda não está disponível.</li>
@@ -1547,7 +1682,7 @@ main {
     </section>
 
     <section>
-      <h3>8. Sons, vibração e tela acesa</h3>
+      <h3>10. Sons, vibração e tela acesa</h3>
       <p>Cada toque faz o som de uma <b>pedrinha</b>. No fim de cada dezena toca um <b>sininho</b>, para avisar que chegou o <b>Glória ao Pai</b>. No fim do terço, <b>três sininhos</b>.</p>
       <p>O celular também <b>vibra</b> de leve a cada conta, com um toque duplo no começo de cada Mistério e no Glória ao Pai.</p>
       <p>Para rezar em silêncio, desligue o som ou a vibração nos <b>Ajustes</b>.</p>
@@ -1555,13 +1690,13 @@ main {
     </section>
 
     <section>
-      <h3>9. Momentos especiais</h3>
+      <h3>11. Momentos especiais</h3>
       <p>Ao passar da <b>Comunhão Espiritual</b>, aparece a tela do <b>Santíssimo</b>: o ostensório com luz e a oração. Fique o tempo que quiser. Quando tocar na tela, ela se fecha e o terço segue para o <b>Sinal da Santa Cruz</b>.</p>
       <p>No <b>fim do terço</b> aparece uma rosa dourada (Rosa de Rialp) com uma frase de São Josemaria sobre o amor a Nossa Senhora. Ela some sozinha, ou com um toque. Depois o terço recomeça no mesmo Mistério, até que você troque.</p>
     </section>
 
     <section>
-      <h3>10. Telas que sobem de baixo</h3>
+      <h3>12. Telas que sobem de baixo</h3>
       <p>A oração, a lista de Mistérios, os Ajustes, a lista “Ir para” e a mensagem abrem numa tela que <b>sobe de baixo</b>.</p>
       <ul class="lista">
         <li><b>Puxe para cima</b> a barrinha do alto dela para ocupar a tela toda.</li>
@@ -1571,7 +1706,7 @@ main {
     </section>
 
     <section>
-      <h3>11. Pode fechar e voltar</h3>
+      <h3>13. Pode fechar e voltar</h3>
       <p>O app <b>guarda onde você parou</b>. Se fechar ou recarregar no mesmo dia, ele volta para a mesma conta.</p>
       <p>No <b>dia seguinte</b>, começa de novo com os Mistérios do novo dia. Se você estava rezando há pouco (perto da meia-noite), ele continua de onde parou.</p>
       <p>Com o <b>celular deitado</b>, o terço fica à esquerda e os botões à direita.</p>
@@ -1579,7 +1714,7 @@ main {
     </section>
 
     <section>
-      <h3>12. Fale com o autor</h3>
+      <h3>14. Fale com o autor</h3>
       <p>Embaixo da tela, em <b>“Enviar uma mensagem”</b>, você manda sugestões, críticas ou elogios.</p>
     </section>
 
@@ -1593,7 +1728,29 @@ main {
 <!-- Tutorial em inglês: entra no lugar do português quando o idioma do app é inglês -->
 <template id="ajudaEn">
     <section>
-      <h3>1. Pray and count</h3>
+      <h3>1. Virtual mode</h3>
+      <p>The app has <b>two ways</b> to pray the rosary: <b>Virtual</b> and <b>Physical</b>. Switch with the <span class="chip">Virtual | Physical</span> button at the top, in the middle of the screen. It appears in both modes. The app always opens in <b>Virtual</b> mode.</p>
+      <p>In <b>Virtual</b> mode you pray <b>without needing a rosary in your hands</b>: the rosary is drawn on the screen and each tap moves to the next bead.</p>
+      <p>The sections from 3 onwards explain Virtual mode in detail.</p>
+    </section>
+
+    <section>
+      <h3>2. Physical mode</h3>
+      <p><b>Physical</b> mode is for praying <b>with a rosary in your hands</b>. There is no drawn rosary and no beads to move: the app gives you the prayers, the paintings and the meditation of each Mystery.</p>
+      <ul class="lista">
+        <li><span class="chip">Start</span> At the top left. Shows buttons with the prayers at the beginning of the rosary: the three Adorations, the Spiritual Communion, the Sign of the Cross and the Act of Contrition. Physical mode always opens on this screen.</li>
+        <li><b>The 5 stones</b>, between Start and End, are the five Mysteries. Tap a stone to <b>choose the Mystery</b> you are praying. Tap the same stone <b>again</b> to <b>mark it as done</b>: it turns golden. One more tap unmarks it.</li>
+        <li><b>Paintings:</b> once a Mystery is chosen, its paintings appear in the middle. Swipe sideways, or tap near the edge of the screen, to see others. Tap the <b>middle of the painting</b> to open it in <b>full screen</b>, with two-finger zoom. A quick tap goes back.</li>
+        <li>At the bottom are <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditation</span> and buttons for the prayers of the Mystery: Our Father, Hail Mary, Glory Be and the Fatima Prayer.</li>
+        <li><span class="chip">End</span> At the top right. Shows the closing prayers: the three Hail Marys, the Litany and the prayers for the Church and the State, for the Bishop and for the souls in Purgatory.</li>
+        <li>Each button opens <b>only the text of the prayer</b>, with auto-scroll. During the Litany in Latin, the <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Aid</span> button also appears.</li>
+      </ul>
+      <p>Physical mode keeps the finished Mysteries <b>separately</b>. On the next day, it starts again. To unmark everything sooner, use <b>“Start over from the beginning”</b> in Settings.</p>
+      <p>The Mysteries follow the day of the week; tap their name at the top to choose others. LA / PT, the theme and the app language work the same in both modes.</p>
+    </section>
+
+    <section>
+      <h3>3. Pray and count</h3>
       <p><b>Tap anywhere on the rosary</b> to move to the next bead. The rosary sways a little with each tap.</p>
       <p>The <b>glowing bead</b> shows where you are. Beads you have already prayed turn <b>golden</b>. In the middle of the rosary you see the name of the prayer and the count, for example <b>“3 of 10”</b>. The thin line at the bottom shows how much of the rosary you have prayed.</p>
       <p>The rosary starts on the <b>pendant</b>, with the Visit to the Blessed Sacrament, and then goes around the loop, one Mystery at a time.</p>
@@ -1601,31 +1758,32 @@ main {
     </section>
 
     <section>
-      <h3>2. Read the prayer</h3>
+      <h3>4. Read the prayer</h3>
       <p>Don’t know the prayer by heart? Tap <span class="chip cheio"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.5 4 6 3.5 3 4v11.5c3-.5 5.5 0 7 1.5 1.5-1.5 4-2 7-1.5V4c-3-.5-5.5 0-7 1.5zM10 5.5V17"/></svg>See prayer</span> and the text appears.</p>
       <p>Inside, <b>“Next bead”</b> moves on without closing the text.</p>
       <p>Long texts show a <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg></span> button at the side that <b>scrolls the text by itself</b>. Tap it again to pause. The <span class="chip">1×</span> button changes the speed.</p>
     </section>
 
     <section>
-      <h3>3. The Mysteries of the day</h3>
+      <h3>5. The Mysteries of the day</h3>
       <p>The rosary opens with the <b>Mysteries of the day of the week</b>. Their name appears at the top left, with the day just above it.</p>
       <p>Want to pray other Mysteries? <b>Tap the name</b> and choose. In the list, the <b>“Today”</b> tag marks the Mysteries of the day.</p>
     </section>
 
     <section>
-      <h3>4. Top buttons</h3>
+      <h3>6. Top buttons</h3>
       <ul class="lista">
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Shows where you are. Tap it to see a list of every part and <b>jump straight</b> to any of them.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Settings:</b> choose the <b>app language</b>, turn the <b>sound</b> and <b>vibration</b> on or off, and <b>start the rosary over</b>. To start over, tap the button twice: the second tap confirms.</li>
         <li><span class="chip">LA / PT</span> Prayers in <b>Latin</b> or <b>Portuguese</b>. See more in “Languages”.</li>
+        <li><span class="chip">Virtual | Physical</span> In the middle, between LA / PT and the theme: switches the rosary <b>mode</b> (see sections 1 and 2).</li>
         <li><span class="chip">☀ / ☾</span> <b>Light</b> or <b>dark</b> screen. The app remembers your choice.</li>
         <li><span class="chip ajuda-q">?</span> Opens this help. Use the <b>contents</b> at the top to go straight to a topic.</li>
       </ul>
     </section>
 
     <section>
-      <h3>5. Languages</h3>
+      <h3>7. Languages</h3>
       <p>The app has <b>two separate languages</b>, which you choose freely:</p>
       <ul class="lista">
         <li><span class="chip">LA / PT</span> changes the <b>prayers</b> and also the <b>names of the Mysteries and prayers</b>, everywhere in the app.</li>
@@ -1635,8 +1793,8 @@ main {
     </section>
 
     <section>
-      <h3>6. Paintings of the Mystery</h3>
-      <p>During each Mystery the <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Image</span> button appears at the top. It shows <b>paintings of the Mystery</b>, to help you contemplate. Each Mystery has several paintings, and each time the app starts with a different one.</p>
+      <h3>8. Paintings of the Mystery</h3>
+      <p>During each Mystery the <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Image</span> button appears at the bottom right. It shows <b>paintings of the Mystery</b>, to help you contemplate. Each Mystery has several paintings, and each time the app starts with a different one.</p>
       <ul class="lista">
         <li><b>See other paintings:</b> swipe sideways across the painting, or tap near the <b>left or right edge</b> of the screen. The <b>dots</b> show how many there are; tap one to go straight to that painting.</li>
         <li><b>Pray while looking at the painting:</b> below it there are <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Back</span> and <span class="chip">Next bead<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></span>, so you can move through the beads without closing the image.</li>
@@ -1647,7 +1805,7 @@ main {
     </section>
 
     <section>
-      <h3>7. Meditation and Aid</h3>
+      <h3>9. Meditation and Aid</h3>
       <ul class="lista">
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditation</span> Appears at the bottom left during each Mystery. It plays the <b>meditation of that Mystery</b>, from the writings of <b>Saint Josemaría Escrivá</b> in the book <b>“Holy Rosary”</b>. A small player appears at the bottom of the screen. Tap the button again to pause, or the <b>X</b> next to the player to stop. The audio stops by itself at the end of the meditation and when you move on to another Mystery.</li>
         <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Aid</span> Appears at the bottom right during the <b>Litany</b>, when the prayers are in <b>Latin</b>. It is an audio to accompany you in that prayer. If the button looks <b>faded</b>, it is not available yet.</li>
@@ -1656,7 +1814,7 @@ main {
     </section>
 
     <section>
-      <h3>8. Sound, vibration and screen</h3>
+      <h3>10. Sound, vibration and screen</h3>
       <p>Each tap makes the sound of a <b>small stone</b>. At the end of each decade a <b>little bell</b> rings, to tell you the <b>Glory Be</b> has come. At the end of the rosary, <b>three bells</b>.</p>
       <p>The phone also <b>vibrates</b> gently with each bead, with a double pulse at the start of each Mystery and at the Glory Be.</p>
       <p>To pray in silence, turn the sound or vibration off in <b>Settings</b>.</p>
@@ -1664,13 +1822,13 @@ main {
     </section>
 
     <section>
-      <h3>9. Special moments</h3>
+      <h3>11. Special moments</h3>
       <p>After the <b>Spiritual Communion</b>, the <b>Blessed Sacrament</b> screen appears: the monstrance with light and the prayer. Stay as long as you like. When you tap the screen, it closes and the rosary moves on to the <b>Sign of the Cross</b>.</p>
       <p>At the <b>end of the rosary</b> a golden rose (the Rose of Rialp) appears with a phrase from Saint Josemaría about love for Our Lady. It fades away by itself, or with a tap. Then the rosary starts again with the same Mysteries, until you change them.</p>
     </section>
 
     <section>
-      <h3>10. Panels that slide up</h3>
+      <h3>12. Panels that slide up</h3>
       <p>The prayer, the list of Mysteries, Settings, the “Go to” list and the message open in a panel that <b>slides up from the bottom</b>.</p>
       <ul class="lista">
         <li><b>Pull up</b> the small bar at its top to make it fill the screen.</li>
@@ -1680,7 +1838,7 @@ main {
     </section>
 
     <section>
-      <h3>11. Close it and come back</h3>
+      <h3>13. Close it and come back</h3>
       <p>The app <b>remembers where you stopped</b>. If you close or reload it on the same day, it goes back to the same bead.</p>
       <p>On the <b>next day</b>, it starts again with the Mysteries of the new day. If you were praying a short while ago (around midnight), it carries on where you stopped.</p>
       <p>With the <b>phone sideways</b>, the rosary is on the left and the buttons on the right.</p>
@@ -1688,7 +1846,7 @@ main {
     </section>
 
     <section>
-      <h3>12. Write to the author</h3>
+      <h3>14. Write to the author</h3>
       <p>At the bottom of the screen, under <b>“Send a message”</b>, you can send suggestions, criticism or praise.</p>
     </section>
 </template>
@@ -1976,7 +2134,7 @@ main {
     const recente = s && s.t && (Date.now() - s.t) < 6 * 3600 * 1000;
     if (valido && (s.date === hojeStr || (s.idx > 0 && recente))) state = { date: s.date, set: s.set, idx: s.idx, t: s.t };
   } catch (e) {}
-  let ajustes = { tema: "escuro", lingua: "la", idioma: "pt", som: true, vib: true, rolagem: 1 };
+  let ajustes = { tema: "escuro", lingua: "la", idioma: "pt", som: true, vib: true, rolagem: 1, modo: "terco" }; // o app abre sempre no modo Virtual ("terco")
   try {
     const a2 = JSON.parse(localStorage.getItem(KEY_AJUSTES) || "null");
     if (a2) {
@@ -1995,6 +2153,27 @@ main {
       localStorage.setItem(KEY_AJUSTES, JSON.stringify(ajustes));
     } catch (e) {}
   }
+
+  /* Modo Físico: progresso guardado à parte do modo Virtual.
+     Guarda o grupo de Mistérios e quais Mistérios foram marcados como concluídos; no dia seguinte, recomeça zerado.
+     Ao abrir, mostra sempre a tela Início. */
+  const KEY_APOIO = "santo-terco-apoio";
+  const modoApoio = () => ajustes.modo === "apoio";
+  let apoio = { date: hojeStr, set: conjuntoHoje, feitos: {}, sel: "inicio" };
+  try {
+    const a3 = JSON.parse(localStorage.getItem(KEY_APOIO) || "null");
+    if (a3 && a3.date === hojeStr) {
+      if (MISTERIOS[a3.set]) apoio.set = a3.set;
+      if (a3.feitos && typeof a3.feitos === "object") apoio.feitos = a3.feitos;
+    }
+  } catch (e) {}
+  let apoioFolha = null; // oração aberta pelo modo Físico (para o Auxílio da Ladainha)
+  function salvarApoio() {
+    try { localStorage.setItem(KEY_APOIO, JSON.stringify({ date: apoio.date, set: apoio.set, feitos: apoio.feitos })); } catch (e) {}
+  }
+  const feitosApoio = () => { const f = apoio.feitos[apoio.set]; return Array.isArray(f) ? f : []; };
+  // grupo de Mistérios em uso: o do modo Físico ou o do modo Virtual
+  const setAtual = () => modoApoio() ? apoio.set : state.set;
 
 
   /* ---------- Idioma da interface (Ajustes): português ou inglês ----------
@@ -2046,7 +2225,11 @@ main {
     "Quarto Mistério": "Fourth Mystery", "Quinto Mistério": "Fifth Mystery",
     "Para as necessidades da Igreja e do Estado": "For the needs of the Church and of the State",
     "Para a pessoa e as intenções do senhor Bispo desta Diocese": "For the person and intentions of the Bishop of this Diocese",
-    "Para as benditas almas do Purgatório": "For the holy souls in Purgatory"
+    "Para as benditas almas do Purgatório": "For the holy souls in Purgatory",
+    // modo Físico
+    "Modo": "Mode", "Físico": "Physical", "Terço físico": "Physical rosary", "Início": "Start", "Fim": "End",
+    "Toque de novo na pedrinha para marcar como concluído": "Tap the stone again to mark it as done",
+    "Concluído · toque de novo para desmarcar": "Done · tap again to unmark"
   };
   const DIAS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const emIngles = () => ajustes.idioma === "en";
@@ -2141,7 +2324,7 @@ main {
   const nomesDe = key => MISTERIOS[key][ajustes.lingua];
   // os dias da semana são texto de interface: em inglês quando o app está em inglês
   const diasDe = key => (emIngles() && MISTERIOS[key].en && MISTERIOS[key].en.dias) || nomesDe(key).dias;
-  const conjunto = () => nomesDe(state.set);
+  const conjunto = () => nomesDe(setAtual());
   // nome de oração segue o idioma das orações; o resto do título segue o idioma do app
   const tituloDe = p => p.oracao ? ORACOES[ajustes.lingua][p.oracao].titulo : T(p.titulo);
 
@@ -2159,6 +2342,8 @@ main {
     $("vibOff").setAttribute("aria-pressed", !ajustes.vib);
     $("idiomaPt").setAttribute("aria-pressed", ajustes.idioma === "pt");
     $("idiomaEn").setAttribute("aria-pressed", ajustes.idioma === "en");
+    $("modoTerco").setAttribute("aria-pressed", !modoApoio());
+    $("modoApoio").setAttribute("aria-pressed", modoApoio());
   }
 
   // o nome dos Mistérios diminui só o necessário para caber numa linha (cada tela e cada nome é diferente)
@@ -2235,6 +2420,7 @@ main {
     $("resetBtn").disabled = i === 0;
     $("resetBtn").textContent = T("Recomeçar do início");
     $("resetBtn").classList.remove("warn");
+    if (modoApoio()) $("resetBtn").disabled = !feitosApoio().some(Boolean);
     salvar();
   }
 
@@ -2514,6 +2700,7 @@ main {
   // Toque na área do terço = próxima conta
   const tap = $("tap");
   tap.addEventListener("click", e => {
+    if (modoApoio()) return; // no modo Físico não há contas para passar
     const r = tap.getBoundingClientRect();
     const dot = document.createElement("span");
     dot.className = "ripple";
@@ -2527,6 +2714,7 @@ main {
   const algumaFolhaAberta = () => ["prayerSheet", "setSheet", "optSheet", "jumpSheet", "viewer", "msgSheet", "rosaFim", "comunhao", "ajuda"].some(id => !$(id).hidden);
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") { if (!viewer.hidden) { if (viewer.classList.contains("cheia")) sairTelaCheia(); return; } fecharComunhao(); fecharFolhas(); return; }
+    if (modoApoio()) return;
     if (!$("prayerSheet").hidden && e.key === "ArrowRight") { avancar(); return; }
     if (algumaFolhaAberta()) return;
     if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
@@ -2546,9 +2734,10 @@ main {
   let resetTimer = null;
   $("resetBtn").addEventListener("click", () => {
     const btn = $("resetBtn");
-    if (state.idx === 0) return;
+    if (modoApoio() ? !feitosApoio().some(Boolean) : state.idx === 0) return;
     if (btn.classList.contains("warn")) {
       clearTimeout(resetTimer);
+      if (modoApoio()) { apoio.feitos[apoio.set] = []; apoio.sel = "inicio"; salvarApoio(); renderApoio(); render(); fecharFolhas(); return; }
       recomecar();
       fecharFolhas();
       return;
@@ -2582,8 +2771,8 @@ main {
     return box;
   }
 
-  function preencherOracao() {
-    const s = passos[state.idx];
+  function preencherOracao(passo) {
+    const s = passo || passos[state.idx];
     $("sheetTitle").textContent = tituloDe(s);
     const sub = [];
     if (s.secao) sub.push(T(s.secao));
@@ -2664,6 +2853,7 @@ main {
     document.querySelectorAll(".sheet.cheia").forEach(x => x.classList.remove("cheia"));
     if (typeof pararRolagem === "function") pararRolagem();
     ["prayerSheet", "setSheet", "optSheet", "jumpSheet", "viewer", "msgSheet", "ajuda"].forEach(id => { $(id).hidden = true; });
+    if (apoioFolha) { apoioFolha = null; sincronizarAudio(); }
   }
   document.querySelectorAll("[data-close]").forEach(n => n.addEventListener("click", fecharFolhas));
 
@@ -2683,7 +2873,7 @@ main {
       const S = nomesDe(key);
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "setopt" + (key === state.set ? " sel" : "");
+      b.className = "setopt" + (key === setAtual() ? " sel" : "");
       const txt = document.createElement("span");
       const t = document.createElement("b"); t.textContent = S.nome;
       const d = document.createElement("small"); d.textContent = diasDe(key);
@@ -2695,6 +2885,7 @@ main {
         b.appendChild(tag);
       }
       b.addEventListener("click", () => {
+        if (modoApoio()) { apoio.set = key; salvarApoio(); renderCabecalho(); renderApoio(); render(); fecharFolhas(); return; }
         state.set = key;
         renderCabecalho();
         render();
@@ -2709,14 +2900,20 @@ main {
 
   // cada Mistério tem uma lista de pinturas; ao entrar num Mistério, sorteia por qual começar
   let galeriaChave = "", galeriaIdx = 0;
-  function imagensAtuais() {
+  // Mistério em que a pessoa está (1 a 5), ou 0 fora dos Mistérios; no modo Físico, o da pedrinha selecionada
+  function misterioAtual() {
+    if (modoApoio()) return typeof apoio.sel === "number" ? apoio.sel : 0;
     const s = passos[state.idx];
-    if (!s || !s.misterio) return [];
-    const lista = IMAGENS[state.set];
-    const item = lista && lista[s.misterio - 1];
+    return (s && s.misterio) || 0;
+  }
+  function imagensAtuais() {
+    const m = misterioAtual();
+    if (!m) return [];
+    const lista = IMAGENS[setAtual()];
+    const item = lista && lista[m - 1];
     if (!item) return [];
     const imgs = Array.isArray(item) ? item : [item];
-    const chave = state.set + "-" + s.misterio;
+    const chave = setAtual() + "-" + m;
     if (chave !== galeriaChave) { galeriaChave = chave; galeriaIdx = Math.floor(Math.random() * imgs.length); }
     if (galeriaIdx >= imgs.length) galeriaIdx = 0;
     return imgs;
@@ -2728,20 +2925,21 @@ main {
   const viewer = $("viewer"), fig = $("viewerFig");
   // mostra a pintura do Mistério atual e a conta em que a pessoa está
   function atualizarViewer() {
-    const img = imagemAtual(), s = passos[state.idx];
+    const img = imagemAtual(), s = passos[state.idx], m = misterioAtual();
     if (!img) { viewer.hidden = true; return; }    // saiu dos Mistérios: fecha a imagem
     const imgs = imagensAtuais();
     if ($("viewerImg").getAttribute("src") !== img.arquivo) {
       $("viewerImg").src = img.arquivo;
-      $("viewerImg").alt = (img.titulo ? img.titulo + ", " : "") + conjunto().misterios[s.misterio - 1];
+      $("viewerImg").alt = (img.titulo ? img.titulo + ", " : "") + conjunto().misterios[m - 1];
     }
-    $("vKicker").textContent = T(s.secao);
-    $("vName").textContent = conjunto().misterios[s.misterio - 1];
+    $("vKicker").textContent = T(ORDINAIS[m - 1] + " Mistério");
+    $("vName").textContent = conjunto().misterios[m - 1];
     $("vObra").textContent = img.titulo || "";
     $("vAutor").textContent = img.autor || "";
     desenharPontos(imgs.length);
     // já carrega as vizinhas, para o deslizar ser imediato
     if (imgs.length > 1) [1, -1].forEach(d => { new Image().src = imgs[(galeriaIdx + d + imgs.length) % imgs.length].arquivo; });
+    if (modoApoio()) return; // no modo Físico não há contas para passar
     $("vPasso").textContent = tituloDe(s) + (s.contagem ? " · " + contagemDe(s.contagem) : "");
     $("vVolta").disabled = state.idx === 0;
   }
@@ -2958,12 +3156,13 @@ main {
   function sairTelaCheia() {
     zerarZoom();
     viewer.classList.remove("cheia");
+    if (modoApoio() && !viewer.hidden) { viewer.hidden = true; mostrarImagemApoio(); } // no Apoio, a tela cheia abre direto da pintura e volta para ela
     try {
       if (document.fullscreenElement && document.exitFullscreen) { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); }
     } catch (_) {}
   }
   // saiu da tela cheia pelo próprio navegador (gesto de voltar, tecla Esc): volta à imagem com a legenda
-  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && emTelaCheia()) { zerarZoom(); viewer.classList.remove("cheia"); } });
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && emTelaCheia()) { zerarZoom(); viewer.classList.remove("cheia"); if (modoApoio()) { viewer.hidden = true; mostrarImagemApoio(); } } });
 
   /* ---------- Áudio pelo player do Spotify: meditação dos Mistérios e Auxílio da Ladainha ---------- */
 
@@ -2974,20 +3173,20 @@ main {
 
   // trecho do episódio que pertence ao Mistério atual: do seu início até o início do próximo capítulo
   function capituloAtual() {
-    const s = passos[state.idx];
-    if (!AUDIO || !s || !s.misterio) return null;
-    const lista = AUDIO.capitulos[state.set];
-    const c = lista && lista[s.misterio - 1];
+    const m = misterioAtual();
+    if (!AUDIO || !m) return null;
+    const lista = AUDIO.capitulos[setAtual()];
+    const c = lista && lista[m - 1];
     if (!c) return null;
     const ini = emSegundos(c.inicio);
     const depois = Object.values(AUDIO.capitulos).flat().map(x => emSegundos(x.inicio)).filter(t => t > ini);
     const fim = depois.length ? Math.min.apply(null, depois) : emSegundos(AUDIO.duracao);
-    return { uri: "spotify:episode:" + AUDIO.episodio, ini: ini, fim: fim, link: c.link, chave: state.set + "-" + s.misterio };
+    return { uri: "spotify:episode:" + AUDIO.episodio, ini: ini, fim: fim, link: c.link, chave: setAtual() + "-" + m };
   }
 
   // Auxílio: só durante a Ladainha, com as orações em latim
   function companhiaAtual() {
-    const s = passos[state.idx];
+    const s = modoApoio() ? apoioFolha : passos[state.idx];
     if (!COMPANHIA || !s || s.oracao !== "ladainha" || ajustes.lingua !== "la") return null;
     const ini = emSegundos(COMPANHIA.inicio);
     return {
@@ -3023,7 +3222,9 @@ main {
 
   const BOTOES = [
     { el: "vAudio", ico: "vAudioIco", trecho: capituloAtual, nome: "a meditação" },
-    { el: "cAudio", ico: "cAudioIco", trecho: companhiaAtual, nome: "o Auxílio" }
+    { el: "cAudio", ico: "cAudioIco", trecho: companhiaAtual, nome: "o Auxílio" },
+    { el: "aMed", ico: "aMedIco", trecho: capituloAtual, nome: "a meditação" },   // modo Físico
+    { el: "sAux", ico: "sAuxIco", trecho: companhiaAtual, nome: "o Auxílio" }      // modo Físico, dentro da oração
   ];
   function atualizarBotaoAudio() {
     BOTOES.forEach(bt => {
@@ -3406,6 +3607,7 @@ main {
     aplicarTema();
     renderCabecalho();
     render();
+    renderApoio();
   }));
 
   document.querySelectorAll("[data-idioma]").forEach(b => b.addEventListener("click", () => {
@@ -3416,8 +3618,235 @@ main {
     renderCabecalho();
     render();
     iconeRolagem();
-    if (!$("prayerSheet").hidden) preencherOracao();
+    renderApoio();
+    if (!$("prayerSheet").hidden) preencherOracao(apoioFolha || undefined);
     if (!viewer.hidden) atualizarViewer();
+  }));
+
+  /* ---------- Modo Físico ---------- */
+
+  // Orações de cada parte, tiradas da própria estrutura do terço (mesmos títulos e textos do modo Virtual)
+  const ORACOES_INICIO = passos.slice(0, passos.findIndex(p => p.misterio));
+  const ORACOES_FIM = passos.slice(passos.map(p => !!p.misterio).lastIndexOf(true) + 1);
+  function oracoesDoMisterio(k) {
+    const vistos = new Set();
+    return passos.filter(p => p.misterio === k && !vistos.has(p.titulo) && vistos.add(p.titulo))
+      .map(p => Object.assign({}, p, { contagem: "" })); // a Ave Maria sem o "1 de 10"
+  }
+
+  // abre a mesma tela de oração do modo Virtual, só com o texto (sem passar contas)
+  function abrirOracaoApoio(p) {
+    apoioFolha = p;
+    preencherOracao(p);
+    abrirFolha("prayerSheet");
+    sincronizarAudio();
+    manterTelaAcesa();
+  }
+  function botaoOracao(p, pai, curto) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "a-or";
+    const t = document.createElement("span"); t.textContent = tituloDe(p);
+    b.appendChild(t);
+    if (!curto && p.contagem) { const c = document.createElement("span"); c.className = "a-conta"; c.textContent = contagemDe(p.contagem); b.appendChild(c); }
+    b.addEventListener("click", () => abrirOracaoApoio(p));
+    pai.appendChild(b);
+  }
+
+  // as 5 pedrinhas, no mesmo formato da conta grande do terço
+  const pedrasApoio = [];
+  (function desenharPedrasApoio() {
+    const box = $("aPedras");
+    // cópia dos gradientes do terço (o desenho do terço fica escondido no Apoio, e um gradiente escondido não pinta)
+    const cores = document.createElementNS(NS, "svg");
+    cores.setAttribute("width", "0"); cores.setAttribute("height", "0"); cores.setAttribute("aria-hidden", "true");
+    cores.style.position = "absolute";
+    const copia = defs.cloneNode(true);
+    copia.querySelectorAll("[id]").forEach(n => { n.id = "a-" + n.id; });
+    cores.appendChild(copia);
+    box.appendChild(cores);
+    for (let k = 1; k <= 5; k++) {
+      const bt = document.createElement("button");
+      bt.type = "button";
+      bt.className = "a-pedra";
+      const s = document.createElementNS(NS, "svg");
+      s.setAttribute("viewBox", "-13 -13 26 26");
+      s.setAttribute("aria-hidden", "true");
+      const g = el("g", { class: "b large" }, s);
+      pedra(g, 0, 0, 9);
+      g.querySelectorAll("[fill^='url(#']").forEach(n => n.setAttribute("fill", n.getAttribute("fill").replace("url(#", "url(#a-")));
+      bt.appendChild(s);
+      bt.addEventListener("click", () => tocarPedra(k));
+      box.appendChild(bt);
+      pedrasApoio.push({ bt: bt, g: g });
+    }
+  })();
+
+  function tocarPedra(k) {
+    if (apoio.sel === k) {
+      // segundo toque na pedrinha já selecionada: marca ou desmarca como concluído
+      const f = feitosApoio().slice();
+      f[k - 1] = !f[k - 1];
+      apoio.feitos[apoio.set] = f;
+      salvarApoio();
+      somDePedra(true);
+      vibrar(f[k - 1] ? [14, 60, 14] : 10);
+    } else {
+      apoio.sel = k;
+      somDePedra(false);
+      vibrar(10);
+    }
+    manterTelaAcesa();
+    renderApoio();
+    render(); // atualiza o botão "Recomeçar" dos Ajustes
+  }
+  function mostrarParte(qual) {
+    apoio.sel = qual;
+    somDePedra(false);
+    vibrar(10);
+    renderApoio();
+  }
+  $("aInicio").addEventListener("click", () => mostrarParte("inicio"));
+  $("aFim").addEventListener("click", () => mostrarParte("fim"));
+
+  // pintura do Mistério, no centro da tela
+  const aImg = $("aImg"), aDots = $("aDots");
+  function mostrarImagemApoio() {
+    const imgs = imagensAtuais(), img = imgs[galeriaIdx];
+    if (!img) return;
+    const m = misterioAtual();
+    if (aImg.getAttribute("src") !== img.arquivo) aImg.src = img.arquivo;
+    aImg.alt = (img.titulo ? img.titulo + ", " : "") + conjunto().misterios[m - 1];
+    $("aObra").textContent = img.titulo || "";
+    $("aAutor").textContent = img.autor || "";
+    if (imgs.length > 1) [1, -1].forEach(d => { new Image().src = imgs[(galeriaIdx + d + imgs.length) % imgs.length].arquivo; });
+    // pontinhos: um por pintura
+    if (imgs.length < 2) aDots.innerHTML = "";
+    else {
+      if (aDots.children.length !== imgs.length || aDots.dataset.idioma !== ajustes.idioma) {
+        aDots.dataset.idioma = ajustes.idioma;
+        aDots.innerHTML = "";
+        imgs.forEach((_, k) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.setAttribute("role", "tab");
+          b.setAttribute("aria-label", (emIngles() ? "Image " + (k + 1) + " of " : "Imagem " + (k + 1) + " de ") + imgs.length);
+          b.addEventListener("click", () => trocarImagemApoio(0, k));
+          aDots.appendChild(b);
+        });
+      }
+      [...aDots.children].forEach((b, k) => { b.classList.toggle("on", k === galeriaIdx); b.setAttribute("aria-selected", k === galeriaIdx); });
+    }
+  }
+  let trocandoApoio = false;
+  function trocarImagemApoio(dir, alvo) {
+    const n = imagensAtuais().length;
+    if (n < 2 || trocandoApoio) return;
+    const novo = alvo != null ? alvo : (galeriaIdx + dir + n) % n;
+    if (novo === galeriaIdx) return;
+    if (semMovimento.matches) { galeriaIdx = novo; mostrarImagemApoio(); return; }
+    trocandoApoio = true;
+    aImg.classList.add("troca");
+    setTimeout(() => {
+      galeriaIdx = novo;
+      mostrarImagemApoio();
+      const entrar = () => requestAnimationFrame(() => { aImg.classList.remove("troca"); trocandoApoio = false; });
+      if (aImg.complete) entrar(); else aImg.onload = aImg.onerror = () => { aImg.onload = aImg.onerror = null; entrar(); };
+    }, 180);
+  }
+  // pintura em tela cheia, com zoom de pinça (a mesma tela do modo Virtual)
+  function abrirTelaCheiaApoio() {
+    if (!imagemAtual()) return;
+    atualizarViewer();
+    fig.style.transform = ""; fig.style.opacity = "";
+    viewer.classList.add("cheia");
+    viewer.hidden = false;
+    entrarTelaCheia();
+  }
+  // deslizar troca de pintura; tocar perto das bordas da tela também; tocar no meio abre em tela cheia
+  let toqueApoio = null;
+  aImg.addEventListener("pointerdown", e => { toqueApoio = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId }; });
+  aImg.addEventListener("pointercancel", () => { toqueApoio = null; });
+  aImg.addEventListener("pointerup", e => {
+    const t = toqueApoio; toqueApoio = null;
+    if (!t || t.id !== e.pointerId) return;
+    const dx = e.clientX - t.x, dy = e.clientY - t.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { trocarImagemApoio(dx < 0 ? 1 : -1); return; }
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10 || Date.now() - t.t > 600) return;
+    const fx = e.clientX / (window.innerWidth || document.documentElement.clientWidth);
+    if (fx < .25) trocarImagemApoio(-1);
+    else if (fx > .75) trocarImagemApoio(1);
+    else abrirTelaCheiaApoio();
+  });
+  aImg.addEventListener("dragstart", e => e.preventDefault());
+  document.addEventListener("keydown", e => {
+    if (!modoApoio() || algumaFolhaAberta() || typeof apoio.sel !== "number") return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); trocarImagemApoio(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); trocarImagemApoio(1); }
+  });
+
+  function renderApoio() {
+    if (!modoApoio()) return;
+    const sel = apoio.sel, f = feitosApoio(), m = typeof sel === "number" ? sel : 0;
+    $("aInicio").setAttribute("aria-pressed", sel === "inicio");
+    $("aFim").setAttribute("aria-pressed", sel === "fim");
+    pedrasApoio.forEach((p, i) => {
+      const k = i + 1, feito = !!f[i];
+      p.bt.classList.toggle("sel", k === m);
+      p.g.classList.toggle("done", feito);
+      p.bt.setAttribute("aria-pressed", k === m);
+      p.bt.setAttribute("aria-label", T(ORDINAIS[i] + " Mistério") + ", " + conjunto().misterios[i] + (feito ? " · " + T("Concluído") : ""));
+    });
+    const lista = $("aLista");
+    lista.textContent = "";
+    $("aOracoes").textContent = "";
+    if (m) {
+      $("aKicker").textContent = T(ORDINAIS[m - 1] + " Mistério");
+      $("aNome").textContent = conjunto().misterios[m - 1];
+      const dica = $("aDica");
+      dica.textContent = T(f[m - 1] ? "Concluído · toque de novo para desmarcar" : "Toque de novo na pedrinha para marcar como concluído");
+      dica.classList.toggle("ok", !!f[m - 1]);
+      $("aCab").hidden = false;
+      $("aGaleria").hidden = !imagensAtuais().length;
+      lista.hidden = true;
+      $("aBaixo").hidden = false;
+      mostrarImagemApoio();
+      oracoesDoMisterio(m).forEach(p => botaoOracao(p, $("aOracoes"), true));
+    } else {
+      $("aCab").hidden = true;
+      $("aGaleria").hidden = true;
+      $("aBaixo").hidden = true;
+      lista.hidden = false;
+      let secao = null;
+      const cabecalho = texto => { const h = document.createElement("h4"); h.textContent = texto; lista.appendChild(h); };
+      if (sel === "fim") cabecalho(T("Orações finais"));
+      (sel === "fim" ? ORACOES_FIM : ORACOES_INICIO).forEach(p => {
+        if (p.secao && p.secao !== secao) cabecalho(T(p.secao));
+        else if (!p.secao && secao) { const e = document.createElement("div"); e.className = "a-espaco"; lista.appendChild(e); }
+        secao = p.secao || null;
+        botaoOracao(p, lista);
+      });
+      lista.scrollTop = 0;
+    }
+    sincronizarAudio();
+  }
+
+  // Ajustes: escolher o modo (Terço ou Apoio)
+  function aplicarModo() {
+    const apoioOn = modoApoio();
+    document.body.classList.toggle("modo-apoio", apoioOn);
+    if (apoioOn) tap.removeAttribute("role"); else tap.setAttribute("role", "button");
+    aplicarTema();
+    renderCabecalho();
+    renderApoio();
+    render();
+  }
+  document.querySelectorAll("[data-modo]").forEach(b => b.addEventListener("click", () => {
+    if (ajustes.modo === b.dataset.modo) return;
+    pararAudio();
+    ajustes.modo = b.dataset.modo;
+    if (modoApoio()) apoio.sel = "inicio"; // o Apoio abre sempre na tela Início
+    salvar();
+    aplicarModo();
   }));
 
   /* ---------- Manter a tela acesa ---------- */
@@ -3442,6 +3871,7 @@ main {
   aplicarTema();
   renderCabecalho();
   render();
+  aplicarModo(); // modo Virtual ou Físico (escolhido nos Ajustes)
 })();
 </script>
 
