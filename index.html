@@ -1487,7 +1487,7 @@ main {
 
     <section>
       <h3>7. Momentos especiais</h3>
-      <p>Na <b>Comunhão Espiritual</b> aparece o ostensório, com a oração. Toque para continuar.</p>
+      <p>Depois da <b>Comunhão Espiritual</b> aparece o ostensório, com a oração. Toque para continuar.</p>
       <p>No <b>fim do terço</b> aparece uma rosa dourada (Rosa de Rialp) com uma frase de São Josemaria sobre o amor a Nossa Senhora. Depois o terço recomeça no mesmo Mistério, até que você troque.</p>
     </section>
 
@@ -1559,7 +1559,7 @@ main {
 
     <section>
       <h3>7. Special moments</h3>
-      <p>At the <b>Spiritual Communion</b> the monstrance appears, with the prayer. Tap to continue.</p>
+      <p>After the <b>Spiritual Communion</b> the monstrance appears, with the prayer. Tap to continue.</p>
       <p>At the <b>end of the rosary</b> a golden rose (the Rose of Rialp) appears with a phrase from Saint Josemaría about love for Our Lady. Then the rosary starts again with the same Mysteries, until you change them.</p>
     </section>
 
@@ -2162,6 +2162,7 @@ main {
 
   function avancar() {
     if (state.idx >= passos.length) return;
+    const anterior = passos[state.idx]; // o ostensório aparece ao sair da Comunhão Espiritual, depois de rezá-la
     state.idx++;
     const s = passos[state.idx];
     const fimDaDezena = !!(s && s.misterio && s.titulo === "Glória ao Pai");
@@ -2169,7 +2170,7 @@ main {
     if (fimDaDezena) somDeSino(); else if (s) somDePedra(!!s.novo);
     balancar();
     if (state.idx >= passos.length) celebrarFim();
-    else if (s && s.oracao === "comunhaoEspiritual") mostrarComunhao();
+    else if (anterior && anterior.oracao === "comunhaoEspiritual") mostrarComunhao();
     hint.classList.add("gone");
     manterTelaAcesa();
     render();
