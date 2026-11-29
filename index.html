@@ -1180,6 +1180,7 @@ body.modo-apoio main { cursor: default; }
 /* Meditação e as orações do Mistério: todos do mesmo tamanho (o do botão Meditação), lado a lado, para sobrar espaço à pintura */
 .a-baixo { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .a-oracoes { display: contents; }
+#aMed { order: 1; } /* Meditação fica por último, depois das orações */
 @media (max-width: 340px) { .a-ponta { padding: 0 9px; } .a-pedra { width: 38px; } .a-pedra svg { width: 30px; height: 30px; } }
 .a-oracoes .a-or { min-height: 0; height: 38px; padding: 0 14px; justify-content: center; font-size: 13px; border-radius: 999px; white-space: nowrap; }
 #sAux { align-self: center; flex: none; }
@@ -1610,7 +1611,7 @@ body.modo-apoio main { cursor: default; }
         <li><span class="chip">Início</span> No alto, à esquerda. Mostra botões com as orações do começo do terço: as três Adorações, a Comunhão Espiritual, o Sinal da Santa Cruz e o Ato de Contrição. O modo Físico sempre abre nesta tela.</li>
         <li><b>As 5 pedrinhas</b>, entre Início e Fim, são os cinco Mistérios. Toque numa pedrinha para <b>escolher o Mistério</b> que está rezando. Toque <b>de novo</b> na mesma pedrinha para <b>marcar como concluído</b>: ela fica dourada. Mais um toque desmarca.</li>
         <li><b>Pinturas:</b> com um Mistério escolhido, as pinturas dele aparecem no centro. Deslize o dedo para o lado, ou toque perto da borda da tela, para ver outras. Toque no <b>meio da pintura</b> para abrir em <b>tela cheia</b>, com zoom de dois dedos. Um toque rápido volta.</li>
-        <li>Embaixo ficam <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditação</span> e os botões das orações do Mistério: Pai Nosso, Ave Maria, Glória ao Pai e Oração de Fátima.</li>
+        <li>Embaixo ficam os botões das orações do Mistério: Pai Nosso, Ave Maria, Glória ao Pai e Oração de Fátima. Por último, <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditação</span>.</li>
         <li><span class="chip">Fim</span> No alto, à direita. Mostra as orações finais: as três Ave Marias, a Ladainha e as orações pela Igreja e pelo Estado, pelo Bispo e pelas almas do Purgatório.</li>
         <li>Cada botão abre <b>só o texto da oração</b>, com a rolagem automática. Na Ladainha em latim aparece também o botão <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Auxílio</span>.</li>
       </ul>
@@ -1742,7 +1743,7 @@ body.modo-apoio main { cursor: default; }
         <li><span class="chip">Start</span> At the top left. Shows buttons with the prayers at the beginning of the rosary: the three Adorations, the Spiritual Communion, the Sign of the Cross and the Act of Contrition. Physical mode always opens on this screen.</li>
         <li><b>The 5 stones</b>, between Start and End, are the five Mysteries. Tap a stone to <b>choose the Mystery</b> you are praying. Tap the same stone <b>again</b> to <b>mark it as done</b>: it turns golden. One more tap unmarks it.</li>
         <li><b>Paintings:</b> once a Mystery is chosen, its paintings appear in the middle. Swipe sideways, or tap near the edge of the screen, to see others. Tap the <b>middle of the painting</b> to open it in <b>full screen</b>, with two-finger zoom. A quick tap goes back.</li>
-        <li>At the bottom are <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditation</span> and buttons for the prayers of the Mystery: Our Father, Hail Mary, Glory Be and the Fatima Prayer.</li>
+        <li>At the bottom are buttons for the prayers of the Mystery: Our Father, Hail Mary, Glory Be and the Fatima Prayer. Last comes <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditation</span>.</li>
         <li><span class="chip">End</span> At the top right. Shows the closing prayers: the three Hail Marys, the Litany and the prayers for the Church and the State, for the Bishop and for the souls in Purgatory.</li>
         <li>Each button opens <b>only the text of the prayer</b>, with auto-scroll. During the Litany in Latin, the <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Aid</span> button also appears.</li>
       </ul>
