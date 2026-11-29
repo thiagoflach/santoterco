@@ -1023,6 +1023,30 @@ main {
 .chip.cheio { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
 .chip.ajuda-q { font-family: var(--display); font-size: 18px; font-weight: 700; }
 .ajuda-rodape { flex: none; padding-top: 10px; border-top: 1px solid var(--line); }
+/* Índice da ajuda: botões que levam direto a cada assunto */
+.ajuda-indice { padding-block: 14px 18px; border-bottom: 1px solid var(--line); }
+.ajuda-indice .indice-titulo { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.indice-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.indice-btn {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 8px 12px;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--raised); box-shadow: var(--shadow);
+  text-align: left; font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--fg);
+}
+.indice-btn:active { background: var(--sel); border-color: var(--accent); }
+.indice-num {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--btn); color: var(--on-btn); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.ajuda section h3:focus { outline: none; }
+.ajuda section.destaque h3 { animation: destaque 1.6s ease; }
+@keyframes destaque { 0%, 100% { color: inherit; } 25% { color: var(--accent); } }
+.voltar-indice {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 8px 2px;
+  border: 0; background: none; font-size: 15px; font-weight: 600; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.voltar-indice svg { width: 15px; height: 15px; }
 
 /* Fim do terço: rosa dourada (fundo escuro nos dois temas) */
 .rosa-fim {
@@ -1461,8 +1485,9 @@ main {
 
     <section>
       <h3>1. Rezar e contar</h3>
-      <p><b>Toque em qualquer lugar do terço</b> para passar para a próxima conta.</p>
-      <p>A <b>conta dourada que brilha</b> mostra onde você está. No meio do terço aparecem o nome da oração e a contagem, por exemplo <b>“3 de 10”</b>.</p>
+      <p><b>Toque em qualquer lugar do terço</b> para passar para a próxima conta. O terço balança de leve a cada toque.</p>
+      <p>A <b>conta que brilha</b> mostra onde você está. As contas já rezadas ficam <b>douradas</b>. No meio do terço aparecem o nome da oração e a contagem, por exemplo <b>“3 de 10”</b>. A linha fina embaixo mostra quanto do terço já foi rezado.</p>
+      <p>O terço começa pelo <b>pingente</b>, com a Visita ao Santíssimo, e depois segue pela volta, um Mistério de cada vez.</p>
       <p>Errou o toque? Use <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Voltar</span>.</p>
     </section>
 
@@ -1470,55 +1495,91 @@ main {
       <h3>2. Ler a oração</h3>
       <p>Não sabe a oração de cor? Toque em <span class="chip cheio"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.5 4 6 3.5 3 4v11.5c3-.5 5.5 0 7 1.5 1.5-1.5 4-2 7-1.5V4c-3-.5-5.5 0-7 1.5zM10 5.5V17"/></svg>Ver oração</span> e o texto aparece.</p>
       <p>Lá dentro, <b>“Próxima conta”</b> passa para a seguinte sem fechar o texto.</p>
-      <p>Nos textos longos aparece, ao lado, um botão <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg></span> que <b>rola o texto sozinho</b>. O botão <span class="chip">1×</span> muda a velocidade.</p>
+      <p>Nos textos longos aparece, ao lado, um botão <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg></span> que <b>rola o texto sozinho</b>. Toque de novo para pausar. O botão <span class="chip">1×</span> muda a velocidade.</p>
     </section>
 
     <section>
       <h3>3. Os Mistérios do dia</h3>
-      <p>O terço já abre com os <b>Mistérios do dia da semana</b>. O nome aparece no alto, à esquerda.</p>
-      <p>Quer rezar outros Mistérios? <b>Toque no nome</b> e escolha.</p>
+      <p>O terço já abre com os <b>Mistérios do dia da semana</b>. O nome aparece no alto, à esquerda, com o dia logo acima.</p>
+      <p>Quer rezar outros Mistérios? <b>Toque no nome</b> e escolha. Na lista, a etiqueta <b>“Hoje”</b> marca os Mistérios do dia.</p>
     </section>
 
     <section>
       <h3>4. Botões do alto</h3>
       <ul class="lista">
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Mostra em que parte você está. Toque para <b>ir direto</b> a qualquer parte do terço.</li>
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Ajustes:</b> ligar ou desligar o som e a vibração, escolher o <b>idioma do app</b> (português ou inglês) e <b>recomeçar o terço</b> do início.</li>
-        <li><span class="chip">LA / PT</span> Orações em <b>latim</b> ou em <b>português</b>.</li>
-        <li><span class="chip">☀ / ☾</span> Tela <b>clara</b> ou <b>escura</b>.</li>
-        <li><span class="chip ajuda-q">?</span> Abre este tutorial.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Mostra em que parte você está. Toque para ver a lista de todas as partes e <b>ir direto</b> a qualquer uma.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Ajustes:</b> escolher o <b>idioma do app</b>, ligar ou desligar o <b>som</b> e a <b>vibração</b>, e <b>recomeçar o terço</b> do início. Para recomeçar, toque duas vezes no botão: o segundo toque confirma.</li>
+        <li><span class="chip">LA / PT</span> Orações em <b>latim</b> ou em <b>português</b>. Veja mais em “Idiomas”.</li>
+        <li><span class="chip">☀ / ☾</span> Tela <b>clara</b> ou <b>escura</b>. O app lembra a sua escolha.</li>
+        <li><span class="chip ajuda-q">?</span> Abre esta ajuda. Use o <b>índice</b> no começo para ir direto ao assunto.</li>
       </ul>
     </section>
 
     <section>
-      <h3>5. Durante cada Mistério</h3>
+      <h3>5. Idiomas</h3>
+      <p>O app tem <b>dois idiomas separados</b>, que você escolhe à vontade:</p>
       <ul class="lista">
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span> Mostra <b>pinturas do Mistério</b>, para ajudar a contemplar. Deslize o dedo sobre a pintura para ver as outras. <b>Toque no meio da pintura</b> para vê-la em <b>tela cheia</b>. Em tela cheia, <b>afaste ou aproxime dois dedos</b> para ampliar ou reduzir e arraste para ver os detalhes; um toque sai. O <b>X</b> fecha.</li>
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditação</span> Toca a <b>meditação do Mistério</b>, segundo os escritos de <b>São Josemaria Escrivá</b> no livro <b>“Santo Rosário”</b>. Toque de novo para pausar.</li>
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Auxílio</span> Recurso de áudio que aparece em <b>momentos específicos</b>, para lhe acompanhar na oração.</li>
+        <li><span class="chip">LA / PT</span> muda as <b>orações</b> e também os <b>nomes dos Mistérios e das orações</b>, em todo o app.</li>
+        <li><b>Idioma do app</b>, nos <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ajustes</span>: muda os <b>botões, avisos e esta ajuda</b> (português ou inglês).</li>
+      </ul>
+      <p>Assim é possível, por exemplo, usar o app em inglês e rezar em latim.</p>
+    </section>
+
+    <section>
+      <h3>6. Pinturas do Mistério</h3>
+      <p>Durante cada Mistério aparece, no alto, o botão <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Imagem</span>. Ele mostra <b>pinturas do Mistério</b>, para ajudar a contemplar. Cada Mistério tem várias pinturas, e a cada vez o app começa por uma diferente.</p>
+      <ul class="lista">
+        <li><b>Ver outras pinturas:</b> deslize o dedo para o lado sobre a pintura, ou toque perto da <b>borda esquerda ou direita</b> da tela. Os <b>pontinhos</b> mostram quantas há; tocar num deles vai direto àquela pintura.</li>
+        <li><b>Rezar olhando a pintura:</b> embaixo dela há <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Voltar</span> e <span class="chip">Próxima conta<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></span>, para passar as contas sem fechar a imagem.</li>
+        <li><b>Tela cheia:</b> toque no <b>meio da pintura</b>. Para ampliar, <b>afaste dois dedos</b>; para reduzir, aproxime. Com a pintura ampliada, arraste com um dedo para ver os detalhes. Um toque rápido sai da tela cheia.</li>
+        <li>O <b>X</b>, no canto de cima, fecha a imagem.</li>
+      </ul>
+      <p>No resto do app a tela não amplia com os dedos, para nada sair do lugar. Só a pintura em tela cheia pode ser ampliada.</p>
+    </section>
+
+    <section>
+      <h3>7. Meditação e Auxílio</h3>
+      <ul class="lista">
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditação</span> Aparece embaixo, à esquerda, durante cada Mistério. Toca a <b>meditação daquele Mistério</b>, segundo os escritos de <b>São Josemaria Escrivá</b> no livro <b>“Santo Rosário”</b>. Um pequeno tocador aparece embaixo da tela. Toque de novo no botão para pausar, ou no <b>X</b> ao lado do tocador para parar. O áudio para sozinho no fim da meditação e quando você passa para outro Mistério.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Auxílio</span> Aparece embaixo, à direita, na <b>Ladainha</b>, quando as orações estão em <b>latim</b>. É um áudio para lhe acompanhar nessa oração. Se o botão estiver <b>apagado</b>, ainda não está disponível.</li>
+      </ul>
+      <p>Os áudios precisam de <b>internet</b>.</p>
+    </section>
+
+    <section>
+      <h3>8. Sons, vibração e tela acesa</h3>
+      <p>Cada toque faz o som de uma <b>pedrinha</b>. No fim de cada dezena toca um <b>sininho</b>, para avisar que chegou o <b>Glória ao Pai</b>. No fim do terço, <b>três sininhos</b>.</p>
+      <p>O celular também <b>vibra</b> de leve a cada conta, com um toque duplo no começo de cada Mistério e no Glória ao Pai.</p>
+      <p>Para rezar em silêncio, desligue o som ou a vibração nos <b>Ajustes</b>.</p>
+      <p>Enquanto você reza, o app procura manter a <b>tela do celular acesa</b>.</p>
+    </section>
+
+    <section>
+      <h3>9. Momentos especiais</h3>
+      <p>Ao passar da <b>Comunhão Espiritual</b>, aparece a tela do <b>Santíssimo</b>: o ostensório com luz e a oração. Fique o tempo que quiser. Quando tocar na tela, ela se fecha e o terço segue para o <b>Sinal da Santa Cruz</b>.</p>
+      <p>No <b>fim do terço</b> aparece uma rosa dourada (Rosa de Rialp) com uma frase de São Josemaria sobre o amor a Nossa Senhora. Ela some sozinha, ou com um toque. Depois o terço recomeça no mesmo Mistério, até que você troque.</p>
+    </section>
+
+    <section>
+      <h3>10. Telas que sobem de baixo</h3>
+      <p>A oração, a lista de Mistérios, os Ajustes, a lista “Ir para” e a mensagem abrem numa tela que <b>sobe de baixo</b>.</p>
+      <ul class="lista">
+        <li><b>Puxe para cima</b> a barrinha do alto dela para ocupar a tela toda.</li>
+        <li><b>Empurre para baixo</b>, toque no <b>X</b> ou toque fora dela para fechar.</li>
+        <li>Quando o texto é longo, a <b>barra dourada</b> à direita mostra onde você está e também pode ser arrastada.</li>
       </ul>
     </section>
 
     <section>
-      <h3>6. Os sons</h3>
-      <p>Cada toque faz o som de uma <b>pedrinha</b>. No fim de cada dezena toca um <b>sininho</b>, para avisar que chegou o <b>Glória ao Pai</b>. No fim do terço, <b>três sininhos</b>.</p>
-      <p>Para rezar em silêncio, desligue o som nos <b>Ajustes</b>.</p>
-    </section>
-
-    <section>
-      <h3>7. Momentos especiais</h3>
-      <p>Depois da <b>Comunhão Espiritual</b> aparece o ostensório, com a oração. Toque para continuar.</p>
-      <p>No <b>fim do terço</b> aparece uma rosa dourada (Rosa de Rialp) com uma frase de São Josemaria sobre o amor a Nossa Senhora. Depois o terço recomeça no mesmo Mistério, até que você troque.</p>
-    </section>
-
-    <section>
-      <h3>8. Pode fechar e voltar</h3>
-      <p>O app <b>guarda onde você parou</b>. Se fechar ou recarregar, ele volta para a mesma conta.</p>
+      <h3>11. Pode fechar e voltar</h3>
+      <p>O app <b>guarda onde você parou</b>. Se fechar ou recarregar no mesmo dia, ele volta para a mesma conta.</p>
+      <p>No <b>dia seguinte</b>, começa de novo com os Mistérios do novo dia. Se você estava rezando há pouco (perto da meia-noite), ele continua de onde parou.</p>
+      <p>Com o <b>celular deitado</b>, o terço fica à esquerda e os botões à direita.</p>
       <p><b>Dica:</b> para abrir como um aplicativo, adicione à tela de início do celular. No iPhone: botão <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b>.</p>
     </section>
 
     <section>
-      <h3>9. Fale com o autor</h3>
+      <h3>12. Fale com o autor</h3>
       <p>Embaixo da tela, em <b>“Enviar uma mensagem”</b>, você manda sugestões, críticas ou elogios.</p>
     </section>
 
@@ -1533,8 +1594,9 @@ main {
 <template id="ajudaEn">
     <section>
       <h3>1. Pray and count</h3>
-      <p><b>Tap anywhere on the rosary</b> to move to the next bead.</p>
-      <p>The <b>glowing golden bead</b> shows where you are. In the middle of the rosary you see the name of the prayer and the count, for example <b>“3 of 10”</b>.</p>
+      <p><b>Tap anywhere on the rosary</b> to move to the next bead. The rosary sways a little with each tap.</p>
+      <p>The <b>glowing bead</b> shows where you are. Beads you have already prayed turn <b>golden</b>. In the middle of the rosary you see the name of the prayer and the count, for example <b>“3 of 10”</b>. The thin line at the bottom shows how much of the rosary you have prayed.</p>
+      <p>The rosary starts on the <b>pendant</b>, with the Visit to the Blessed Sacrament, and then goes around the loop, one Mystery at a time.</p>
       <p>Tapped by mistake? Use <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Back</span>.</p>
     </section>
 
@@ -1542,55 +1604,91 @@ main {
       <h3>2. Read the prayer</h3>
       <p>Don’t know the prayer by heart? Tap <span class="chip cheio"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.5 4 6 3.5 3 4v11.5c3-.5 5.5 0 7 1.5 1.5-1.5 4-2 7-1.5V4c-3-.5-5.5 0-7 1.5zM10 5.5V17"/></svg>See prayer</span> and the text appears.</p>
       <p>Inside, <b>“Next bead”</b> moves on without closing the text.</p>
-      <p>Long texts show a <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg></span> button at the side that <b>scrolls the text by itself</b>. The <span class="chip">1×</span> button changes the speed.</p>
+      <p>Long texts show a <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg></span> button at the side that <b>scrolls the text by itself</b>. Tap it again to pause. The <span class="chip">1×</span> button changes the speed.</p>
     </section>
 
     <section>
       <h3>3. The Mysteries of the day</h3>
-      <p>The rosary opens with the <b>Mysteries of the day of the week</b>. Their name appears at the top left.</p>
-      <p>Want to pray other Mysteries? <b>Tap the name</b> and choose.</p>
+      <p>The rosary opens with the <b>Mysteries of the day of the week</b>. Their name appears at the top left, with the day just above it.</p>
+      <p>Want to pray other Mysteries? <b>Tap the name</b> and choose. In the list, the <b>“Today”</b> tag marks the Mysteries of the day.</p>
     </section>
 
     <section>
       <h3>4. Top buttons</h3>
       <ul class="lista">
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Shows where you are. Tap it to <b>jump straight</b> to any part of the rosary.</li>
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Settings:</b> turn the sound and vibration on or off, choose the <b>app language</b> (Portuguese or English) and <b>start the rosary over</b>.</li>
-        <li><span class="chip">LA / PT</span> Prayers in <b>Latin</b> or <b>Portuguese</b>.</li>
-        <li><span class="chip">☀ / ☾</span> <b>Light</b> or <b>dark</b> screen.</li>
-        <li><span class="chip ajuda-q">?</span> Opens this tutorial.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="15" r=".9" fill="currentColor"/></svg>1 / 78</span> Shows where you are. Tap it to see a list of every part and <b>jump straight</b> to any of them.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> <b>Settings:</b> choose the <b>app language</b>, turn the <b>sound</b> and <b>vibration</b> on or off, and <b>start the rosary over</b>. To start over, tap the button twice: the second tap confirms.</li>
+        <li><span class="chip">LA / PT</span> Prayers in <b>Latin</b> or <b>Portuguese</b>. See more in “Languages”.</li>
+        <li><span class="chip">☀ / ☾</span> <b>Light</b> or <b>dark</b> screen. The app remembers your choice.</li>
+        <li><span class="chip ajuda-q">?</span> Opens this help. Use the <b>contents</b> at the top to go straight to a topic.</li>
       </ul>
     </section>
 
     <section>
-      <h3>5. During each Mystery</h3>
+      <h3>5. Languages</h3>
+      <p>The app has <b>two separate languages</b>, which you choose freely:</p>
       <ul class="lista">
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Image</span> Shows <b>paintings of the Mystery</b>, to help you contemplate. Swipe across the painting to see the others. <b>Tap the middle of the painting</b> to see it <b>full screen</b>. In full screen, <b>pinch with two fingers</b> to zoom in or out and drag to see the details; a tap leaves. The <b>X</b> closes it.</li>
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditation</span> Plays the <b>meditation of the Mystery</b>, from the writings of <b>Saint Josemaría Escrivá</b> in the book <b>“Holy Rosary”</b>. Tap again to pause.</li>
-        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Aid</span> An audio aid that appears at <b>specific moments</b>, to accompany you in prayer.</li>
+        <li><span class="chip">LA / PT</span> changes the <b>prayers</b> and also the <b>names of the Mysteries and prayers</b>, everywhere in the app.</li>
+        <li><b>App language</b>, in <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</span>: changes the <b>buttons, messages and this help</b> (Portuguese or English).</li>
+      </ul>
+      <p>So you can, for example, use the app in English and pray in Latin.</p>
+    </section>
+
+    <section>
+      <h3>6. Paintings of the Mystery</h3>
+      <p>During each Mystery the <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></svg>Image</span> button appears at the top. It shows <b>paintings of the Mystery</b>, to help you contemplate. Each Mystery has several paintings, and each time the app starts with a different one.</p>
+      <ul class="lista">
+        <li><b>See other paintings:</b> swipe sideways across the painting, or tap near the <b>left or right edge</b> of the screen. The <b>dots</b> show how many there are; tap one to go straight to that painting.</li>
+        <li><b>Pray while looking at the painting:</b> below it there are <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Back</span> and <span class="chip">Next bead<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></span>, so you can move through the beads without closing the image.</li>
+        <li><b>Full screen:</b> tap the <b>middle of the painting</b>. To zoom in, <b>spread two fingers</b>; pinch them together to zoom out. When zoomed in, drag with one finger to see the details. A quick tap leaves full screen.</li>
+        <li>The <b>X</b>, in the top corner, closes the image.</li>
+      </ul>
+      <p>The rest of the app does not zoom with your fingers, so nothing moves out of place. Only the painting in full screen can be zoomed.</p>
+    </section>
+
+    <section>
+      <h3>7. Meditation and Aid</h3>
+      <ul class="lista">
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Meditation</span> Appears at the bottom left during each Mystery. It plays the <b>meditation of that Mystery</b>, from the writings of <b>Saint Josemaría Escrivá</b> in the book <b>“Holy Rosary”</b>. A small player appears at the bottom of the screen. Tap the button again to pause, or the <b>X</b> next to the player to stop. The audio stops by itself at the end of the meditation and when you move on to another Mystery.</li>
+        <li><span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.2v11.6a.7.7 0 0 0 1.1.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 6 4.2z"/></svg>Aid</span> Appears at the bottom right during the <b>Litany</b>, when the prayers are in <b>Latin</b>. It is an audio to accompany you in that prayer. If the button looks <b>faded</b>, it is not available yet.</li>
+      </ul>
+      <p>The audios need an <b>internet</b> connection.</p>
+    </section>
+
+    <section>
+      <h3>8. Sound, vibration and screen</h3>
+      <p>Each tap makes the sound of a <b>small stone</b>. At the end of each decade a <b>little bell</b> rings, to tell you the <b>Glory Be</b> has come. At the end of the rosary, <b>three bells</b>.</p>
+      <p>The phone also <b>vibrates</b> gently with each bead, with a double pulse at the start of each Mystery and at the Glory Be.</p>
+      <p>To pray in silence, turn the sound or vibration off in <b>Settings</b>.</p>
+      <p>While you pray, the app tries to keep your <b>phone screen on</b>.</p>
+    </section>
+
+    <section>
+      <h3>9. Special moments</h3>
+      <p>After the <b>Spiritual Communion</b>, the <b>Blessed Sacrament</b> screen appears: the monstrance with light and the prayer. Stay as long as you like. When you tap the screen, it closes and the rosary moves on to the <b>Sign of the Cross</b>.</p>
+      <p>At the <b>end of the rosary</b> a golden rose (the Rose of Rialp) appears with a phrase from Saint Josemaría about love for Our Lady. It fades away by itself, or with a tap. Then the rosary starts again with the same Mysteries, until you change them.</p>
+    </section>
+
+    <section>
+      <h3>10. Panels that slide up</h3>
+      <p>The prayer, the list of Mysteries, Settings, the “Go to” list and the message open in a panel that <b>slides up from the bottom</b>.</p>
+      <ul class="lista">
+        <li><b>Pull up</b> the small bar at its top to make it fill the screen.</li>
+        <li><b>Push it down</b>, tap the <b>X</b> or tap outside it to close.</li>
+        <li>When the text is long, the <b>golden bar</b> on the right shows where you are, and you can drag it too.</li>
       </ul>
     </section>
 
     <section>
-      <h3>6. Sounds</h3>
-      <p>Each tap makes the sound of a <b>small stone</b>. At the end of each decade a <b>little bell</b> rings, to tell you the <b>Glory Be</b> has come. At the end of the rosary, <b>three bells</b>.</p>
-      <p>To pray in silence, turn the sound off in <b>Settings</b>.</p>
-    </section>
-
-    <section>
-      <h3>7. Special moments</h3>
-      <p>After the <b>Spiritual Communion</b> the monstrance appears, with the prayer. Tap to continue.</p>
-      <p>At the <b>end of the rosary</b> a golden rose (the Rose of Rialp) appears with a phrase from Saint Josemaría about love for Our Lady. Then the rosary starts again with the same Mysteries, until you change them.</p>
-    </section>
-
-    <section>
-      <h3>8. Close it and come back</h3>
-      <p>The app <b>remembers where you stopped</b>. If you close or reload it, it goes back to the same bead.</p>
+      <h3>11. Close it and come back</h3>
+      <p>The app <b>remembers where you stopped</b>. If you close or reload it on the same day, it goes back to the same bead.</p>
+      <p>On the <b>next day</b>, it starts again with the Mysteries of the new day. If you were praying a short while ago (around midnight), it carries on where you stopped.</p>
+      <p>With the <b>phone sideways</b>, the rosary is on the left and the buttons on the right.</p>
       <p><b>Tip:</b> to open it like an app, add it to your phone’s home screen. On iPhone: <b>Share</b> button → <b>Add to Home Screen</b>.</p>
     </section>
 
     <section>
-      <h3>9. Write to the author</h3>
+      <h3>12. Write to the author</h3>
       <p>At the bottom of the screen, under <b>“Send a message”</b>, you can send suggestions, criticism or praise.</p>
     </section>
 </template>
@@ -1940,6 +2038,7 @@ main {
     "Pausar o Auxílio": "Pause the Aid", "Auxílio (indisponível no momento)": "Aid (not available right now)",
     "Ostensório com o Santíssimo Sacramento": "Monstrance with the Blessed Sacrament", "Toque para continuar": "Tap to continue",
     "Como usar o Santo Terço": "How to use Santo Terço", "Fechar o tutorial": "Close the tutorial", "Entendi": "Got it",
+    "Ir direto para": "Go straight to", "Índice da ajuda": "Help contents", "Voltar ao índice": "Back to contents",
     "Rosa dourada": "Golden rose",
     // partes do terço que não são nomes de oração
     "Visita ao Santíssimo Sacramento": "Visit to the Blessed Sacrament",
@@ -1977,7 +2076,59 @@ main {
     TEXTOS.forEach(([n, orig, k]) => { n.nodeValue = en ? orig.replace(k, EN[k]) : orig; });
     ATRIBUTOS.forEach(([e, a, v]) => e.setAttribute(a, en ? EN[v] : v));
     const html = en ? AJUDA_EN : AJUDA_PT;
-    if (ajudaCorpo.innerHTML !== html) ajudaCorpo.innerHTML = html;
+    if (ajudaCorpo.dataset.idioma !== ajustes.idioma) { ajudaCorpo.innerHTML = html; ajudaCorpo.dataset.idioma = ajustes.idioma; }
+    prepararAjuda();
+  }
+
+  // Índice da ajuda: montado a partir dos títulos das seções (vale para o português e o inglês)
+  const SETA_CIMA = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4.5 9.5L10 4l5.5 5.5"/></svg>';
+  const rolarSuave = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  function prepararAjuda() {
+    if (ajudaCorpo.querySelector(".ajuda-indice")) return;
+    const secoes = [...ajudaCorpo.querySelectorAll(":scope > section")];
+    const nav = document.createElement("nav");
+    nav.className = "ajuda-indice";
+    nav.setAttribute("aria-label", T("Índice da ajuda"));
+    const titulo = document.createElement("p");
+    titulo.className = "indice-titulo";
+    titulo.textContent = T("Ir direto para");
+    const grade = document.createElement("div");
+    grade.className = "indice-grade";
+    secoes.forEach((sec, i) => {
+      const h = sec.querySelector("h3");
+      if (!h) return;
+      sec.id = "ajuda-" + (i + 1);
+      h.tabIndex = -1;
+      const m = h.textContent.match(/^\s*(\d+)\.\s*(.*)$/);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "indice-btn";
+      const num = document.createElement("span"); num.className = "indice-num"; num.setAttribute("aria-hidden", "true");
+      num.textContent = m ? m[1] : String(i + 1);
+      const txt = document.createElement("span"); txt.textContent = m ? m[2] : h.textContent;
+      b.append(num, txt);
+      b.addEventListener("click", () => irParaSecao(sec));
+      grade.appendChild(b);
+      const volta = document.createElement("button");
+      volta.type = "button";
+      volta.className = "voltar-indice";
+      volta.innerHTML = SETA_CIMA;
+      volta.append(T("Voltar ao índice"));
+      volta.addEventListener("click", () => {
+        ajudaCorpo.scrollTo({ top: 0, behavior: rolarSuave() });
+        b.focus({ preventScroll: true });
+      });
+      sec.appendChild(volta);
+    });
+    nav.append(titulo, grade);
+    ajudaCorpo.insertBefore(nav, ajudaCorpo.firstChild);
+  }
+  function irParaSecao(sec) {
+    const topo = ajudaCorpo.scrollTop + sec.getBoundingClientRect().top - ajudaCorpo.getBoundingClientRect().top - 4;
+    ajudaCorpo.scrollTo({ top: topo, behavior: rolarSuave() });
+    const h = sec.querySelector("h3");
+    if (h) h.focus({ preventScroll: true });
+    sec.classList.remove("destaque"); void sec.offsetWidth; sec.classList.add("destaque");
   }
 
   /* ---------- Interface ---------- */
@@ -3140,6 +3291,7 @@ main {
   /* ---------- Tutorial "Como usar" ---------- */
   $("ajudaBtn").addEventListener("click", () => {
     fecharFolhas();
+    prepararAjuda();
     $("ajuda").hidden = false;
     document.querySelector(".ajuda-corpo").scrollTop = 0;
     $("ajudaFechar").focus({ preventScroll: true });
