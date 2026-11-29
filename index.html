@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Santo Terço</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#17251f">
@@ -86,6 +86,8 @@ html {
   height: var(--app-h, 100%);
   overflow: hidden;
 }
+/* o app não amplia com pinça nem com toque duplo (o layout desconfigurava); só a pintura em tela cheia tem zoom, feito pelo próprio app */
+html, body { touch-action: pan-x pan-y; }
 /* telas por cima do app (imagem, orações, ajuda...) também ocupam a área visível inteira */
 .viewer, .sheet-wrap, .comunhao, .ajuda, .rosa-fim { height: var(--app-h, auto); }
 body {
@@ -1166,6 +1168,24 @@ main {
   window.addEventListener("orientationchange", function () { setTimeout(ajustar, 250); });
   window.addEventListener("pageshow", ajustar);
   if (window.visualViewport) visualViewport.addEventListener("resize", ajustar);
+})();
+/* Sem zoom da página: o Safari do iPhone ignora o "user-scalable=no", então a pinça é barrada aqui.
+   A exceção é a pintura em tela cheia, que tem o seu próprio zoom (feito pelo app, sem ampliar a página). */
+(function () {
+  function naPinturaCheia(e) {
+    var t = e.target;
+    return t && t.id === "viewerImg" && t.closest && t.closest(".viewer.cheia");
+  }
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (tipo) {
+    document.addEventListener(tipo, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches.length > 1 && !naPinturaCheia(e)) e.preventDefault();
+  }, { passive: false });
+  // pinça no trackpad do computador (chega como rodinha com Ctrl)
+  document.addEventListener("wheel", function (e) {
+    if (e.ctrlKey && !naPinturaCheia(e)) e.preventDefault();
+  }, { passive: false });
 })();
 </script>
 
