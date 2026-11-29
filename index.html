@@ -980,6 +980,33 @@ main {
 .com-txt p { margin: 0; max-width: 32ch; font-family: var(--display); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: #f6e7b8; text-shadow: 0 0 14px rgba(255, 210, 110, .3); text-wrap: pretty; }
 .com-dica { position: relative; margin: 0; font-size: 12px; letter-spacing: .08em; color: rgba(232, 215, 164, .6); animation: fade 1s ease 4s both; }
 
+/* Pop-up "Novidades": aparece sobre a tela inicial a cada abertura enquanto NOVIDADES_LIGADO = true */
+.novidades {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--backdrop);
+  animation: fade .3s ease;
+}
+.novidades[hidden] { display: none; }
+.nov-card {
+  display: flex; flex-direction: column;
+  width: min(100%, 460px); max-height: 100%;
+  background: var(--raised); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px 18px;
+}
+.nov-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); flex: none; }
+.nov-topo h2 { margin: 0; font-family: var(--display); font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--accent); }
+.nov-sub { margin: 10px 0 0; font-size: 14px; color: var(--muted); flex: none; }
+.nov-lista { list-style: none; margin: 0; padding: 6px 2px 0; overflow-y: auto; min-height: 0; flex: 1; scrollbar-width: none; }
+.nov-lista::-webkit-scrollbar { display: none; }
+.nov-lista li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.nov-lista li:last-child { border-bottom: 0; }
+.nov-lista b { display: block; margin-bottom: 3px; font-size: 16px; color: var(--accent); }
+.nov-lista span { display: block; font-size: 15px; line-height: 1.45; }
+
 /* Tutorial "Como usar" em tela cheia: letras grandes, frases curtas */
 .ajuda {
   position: fixed;
@@ -1585,6 +1612,20 @@ body.modo-apoio main { cursor: default; }
     <p id="comTexto"></p>
   </div>
   <p class="com-dica">Toque para continuar</p>
+</div>
+
+<!-- Novidades: pop-up com as funcionalidades novas (lista e liga/desliga no script, em NOVIDADES) -->
+<div class="novidades" id="novidades" hidden role="dialog" aria-modal="true" aria-labelledby="novTitulo">
+  <div class="nov-card">
+    <div class="nov-topo">
+      <h2 id="novTitulo">Novidades</h2>
+      <button class="iconbtn" type="button" id="novFechar" aria-label="Fechar as novidades">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </div>
+    <p class="nov-sub" id="novSub"></p>
+    <ul class="nov-lista" id="novLista"></ul>
+  </div>
 </div>
 
 <!-- Como usar: tutorial simples, em tela cheia -->
@@ -2231,7 +2272,9 @@ body.modo-apoio main { cursor: default; }
     // modo Físico
     "Modo": "Mode", "Físico": "Physical", "Terço físico": "Physical rosary", "Início": "Start", "Fim": "End",
     "Toque de novo na pedrinha para marcar como concluído": "Tap the stone again to mark it as done",
-    "Concluído · toque de novo para desmarcar": "Done · tap again to unmark"
+    "Concluído · toque de novo para desmarcar": "Done · tap again to unmark",
+    // novidades
+    "Novidades": "What's new", "Fechar as novidades": "Close what's new"
   };
   const DIAS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const emIngles = () => ajustes.idioma === "en";
@@ -3518,6 +3561,55 @@ body.modo-apoio main { cursor: default; }
     });
   });
 
+  /* ---------- Novidades (pop-up a cada abertura do app) ----------
+     NOVIDADES_LIGADO: true mostra o pop-up sempre que o app abre; false esconde.
+     NOVIDADES_DESDE: data de início da lista. NOVIDADES: só funcionalidades que mudam a experiência,
+     cada uma com título e frase curta em português (pt) e inglês (en). */
+  const NOVIDADES_LIGADO = true;
+  const NOVIDADES_DESDE = { pt: "Desde 21 de novembro", en: "Since November 21" };
+  const NOVIDADES = [
+    { pt: ["Modo Físico", "Para rezar com o terço nas mãos. Escolha Virtual ou Físico no alto da tela. No Físico: Início, as 5 pedrinhas dos Mistérios e Fim, com botões para abrir cada oração e a Meditação. Toque de novo na pedrinha para marcá-la como concluída."],
+      en: ["Physical mode", "For praying with a rosary in your hands. Choose Virtual or Physical at the top of the screen. In Physical mode: Start, the 5 stones of the Mysteries and End, with buttons that open each prayer and the Meditation. Tap a stone again to mark it as done."] },
+    { pt: ["Galeria de pinturas", "Cada Mistério tem 10 pinturas. Deslize o dedo ou toque nas bordas da tela para trocar. Cada vez começa por uma pintura diferente."],
+      en: ["Painting gallery", "Each Mystery has 10 paintings. Swipe or tap the edges of the screen to change. Each time it starts with a different painting."] },
+    { pt: ["Pintura em tela cheia, com zoom", "Toque no meio da pintura para vê-la em tela cheia. Aproxime com dois dedos e arraste para ver os detalhes. O resto do app não amplia mais por engano."],
+      en: ["Full-screen painting with zoom", "Tap the middle of the painting to see it full screen. Pinch to zoom and drag to see the details. The rest of the app no longer zooms by accident."] },
+    { pt: ["Som de cristal", "No Físico, ao concluir uma pedrinha. No Virtual, ao passar do Glória para a Oração de Fátima."],
+      en: ["Crystal sound", "In Physical mode, when you finish a stone. In Virtual mode, when you move from the Glory Be to the Fatima Prayer."] },
+    { pt: ["App em inglês", "Em Ajustes, escolha Português ou English para a interface. As orações e os nomes dos Mistérios continuam no botão LA / PT."],
+      en: ["App in English", "In Settings, choose Português or English for the interface. The prayers and the names of the Mysteries still follow the LA / PT button."] },
+    { pt: ["Tela inteira no iPhone", "Aberto pela Tela de Início, o app ocupa toda a altura da tela."],
+      en: ["Whole screen on iPhone", "Opened from the Home Screen, the app fills the whole height of the screen."] },
+    { pt: ["Botão Imagem embaixo", "No Virtual, o botão Imagem fica no canto de baixo, à direita."],
+      en: ["Image button at the bottom", "In Virtual mode, the Image button is in the bottom right corner."] },
+    { pt: ["Ajuda com índice", "O botão ? explica os dois modos e tem botões que levam direto a cada assunto."],
+      en: ["Help with contents", "The ? button explains both modes and has buttons that take you straight to each topic."] }
+  ];
+  function montarNovidades() {
+    const l = emIngles() ? "en" : "pt";
+    $("novSub").textContent = NOVIDADES_DESDE[l];
+    $("novLista").replaceChildren(...NOVIDADES.map(n => {
+      const li = document.createElement("li"), b = document.createElement("b"), sp = document.createElement("span");
+      b.textContent = n[l][0]; sp.textContent = n[l][1];
+      li.append(b, sp);
+      return li;
+    }));
+  }
+  const fecharNovidades = () => { $("novidades").hidden = true; };
+  $("novFechar").addEventListener("click", fecharNovidades);
+  $("novidades").addEventListener("click", e => { if (e.target.id === "novidades") fecharNovidades(); }); // tocar fora do cartão também fecha
+  window.addEventListener("keydown", e => { // enquanto aberto, as teclas não passam a conta
+    if ($("novidades").hidden) return;
+    if (e.key === "Escape") fecharNovidades();
+    if (e.key !== "Tab") { e.stopImmediatePropagation(); if (e.key !== "Enter" && e.key !== " ") e.preventDefault(); }
+  }, true);
+  function mostrarNovidades() {
+    if (!NOVIDADES_LIGADO || !NOVIDADES.length) return;
+    montarNovidades();
+    $("novidades").hidden = false;
+    $("novFechar").focus({ preventScroll: true });
+  }
+
   /* ---------- Tutorial "Como usar" ---------- */
   $("ajudaBtn").addEventListener("click", () => {
     fecharFolhas();
@@ -3901,6 +3993,7 @@ body.modo-apoio main { cursor: default; }
   renderCabecalho();
   render();
   aplicarModo(); // modo Virtual ou Físico (escolhido nos Ajustes)
+  mostrarNovidades(); // pop-up de Novidades sobre a tela inicial (se ligado)
 })();
 </script>
 
