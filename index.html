@@ -3603,8 +3603,16 @@ body.modo-apoio main { cursor: default; }
     if (e.key === "Escape") fecharNovidades();
     if (e.key !== "Tab") { e.stopImmediatePropagation(); if (e.key !== "Enter" && e.key !== " ") e.preventDefault(); }
   }, true);
+  // Aparece só na primeira abertura: não aparece se já apareceu nesta aba (F5 não traz de volta)
+  // nem se já há um terço começado e salvo (Virtual ou Físico).
+  const KEY_NOVIDADES = "santo-terco-novidades-vistas";
+  const tercoComecado = () => state.idx > 0 ||
+    Object.values(apoio.feitos || {}).some(f => Array.isArray(f) && f.some(Boolean));
   function mostrarNovidades() {
     if (!NOVIDADES_LIGADO || !NOVIDADES.length) return;
+    try { if (sessionStorage.getItem(KEY_NOVIDADES)) return; } catch (e) {}
+    if (tercoComecado()) return;
+    try { sessionStorage.setItem(KEY_NOVIDADES, "1"); } catch (e) {}
     montarNovidades();
     $("novidades").hidden = false;
     $("novFechar").focus({ preventScroll: true });
