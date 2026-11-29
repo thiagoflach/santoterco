@@ -2160,9 +2160,17 @@ main {
     tercoEl.classList.add("sway");
   }
 
+  let saindoDaComunhao = false;
   function avancar() {
     if (state.idx >= passos.length) return;
-    const anterior = passos[state.idx]; // o ostensório aparece ao sair da Comunhão Espiritual, depois de rezá-la
+    // ao sair da Comunhão Espiritual, primeiro aparece o ostensório; o Sinal da Cruz só vem
+    // quando a pessoa toca para sair dessa tela (fecharComunhao chama avancar de novo)
+    if (!saindoDaComunhao && passos[state.idx].oracao === "comunhaoEspiritual") {
+      vibrar(10);
+      mostrarComunhao();
+      return;
+    }
+    saindoDaComunhao = false;
     state.idx++;
     const s = passos[state.idx];
     const fimDaDezena = !!(s && s.misterio && s.titulo === "Glória ao Pai");
@@ -2170,7 +2178,6 @@ main {
     if (fimDaDezena) somDeSino(); else if (s) somDePedra(!!s.novo);
     balancar();
     if (state.idx >= passos.length) celebrarFim();
-    else if (anterior && anterior.oracao === "comunhaoEspiritual") mostrarComunhao();
     hint.classList.add("gone");
     manterTelaAcesa();
     render();
@@ -2273,8 +2280,11 @@ main {
     if (pararCoro) { pararCoro(); pararCoro = null; }
     el.classList.add("saindo");
     setTimeout(() => { el.hidden = true; el.classList.remove("saindo"); }, 900);
+    // só agora o terço passa para a conta seguinte (Sinal da Cruz)
+    saindoDaComunhao = true;
+    avancar();
   }
-  $("comunhao").addEventListener("click", fecharComunhao); // um toque fecha e volta ao terço (sem passar a conta)
+  $("comunhao").addEventListener("click", fecharComunhao); // um toque fecha e passa para o Sinal da Cruz
 
   /* ---------- Fim do terço: rosa dourada e recomeço ---------- */
 
