@@ -19,6 +19,11 @@
 /* Layout: uma tela só. Cabeçalho com o Mistério do dia, o terço desenhado no centro (toque = próxima conta), ações embaixo.
    Visual de capela: contas de pérola que viram ouro ao serem rezadas. Dois temas, escolhidos no app (escuro é o padrão). */
 :root {
+  /* margens seguras da tela (entalhe, barra de início); com o app girado (celular deitado) elas trocam de lado, ver html[data-girar] */
+  --sa-t: env(safe-area-inset-top, 0px);
+  --sa-b: env(safe-area-inset-bottom, 0px);
+  --sa-l: env(safe-area-inset-left, 0px);
+  --sa-r: env(safe-area-inset-right, 0px);
   /* Escuro: paleta verde-floresta e areia. Contas = diamantes claros. */
   --bg: #17251f;
   --surface: #1e2f27;
@@ -46,8 +51,8 @@
   --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-top: var(--sa-t);
+  padding-bottom: var(--sa-b);
   background: var(--bg);
 }
 :root[data-tema="claro"] {
@@ -99,8 +104,8 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(16px, var(--sa-l));
+  padding-right: max(16px, var(--sa-r));
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
   user-select: none;
@@ -444,10 +449,10 @@ main {
   z-index: 30;
   display: flex;
   flex-direction: column;
-  padding-top: calc(16px + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: calc(16px + var(--sa-t));
+  padding-bottom: calc(20px + var(--sa-b));
+  padding-left: max(16px, var(--sa-l));
+  padding-right: max(16px, var(--sa-r));
   color: #f1ebdd;
   cursor: default;
 }
@@ -493,7 +498,7 @@ main {
 /* modo Virtual, tela cheia: Voltar e Próxima conta flutuam na parte de baixo da tela, sempre no mesmo lugar (o zoom é só na pintura) */
 .viewer.cheia > .v-conta {
   position: absolute; z-index: 2; left: 50%; transform: translateX(-50%);
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(14px + var(--sa-b));
   width: min(340px, calc(100% - 24px));
   margin: 0 !important; padding: 8px 10px !important; gap: 10px !important; row-gap: 4px !important;
   border-radius: 22px !important;
@@ -583,8 +588,8 @@ main {
 
 .v-close {
   position: absolute;
-  top: calc(12px + env(safe-area-inset-top, 0px));
-  right: max(12px, env(safe-area-inset-right, 0px));
+  top: calc(12px + var(--sa-t));
+  right: max(12px, var(--sa-r));
   z-index: 1;
   background: rgba(36, 56, 47, .85);
   border-color: rgba(255, 255, 255, .15);
@@ -690,9 +695,9 @@ main {
   border-top: 1px solid var(--line);
   border-radius: 22px 22px 0 0;
   padding-top: 10px;
-  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-bottom: calc(16px + var(--sa-b));
+  padding-left: max(20px, var(--sa-l));
+  padding-right: max(20px, var(--sa-r));
   animation: up .32s cubic-bezier(.2, .9, .3, 1);
 }
 @keyframes up { from { transform: translateY(100%); } }
@@ -702,7 +707,7 @@ main {
   height: 100%;
   border-radius: 0;
   border-top: 0;
-  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-top: calc(10px + var(--sa-t));
 }
 .sheet { transition: max-height .3s ease, border-radius .3s ease; }
 /* alças para arrastar o painel (puxar para cima = tela cheia, empurrar para baixo = fechar) */
@@ -882,7 +887,7 @@ main {
 .aviso {
   position: fixed;
   left: 50%;
-  bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(118px + var(--sa-b));
   transform: translateX(-50%);
   z-index: 35;
   max-width: calc(100% - 32px);
@@ -911,7 +916,7 @@ main {
   align-items: center;
   justify-content: center;
   gap: 18px;
-  padding: calc(20px + env(safe-area-inset-top, 0px)) 24px calc(20px + env(safe-area-inset-bottom, 0px));
+  padding: calc(20px + var(--sa-t)) 24px calc(20px + var(--sa-b));
   background: radial-gradient(ellipse 80% 55% at 50% -8%, rgba(255, 236, 186, .38), rgba(7, 11, 9, 0) 70%), #070b09;
   animation: fade 1.2s ease;
   cursor: pointer;
@@ -924,7 +929,7 @@ main {
   left: 50%;
   top: -12%;
   width: 180vmax;
-  height: 130vh;
+  height: calc(var(--vh, 1vh) * 130);
   transform: translateX(-50%);
   transform-origin: 50% 0;
   background: repeating-conic-gradient(from 160deg at 50% 0%, rgba(255, 232, 170, .13) 0deg 2.5deg, rgba(255, 232, 170, 0) 2.5deg 8deg);
@@ -939,8 +944,8 @@ main {
   position: absolute;
   left: 50%;
   top: 0;
-  width: min(90vw, 460px);
-  height: 62vh;
+  width: min(calc(var(--vw, 1vw) * 90), 460px);
+  height: calc(var(--vh, 1vh) * 62);
   transform: translateX(-50%);
   background: linear-gradient(to bottom, rgba(255, 244, 210, .5), rgba(255, 226, 150, .12) 70%, rgba(255, 226, 150, 0));
   clip-path: polygon(42% 0, 58% 0, 88% 100%, 12% 100%);
@@ -963,12 +968,12 @@ main {
   0% { transform: translateY(0); opacity: 0; }
   15% { opacity: 1; }
   80% { opacity: .9; }
-  100% { transform: translateY(70vh); opacity: 0; }
+  100% { transform: translateY(calc(var(--vh, 1vh) * 70)); opacity: 0; }
 }
 .ost-img {
   position: relative;
-  width: min(42vw, 200px);
-  max-height: 42vh;
+  width: min(calc(var(--vw, 1vw) * 42), 200px);
+  max-height: calc(var(--vh, 1vh) * 42);
   object-fit: contain;
   animation: ostEntra 2s cubic-bezier(.2, .8, .3, 1) both, ostBrilho 3.2s ease-in-out 1.6s infinite;
 }
@@ -998,7 +1003,7 @@ main {
 .novidades {
   position: fixed; inset: 0; z-index: 60;
   display: flex; align-items: center; justify-content: center;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: calc(16px + var(--sa-t)) 16px calc(16px + var(--sa-b));
   background: color-mix(in srgb, var(--bg) 25%, transparent);
   animation: fade .3s ease;
 }
@@ -1030,10 +1035,10 @@ main {
   flex-direction: column;
   background: var(--bg);
   color: var(--fg);
-  padding-top: calc(12px + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  padding-left: max(18px, env(safe-area-inset-left, 0px));
-  padding-right: max(18px, env(safe-area-inset-right, 0px));
+  padding-top: calc(12px + var(--sa-t));
+  padding-bottom: calc(12px + var(--sa-b));
+  padding-left: max(18px, var(--sa-l));
+  padding-right: max(18px, var(--sa-r));
   animation: fade .3s ease;
   -webkit-user-select: text;
   user-select: text;
@@ -1113,7 +1118,7 @@ main {
   position: absolute;
   left: 50%;
   top: 44%;
-  width: min(120vw, 620px);
+  width: min(calc(var(--vw, 1vw) * 120), 620px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
@@ -1124,8 +1129,8 @@ main {
 @keyframes luzPulsa { 0%, 100% { opacity: .55; transform: translate(-50%, -50%) scale(.92); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } }
 .rosa-img {
   position: relative;
-  width: min(44vw, 200px);
-  max-height: 36vh;
+  width: min(calc(var(--vw, 1vw) * 44), 200px);
+  max-height: calc(var(--vh, 1vh) * 36);
   object-fit: contain;
   animation: rosaEntra 1.8s cubic-bezier(.2, .8, .3, 1) both, rosaBrilho 2.6s ease-in-out 1.4s infinite;
 }
@@ -1226,52 +1231,22 @@ body.modo-apoio main { cursor: default; }
 .a-oracoes .a-or { min-height: 0; height: 38px; padding: 0 14px; justify-content: center; font-size: 13px; border-radius: 999px; white-space: nowrap; }
 #sAux { align-self: center; flex: none; }
 
-/* ===== Celular deitado: duas colunas — o terço à esquerda, o resto à direita ===== */
-@media (orientation: landscape) and (max-height: 560px) {
-  body {
-    display: grid;
-    grid-template-columns: min(46vw, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * .66)) minmax(0, 1fr);
-    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto auto;
-    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto auto;
-    align-content: start;
-    height: 100%;
-    column-gap: 24px;
-  }
-  main { display: contents; }               /* o terço e os botões entram direto nas colunas */
-  .stage-area { grid-column: 1; grid-row: 1 / -1; padding-block: 8px; min-height: 0; }
-  .top { grid-column: 2; grid-row: 1; padding-block: 10px 6px; }
-  .toolbar { grid-column: 2; grid-row: 2; min-height: 0; padding-top: 4px; }
-  .canto-esq, .canto-dir { position: static; grid-column: 2; grid-row: 3; margin-top: 10px; align-self: start; }
-  .canto-esq { justify-self: start; }
-  .canto-dir { justify-self: end; }
-  .hint { grid-column: 2; grid-row: 4; position: static; align-self: end; padding-bottom: 6px; }
-  .ripple { display: none; }
-  .dock { grid-column: 2; grid-row: 5; }
-  .progress { grid-column: 2; grid-row: 6; }
-  .bottom { grid-column: 2; grid-row: 7; padding-block: 10px 6px; }
-  .bottom .btn { height: 46px; }
-  .credit-home { grid-column: 2; grid-row: 8; margin: 0; padding-bottom: 8px; }
-  .dock-player { height: 80px; }
-
-  /* telas cheias: imagem ao lado do texto */
-  .viewer-fig { flex-direction: row; align-items: center; gap: 24px; }
-  .viewer-fig img { flex: 1 1 auto; min-width: 0; height: 100%; width: auto; max-width: 58%; }
-  .viewer-fig figcaption { flex: 1 1 0; min-width: 0; padding-right: 8px; }
-  .v-conta { flex-wrap: wrap; justify-content: center; max-width: 100%; border-radius: 22px; padding: 6px 6px 6px 14px; row-gap: 6px; }
-  .comunhao, .rosa-fim { flex-direction: row; gap: 28px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-  .ost-img { max-height: 82vh; width: auto; height: 82vh; }
-  .rosa-img { max-height: 70vh; width: auto; height: 70vh; }
-  .com-txt, .rosa-txt { max-width: 46vw; }
-  .com-txt p, .rosa-cit p { font-size: 1.12rem; }
-  .com-dica { position: absolute; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; }
-  .sheet { max-height: 92%; }
-  /* modo Físico deitado: pedrinhas e pinturas à esquerda, cabeçalho e botões à direita */
-  body.modo-apoio { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  body.modo-apoio .apoio { display: contents; }
-  body.modo-apoio .a-topo { grid-column: 1; grid-row: 1; padding-top: 10px; }
-  body.modo-apoio .a-centro { grid-column: 1; grid-row: 2 / -1; min-height: 0; padding-block: 8px 10px; }
-  body.modo-apoio .a-baixo { grid-column: 2; grid-row: 7; align-self: end; padding-bottom: 8px; }
+/* ===== Celular deitado: o app NÃO muda de estrutura. Ele gira junto com o celular e continua em pé em relação à tela,
+   como se a rotação estivesse travada (o script logo abaixo do estilo decide quando, e para que lado, girar) ===== */
+html[data-girar] { height: 100%; }
+html[data-girar] body {
+  position: fixed; top: 0; left: 0;
+  width: var(--app-w); height: var(--app-h);
+  transform-origin: 0 0;
 }
+html[data-girar="90"] body { transform: rotate(90deg) translateY(-100%); }
+html[data-girar="-90"] body { transform: rotate(-90deg) translateX(-100%); }
+/* margens seguras: o lado do entalhe vira o alto ou o pé do app */
+html[data-girar="90"] { --sa-t: env(safe-area-inset-right, 0px); --sa-b: env(safe-area-inset-left, 0px); --sa-l: env(safe-area-inset-top, 0px); --sa-r: env(safe-area-inset-bottom, 0px); }
+html[data-girar="-90"] { --sa-t: env(safe-area-inset-left, 0px); --sa-b: env(safe-area-inset-right, 0px); --sa-l: env(safe-area-inset-bottom, 0px); --sa-r: env(safe-area-inset-top, 0px); }
+html[data-girar] body { padding-top: var(--sa-t); padding-bottom: var(--sa-b); }
+/* girado, o deslizar das pinturas fica todo por conta do app (o navegador poderia entender o gesto no sentido da tela) */
+html[data-girar] .viewer-fig img, html[data-girar] .a-galeria img { touch-action: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .rosa-fim, .rosa-luz, .rosa-img, .rosa-txt, .brilho { animation: none; }
@@ -1291,13 +1266,25 @@ body.modo-apoio main { cursor: default; }
   function tela() {
     return navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
   }
+  // celular deitado: em vez de trocar a estrutura, o app gira para continuar em pé em relação ao celular
+  // (só em celulares; tablets e computadores ficam como estão)
+  function giro() {
+    var deitado = window.innerWidth > window.innerHeight;
+    var celular = matchMedia("(pointer: coarse)").matches && Math.min(window.innerWidth, window.innerHeight) <= 560;
+    if (!deitado || !celular) return "";
+    var a = typeof window.orientation === "number" ? window.orientation : (screen.orientation ? screen.orientation.angle : 90);
+    // topo do celular à esquerda (90): gira o app -90°; topo à direita (-90 / 270): gira +90°
+    return (a === -90 || a === 270) ? "90" : "-90";
+  }
   function ajustar() {
-    var h = window.innerHeight;
+    var h = window.innerHeight, w = window.innerWidth, g = giro();
+    if (g) { var t = h; h = w; w = t; }   // girado: a altura do app é a largura da tela, e vice-versa
     if (ios && tela()) {
-      var retrato = matchMedia("(orientation: portrait)").matches;
-      var alturaTela = retrato ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      var alturaTela = g || matchMedia("(orientation: portrait)").matches ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
       if (alturaTela > h) h = alturaTela;
     }
+    if (g) { raiz.setAttribute("data-girar", g); raiz.style.setProperty("--app-w", w + "px"); raiz.style.setProperty("--vw", (w / 100) + "px"); raiz.style.setProperty("--vh", (h / 100) + "px"); }
+    else { raiz.removeAttribute("data-girar"); ["--app-w", "--vw", "--vh"].forEach(function (v) { raiz.style.removeProperty(v); }); }
     raiz.style.setProperty("--app-h", h + "px");
   }
   ajustar();
@@ -1766,7 +1753,7 @@ body.modo-apoio main { cursor: default; }
       <h3>13. Pode fechar e voltar</h3>
       <p>O app <b>guarda onde você parou</b>. Se fechar ou recarregar no mesmo dia, ele volta para a mesma conta.</p>
       <p>No <b>dia seguinte</b>, começa de novo com os Mistérios do novo dia. Se você estava rezando há pouco (perto da meia-noite), ele continua de onde parou.</p>
-      <p>Com o <b>celular deitado</b>, o terço fica à esquerda e os botões à direita.</p>
+      <p>Com o <b>celular deitado</b>, o app não muda: ele continua em pé em relação ao celular, com a mesma arrumação, como se a rotação da tela estivesse travada.</p>
       <p><b>Dica:</b> para abrir como um aplicativo, adicione à tela de início do celular. No iPhone: botão <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b>.</p>
     </section>
 
@@ -1898,7 +1885,7 @@ body.modo-apoio main { cursor: default; }
       <h3>13. Close it and come back</h3>
       <p>The app <b>remembers where you stopped</b>. If you close or reload it on the same day, it goes back to the same bead.</p>
       <p>On the <b>next day</b>, it starts again with the Mysteries of the new day. If you were praying a short while ago (around midnight), it carries on where you stopped.</p>
-      <p>With the <b>phone sideways</b>, the rosary is on the left and the buttons on the right.</p>
+      <p>With the <b>phone sideways</b>, the app does not change: it stays upright relative to the phone, with the same layout, as if screen rotation were locked.</p>
       <p><b>Tip:</b> to open it like an app, add it to your phone’s home screen. On iPhone: <b>Share</b> button → <b>Add to Home Screen</b>.</p>
     </section>
 
@@ -2367,7 +2354,7 @@ body.modo-apoio main { cursor: default; }
     ajudaCorpo.insertBefore(nav, ajudaCorpo.firstChild);
   }
   function irParaSecao(sec) {
-    const topo = ajudaCorpo.scrollTop + sec.getBoundingClientRect().top - ajudaCorpo.getBoundingClientRect().top - 4;
+    const topo = ajudaCorpo.scrollTop + caixa(sec).top - caixa(ajudaCorpo).top - 4;
     ajudaCorpo.scrollTo({ top: topo, behavior: rolarSuave() });
     const h = sec.querySelector("h3");
     if (h) h.focus({ preventScroll: true });
@@ -2377,6 +2364,23 @@ body.modo-apoio main { cursor: default; }
   /* ---------- Interface ---------- */
 
   const $ = id => document.getElementById(id);
+  // Celular deitado: o app aparece girado (ver o script do início). O navegador entrega toques e caixas na posição
+  // da tela; estas funções convertem para a posição dentro do app, para arrastar, ampliar e deslizar no sentido certo.
+  const giro = () => document.documentElement.getAttribute("data-girar") || "";
+  function ponto(e) {
+    const g = giro(), X = e.clientX, Y = e.clientY;
+    if (g === "90") return { x: Y, y: document.body.offsetHeight - X };
+    if (g === "-90") return { x: document.body.offsetWidth - Y, y: X };
+    return { x: X, y: Y };
+  }
+  function caixa(el) {
+    const r = el.getBoundingClientRect(), g = giro();
+    if (g === "90") return { left: r.top, top: document.body.offsetHeight - r.right, width: r.height, height: r.width };
+    if (g === "-90") return { left: document.body.offsetWidth - r.bottom, top: r.left, width: r.height, height: r.width };
+    return r;
+  }
+  const larguraApp = () => giro() ? document.body.offsetWidth : (window.innerWidth || document.documentElement.clientWidth);
+  const alturaApp = () => giro() ? document.body.offsetHeight : window.innerHeight;
   const center = $("center"), hint = $("hint"), stage = $("stage");
   let ultimo = -1;
 
@@ -2411,7 +2415,7 @@ body.modo-apoio main { cursor: default; }
     const el = document.querySelector(".setname");
     el.style.fontSize = "";
     let fs = parseFloat(getComputedStyle(el).fontSize);
-    while (el.getBoundingClientRect().height > fs * 1.6 && fs > 15) { fs -= 1; el.style.fontSize = fs + "px"; }
+    while (caixa(el).height > fs * 1.6 && fs > 15) { fs -= 1; el.style.fontSize = fs + "px"; }
   }
   window.addEventListener("resize", () => ajustarNome());
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajustarNome()); // depois que a fonte do título carrega
@@ -2790,11 +2794,11 @@ body.modo-apoio main { cursor: default; }
   const tap = $("tap");
   tap.addEventListener("click", e => {
     if (modoApoio()) return; // no modo Físico não há contas para passar
-    const r = tap.getBoundingClientRect();
+    const r = caixa(tap), pt = ponto(e);
     const dot = document.createElement("span");
     dot.className = "ripple";
-    dot.style.left = (e.clientX - r.left) + "px";
-    dot.style.top = (e.clientY - r.top) + "px";
+    dot.style.left = (pt.x - r.left) + "px";
+    dot.style.top = (pt.y - r.top) + "px";
     tap.appendChild(dot);
     setTimeout(() => dot.remove(), 700);
     avancar();
@@ -3081,7 +3085,7 @@ body.modo-apoio main { cursor: default; }
     const novo = alvo != null ? alvo : (galeriaIdx + dir + n) % n;
     if (semMovimento.matches) { galeriaIdx = novo; vImg.style.transform = ""; atualizarViewer(); return; }
     trocando = true;
-    const w = vImg.getBoundingClientRect().width || 300;
+    const w = caixa(vImg).width || 300;
     vImg.classList.remove("arrasta"); vImg.classList.add("desliza");
     vImg.style.transform = "translateX(" + (-dir * w * .6) + "px)"; vImg.style.opacity = "0";
     setTimeout(() => {
@@ -3125,7 +3129,7 @@ body.modo-apoio main { cursor: default; }
   // amplia mantendo parado o ponto da pintura que está sob (px, py)
   function zoomEm(novoS, px, py, base) {
     const b = base || zoom;
-    const r = vImg.getBoundingClientRect();
+    const r = caixa(vImg);
     const cx = r.left + r.width / 2 - zoom.x, cy = r.top + r.height / 2 - zoom.y; // centro sem o deslocamento
     const ux = (px - cx - b.x) / b.s, uy = (py - cy - b.y) / b.s;
     novoS = Math.max(1, Math.min(ZOOM_MAX, novoS));
@@ -3136,7 +3140,8 @@ body.modo-apoio main { cursor: default; }
     pinca = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, base: { ...zoom } };
   }
   vImg.addEventListener("pointerdown", e => {
-    dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const pt = ponto(e);
+    dedos.set(e.pointerId, pt);
     if (dedos.size === 1) houvePinca = false;
     if (!emTelaCheia() && dedos.size > 1) {
       // dois dedos fora da tela cheia: não amplia nem troca de pintura
@@ -3148,12 +3153,13 @@ body.modo-apoio main { cursor: default; }
       try { vImg.setPointerCapture(e.pointerId); } catch (_) {}
       if (dedos.size === 2) { houvePinca = true; toque = null; vImg.classList.remove("arrasta"); vImg.style.opacity = ""; iniciarPinca(); return; }
       if (dedos.size > 2) return;
-      if (zoom.s > 1) { toque = { x: e.clientX, y: e.clientY, id: e.pointerId, t: Date.now(), mover: true, moveu: false, x0: zoom.x, y0: zoom.y }; return; }
+      if (zoom.s > 1) { toque = { x: pt.x, y: pt.y, id: e.pointerId, t: Date.now(), mover: true, moveu: false, x0: zoom.x, y0: zoom.y }; return; }
     }
-    toque = { x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, horiz: null, t: Date.now() };
+    toque = { x: pt.x, y: pt.y, id: e.pointerId, dx: 0, horiz: null, t: Date.now() };
   });
   vImg.addEventListener("pointermove", e => {
-    if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const pt = ponto(e);
+    if (dedos.has(e.pointerId)) dedos.set(e.pointerId, pt);
     if (pinca && dedos.size >= 2) {
       const [a, b] = [...dedos.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
@@ -3163,7 +3169,7 @@ body.modo-apoio main { cursor: default; }
       return;
     }
     if (!toque || e.pointerId !== toque.id) return;
-    const dx = e.clientX - toque.x, dy = e.clientY - toque.y;
+    const dx = pt.x - toque.x, dy = pt.y - toque.y;
     if (toque.mover) {
       // pintura ampliada: um dedo arrasta para ver outras partes
       if (Math.abs(dx) > 6 || Math.abs(dy) > 6) toque.moveu = true;
@@ -3199,7 +3205,7 @@ body.modo-apoio main { cursor: default; }
       // no meio abre a pintura em tela cheia. Em tela cheia, um toque em qualquer lugar sai dela.
       if (t.horiz === null && !houvePinca && Date.now() - t.t < 500) {
         if (emTelaCheia()) { sairTelaCheia(); return; }
-        const fx = e.clientX / (window.innerWidth || document.documentElement.clientWidth);
+        const fx = ponto(e).x / larguraApp();
         if (fx < .25) trocarImagem(-1);
         else if (fx > .75) trocarImagem(1);
         else entrarTelaCheia();
@@ -3216,7 +3222,8 @@ body.modo-apoio main { cursor: default; }
   vImg.addEventListener("wheel", e => {
     if (!emTelaCheia()) return;
     e.preventDefault();
-    zoomEm(zoom.s * Math.exp(-e.deltaY * .0015), e.clientX, e.clientY);
+    const pt = ponto(e);
+    zoomEm(zoom.s * Math.exp(-e.deltaY * .0015), pt.x, pt.y);
     aplicarZoom();
   }, { passive: false });
   vImg.addEventListener("dragstart", e => e.preventDefault());
@@ -3524,12 +3531,12 @@ body.modo-apoio main { cursor: default; }
     let y0 = 0, st0 = 0;
     pol.addEventListener("pointerdown", e => {
       e.preventDefault(); e.stopPropagation();
-      y0 = e.clientY; st0 = el.scrollTop; pol.setPointerCapture(e.pointerId);
+      y0 = ponto(e).y; st0 = el.scrollTop; pol.setPointerCapture(e.pointerId);
     });
     pol.addEventListener("pointermove", e => {
       if (!pol.hasPointerCapture(e.pointerId)) return;
       const ch = el.clientHeight, sh = el.scrollHeight, t = ch - 8, h = pol.offsetHeight;
-      el.scrollTop = st0 + (e.clientY - y0) * (sh - ch) / Math.max(1, t - h);
+      el.scrollTop = st0 + (ponto(e).y - y0) * (sh - ch) / Math.max(1, t - h);
     });
     pol.addEventListener("click", e => e.stopPropagation());
     agendar();
@@ -3543,7 +3550,7 @@ body.modo-apoio main { cursor: default; }
     let y0 = null, dy = 0, moveu = false, h0 = 0;
     const inicio = e => {
       if (e.button > 0) return;
-      y0 = e.clientY; dy = 0; moveu = false; h0 = sheet.getBoundingClientRect().height;
+      y0 = ponto(e).y; dy = 0; moveu = false; h0 = caixa(sheet).height;
       // acompanha o dedo pela tela inteira enquanto arrasta (ele sai de cima da alça)
       window.addEventListener("pointermove", mover);
       window.addEventListener("pointerup", fim);
@@ -3551,13 +3558,13 @@ body.modo-apoio main { cursor: default; }
     };
     const mover = e => {
       if (y0 === null) return;
-      dy = e.clientY - y0;
+      dy = ponto(e).y - y0;
       if (!moveu && Math.abs(dy) < 8) return;
       moveu = true;
       sheet.style.transition = "none";
       if (dy > 0) { sheet.style.transform = "translateY(" + dy + "px)"; sheet.style.maxHeight = ""; sheet.style.height = ""; }
       else if (!sheet.classList.contains("cheia")) {
-        const alvo = Math.min(window.innerHeight, h0 - dy);
+        const alvo = Math.min(alturaApp(), h0 - dy);
         sheet.style.transform = ""; sheet.style.maxHeight = alvo + "px"; sheet.style.height = alvo + "px";
       }
     };
@@ -3915,15 +3922,15 @@ body.modo-apoio main { cursor: default; }
   }
   // deslizar troca de pintura; tocar perto das bordas da tela também; tocar no meio abre em tela cheia
   let toqueApoio = null;
-  aImg.addEventListener("pointerdown", e => { toqueApoio = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId }; });
+  aImg.addEventListener("pointerdown", e => { const pt = ponto(e); toqueApoio = { x: pt.x, y: pt.y, t: Date.now(), id: e.pointerId }; });
   aImg.addEventListener("pointercancel", () => { toqueApoio = null; });
   aImg.addEventListener("pointerup", e => {
     const t = toqueApoio; toqueApoio = null;
     if (!t || t.id !== e.pointerId) return;
-    const dx = e.clientX - t.x, dy = e.clientY - t.y;
+    const pt = ponto(e), dx = pt.x - t.x, dy = pt.y - t.y;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { trocarImagemApoio(dx < 0 ? 1 : -1); return; }
     if (Math.abs(dx) > 10 || Math.abs(dy) > 10 || Date.now() - t.t > 600) return;
-    const fx = e.clientX / (window.innerWidth || document.documentElement.clientWidth);
+    const fx = pt.x / larguraApp();
     if (fx < .25) trocarImagemApoio(-1);
     else if (fx > .75) trocarImagemApoio(1);
     else abrirTelaCheiaApoio();
