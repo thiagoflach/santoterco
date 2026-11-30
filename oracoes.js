@@ -698,7 +698,7 @@ window.IMAGENS = {
       {"arquivo": "imagens/gozosos-3-09.jpg", "titulo": "Natività", "autor": "Federico Barocci (1597)"}
     ],
     [
-      {"arquivo": "imagens/gozosos-4.jpg", "titulo": "", "autor": "Andey Shishkin (2012)"},
+      {"arquivo": "imagens/gozosos-4-rembrandt.jpg", "titulo": "Simeon met het Christuskind in de Tempel", "autor": "Rembrandt (1669)"},
       {"arquivo": "imagens/gozosos-4-01.jpg", "titulo": "Presentatie in de tempel (Columba-altaar)", "autor": "Rogier van der Weyden (1455)"},
       {"arquivo": "imagens/gozosos-4-02.jpg", "titulo": "Presentazione al Tempio", "autor": "Ambrogio Lorenzetti (1342)"},
       {"arquivo": "imagens/gozosos-4-03.jpg", "titulo": "Simeon and Anna in de Tempel", "autor": "Rembrandt (1627)"},
