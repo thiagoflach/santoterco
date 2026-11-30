@@ -490,6 +490,20 @@ main {
 .viewer.cheia .viewer-fig { gap: 0; animation: none; }
 .viewer.cheia .viewer-fig img { width: 100%; height: 100%; max-width: 100%; filter: none; cursor: zoom-out; animation: fade .25s ease; touch-action: none; transform-origin: 50% 50%; }
 .viewer.cheia .viewer-fig img.ampliada { cursor: grab; }
+/* modo Virtual, tela cheia: Voltar e Próxima conta flutuam na parte de baixo da tela, sempre no mesmo lugar (o zoom é só na pintura) */
+.viewer.cheia > .v-conta {
+  position: absolute; z-index: 2; left: 50%; transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: min(340px, calc(100% - 24px));
+  margin: 0 !important; padding: 8px 10px !important; gap: 10px !important; row-gap: 4px !important;
+  border-radius: 22px !important;
+  background: rgba(6, 10, 8, .62) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+  animation: fade .25s ease;
+}
+.viewer.cheia > .v-conta::before { display: none; }
+.viewer.cheia > .v-conta .v-prox { background: rgba(214, 201, 154, .2) !important; }
 .v-dots { display: flex; justify-content: center; align-items: center; gap: 7px; height: 12px; margin-bottom: 4px; }
 .v-dots:empty { display: none; }
 .v-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(214, 201, 154, .32); cursor: pointer; transition: background .2s, transform .2s; position: relative; }
@@ -1709,7 +1723,7 @@ body.modo-apoio main { cursor: default; }
       <ul class="lista">
         <li><b>Ver outras pinturas:</b> deslize o dedo para o lado sobre a pintura, ou toque perto da <b>borda esquerda ou direita</b> da tela. Os <b>pontinhos</b> mostram quantas há; tocar num deles vai direto àquela pintura.</li>
         <li><b>Rezar olhando a pintura:</b> embaixo dela há <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Voltar</span> e <span class="chip">Próxima conta<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></span>, para passar as contas sem fechar a imagem.</li>
-        <li><b>Tela cheia:</b> toque no <b>meio da pintura</b>. Para ampliar, <b>afaste dois dedos</b>; para reduzir, aproxime. Com a pintura ampliada, arraste com um dedo para ver os detalhes. Um toque rápido sai da tela cheia.</li>
+        <li><b>Tela cheia:</b> toque no <b>meio da pintura</b>. Para ampliar, <b>afaste dois dedos</b>; para reduzir, aproxime. Com a pintura ampliada, arraste com um dedo para ver os detalhes. Um toque rápido sai da tela cheia. Na parte de baixo ficam os botões <b>Voltar</b> e <b>Próxima conta</b>, sempre no mesmo lugar, mesmo com a pintura ampliada.</li>
         <li>O <b>X</b>, no canto de cima, fecha a imagem.</li>
       </ul>
       <p>No resto do app a tela não amplia com os dedos, para nada sair do lugar. Só a pintura em tela cheia pode ser ampliada.</p>
@@ -1735,7 +1749,7 @@ body.modo-apoio main { cursor: default; }
     <section>
       <h3>11. Momentos especiais</h3>
       <p>Ao passar da <b>Comunhão Espiritual</b>, aparece a tela do <b>Santíssimo</b>: o ostensório com luz e a oração. Fique o tempo que quiser. Quando tocar na tela, ela se fecha e o terço segue para o <b>Sinal da Santa Cruz</b>.</p>
-      <p>No <b>fim do terço</b> aparece uma rosa dourada (Rosa de Rialp) com uma frase de São Josemaria sobre o amor a Nossa Senhora. Ela some sozinha, ou com um toque. Depois o terço recomeça no mesmo Mistério, até que você troque.</p>
+      <p>No <b>fim do terço</b> aparece uma rosa dourada (Rosa de Rialp) com uma frase de São Josemaria sobre o amor a Nossa Senhora. Ela fica na tela até você tocar nela. Depois o terço recomeça no mesmo Mistério, até que você troque.</p>
     </section>
 
     <section>
@@ -1841,7 +1855,7 @@ body.modo-apoio main { cursor: default; }
       <ul class="lista">
         <li><b>See other paintings:</b> swipe sideways across the painting, or tap near the <b>left or right edge</b> of the screen. The <b>dots</b> show how many there are; tap one to go straight to that painting.</li>
         <li><b>Pray while looking at the painting:</b> below it there are <span class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Back</span> and <span class="chip">Next bead<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></span>, so you can move through the beads without closing the image.</li>
-        <li><b>Full screen:</b> tap the <b>middle of the painting</b>. To zoom in, <b>spread two fingers</b>; pinch them together to zoom out. When zoomed in, drag with one finger to see the details. A quick tap leaves full screen.</li>
+        <li><b>Full screen:</b> tap the <b>middle of the painting</b>. To zoom in, <b>spread two fingers</b>; pinch them together to zoom out. When zoomed in, drag with one finger to see the details. A quick tap leaves full screen. At the bottom are the <b>Back</b> and <b>Next bead</b> buttons, always in the same place, even when the painting is zoomed in.</li>
         <li>The <b>X</b>, in the top corner, closes the image.</li>
       </ul>
       <p>The rest of the app does not zoom with your fingers, so nothing moves out of place. Only the painting in full screen can be zoomed.</p>
@@ -1867,7 +1881,7 @@ body.modo-apoio main { cursor: default; }
     <section>
       <h3>11. Special moments</h3>
       <p>After the <b>Spiritual Communion</b>, the <b>Blessed Sacrament</b> screen appears: the monstrance with light and the prayer. Stay as long as you like. When you tap the screen, it closes and the rosary moves on to the <b>Sign of the Cross</b>.</p>
-      <p>At the <b>end of the rosary</b> a golden rose (the Rose of Rialp) appears with a phrase from Saint Josemaría about love for Our Lady. It fades away by itself, or with a tap. Then the rosary starts again with the same Mysteries, until you change them.</p>
+      <p>At the <b>end of the rosary</b> a golden rose (the Rose of Rialp) appears with a phrase from Saint Josemaría about love for Our Lady. It stays on the screen until you tap it. Then the rosary starts again with the same Mysteries, until you change them.</p>
     </section>
 
     <section>
@@ -1894,7 +1908,7 @@ body.modo-apoio main { cursor: default; }
     </section>
 </template>
 
-<!-- Fim do terço: a rosa dourada aparece, brilha alguns segundos e o terço recomeça -->
+<!-- Fim do terço: a rosa dourada aparece e fica até a pessoa tocar na tela; depois o terço recomeça -->
 <div class="rosa-fim" id="rosaFim" hidden>
   <div class="rosa-luz"></div>
   <div class="rosa-brilhos" id="rosaBrilhos"></div>
@@ -1903,6 +1917,7 @@ body.modo-apoio main { cursor: default; }
     <span>Terço concluído</span>
     <blockquote class="rosa-cit"><p id="citTexto"></p><cite id="citFonte"></cite></blockquote>
   </div>
+  <p class="com-dica">Toque para continuar</p>
 </div>
 
 <!-- Interruptor escondido: no iPhone, tocá-lo gera uma resposta tátil (o Safari não tem vibração) -->
@@ -2702,6 +2717,7 @@ body.modo-apoio main { cursor: default; }
     if (pararCoro) pararCoro();
     pararCoro = coroDeAnjos();
     manterTelaAcesa();
+    abertaEm = Date.now();
   }
   function fecharComunhao() {
     const el = $("comunhao");
@@ -2713,11 +2729,14 @@ body.modo-apoio main { cursor: default; }
     saindoDaComunhao = true;
     avancar();
   }
-  $("comunhao").addEventListener("click", fecharComunhao); // um toque fecha e passa para o Sinal da Cruz
+  $("comunhao").addEventListener("click", () => { if (!toqueCedoDemais()) fecharComunhao(); }); // só um toque fecha e passa para o Sinal da Cruz
 
   /* ---------- Fim do terço: rosa dourada e recomeço ---------- */
 
-  let fimTimer = null;
+  // as telas do Santíssimo e da rosa só fecham com um toque; nos primeiros instantes o toque é ignorado,
+  // para um toque duplo sem querer (o mesmo que abriu a tela) não a fechar logo
+  let abertaEm = 0;
+  const toqueCedoDemais = () => Date.now() - abertaEm < 700;
   function celebrarFim() {
     const el = $("rosaFim"), cx = $("rosaBrilhos");
     if (!el.hidden) return;
@@ -2733,23 +2752,21 @@ body.modo-apoio main { cursor: default; }
       b.style.transform = "scale(" + (.6 + Math.random()) + ")";
       cx.appendChild(b);
     }
-    // uma citação sorteada; a tela fica aberta pelo tempo de lê-la com calma
+    // uma citação sorteada; a tela fica aberta até a pessoa tocar nela
     const lista = window.CITACOES || [];
     const c = lista[Math.floor(Math.random() * lista.length)];
     $("citTexto").textContent = c ? c.texto : "";
     $("citFonte").textContent = c ? c.fonte : "";
-    const leitura = c ? Math.min(24000, 5000 + c.texto.length * 55) : 6500;
     el.classList.remove("saindo");
     el.hidden = false;
     vibrar([20, 80, 20, 80, 40]);
     somDeConclusao();
     manterTelaAcesa();
-    fimTimer = setTimeout(encerrarFim, leitura);
+    abertaEm = Date.now();
   }
   function encerrarFim() {
     const el = $("rosaFim");
     if (el.hidden || el.classList.contains("saindo")) return;
-    clearTimeout(fimTimer);
     el.classList.add("saindo");
     setTimeout(() => {
       el.hidden = true;
@@ -2757,7 +2774,7 @@ body.modo-apoio main { cursor: default; }
       recomecar(); // o terço volta ao começo
     }, 1000);
   }
-  $("rosaFim").addEventListener("click", encerrarFim); // um toque encerra antes
+  $("rosaFim").addEventListener("click", () => { if (!toqueCedoDemais()) encerrarFim(); }); // só um toque encerra
 
   function voltar() {
     if (state.idx === 0) return;
@@ -2998,9 +3015,10 @@ body.modo-apoio main { cursor: default; }
   // mostra a pintura do Mistério atual e a conta em que a pessoa está
   function atualizarViewer() {
     const img = imagemAtual(), s = passos[state.idx], m = misterioAtual();
-    if (!img) { viewer.hidden = true; return; }    // saiu dos Mistérios: fecha a imagem
+    if (!img) { if (emTelaCheia()) sairTelaCheia(); viewer.hidden = true; return; }    // saiu dos Mistérios: fecha a imagem
     const imgs = imagensAtuais();
     if ($("viewerImg").getAttribute("src") !== img.arquivo) {
+      if (emTelaCheia()) zerarZoom(); // outra pintura (novo Mistério) entra sem zoom
       $("viewerImg").src = img.arquivo;
       $("viewerImg").alt = (img.titulo ? img.titulo + ", " : "") + conjunto().misterios[m - 1];
     }
@@ -3218,8 +3236,11 @@ body.modo-apoio main { cursor: default; }
   $("viewerClose").addEventListener("click", e => { e.stopPropagation(); sairTelaCheia(); viewer.hidden = true; });
 
   // tela cheia da pintura: esconde legenda e botões; onde o navegador deixa, esconde também as barras dele
+  // no modo Virtual, Voltar e Próxima conta saem da legenda e flutuam na parte de baixo da tela cheia
+  const vConta = $("vConta"), vContaCasa = vConta.parentNode;
   function entrarTelaCheia() {
     viewer.classList.add("cheia");
+    if (!modoApoio()) viewer.appendChild(vConta);
     try {
       const r = document.documentElement;
       if (r.requestFullscreen && !document.fullscreenElement) { const p = r.requestFullscreen(); if (p && p.catch) p.catch(() => {}); }
@@ -3228,13 +3249,14 @@ body.modo-apoio main { cursor: default; }
   function sairTelaCheia() {
     zerarZoom();
     viewer.classList.remove("cheia");
+    vContaCasa.appendChild(vConta);
     if (modoApoio() && !viewer.hidden) { viewer.hidden = true; mostrarImagemApoio(); } // no Apoio, a tela cheia abre direto da pintura e volta para ela
     try {
       if (document.fullscreenElement && document.exitFullscreen) { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); }
     } catch (_) {}
   }
   // saiu da tela cheia pelo próprio navegador (gesto de voltar, tecla Esc): volta à imagem com a legenda
-  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && emTelaCheia()) { zerarZoom(); viewer.classList.remove("cheia"); if (modoApoio()) { viewer.hidden = true; mostrarImagemApoio(); } } });
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && emTelaCheia()) { zerarZoom(); viewer.classList.remove("cheia"); vContaCasa.appendChild(vConta); if (modoApoio()) { viewer.hidden = true; mostrarImagemApoio(); } } });
 
   /* ---------- Áudio pelo player do Spotify: meditação dos Mistérios e Auxílio da Ladainha ---------- */
 
